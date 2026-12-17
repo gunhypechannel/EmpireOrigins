@@ -107,3 +107,9 @@ EO now runs on UDF's v737 clock (`echo.js`, computed, so no live sync is needed)
 - Alliance Descent: members' deepest floors this week add up; 20/50/100/200 tiers, each member claims once.
 - Engine action `cata` (`fight` / `al` / `al?`). Relic names are placeholders awaiting the owner's approval.
 - Fixed: the Realm's age list spelled World War "ww", so World War rulers got Stone Age reward sizes in v146–v148.
+- Owner approved (2026-12-16): the twelve relic names and the four Alliance Descent tier names, as shipped.
+
+## v150 — The Grand Bazaar + the Master Forge
+- Forge: every finished craft rolls Common/Fine/Superior/Masterwork/Legendary (×1/1.15/1.3/1.5/1.8 on the piece's bonuses; weights 50/28/15/6/1). Pity: Masterwork+ within 10 crafts, Legendary within 40 (`p.fg`). Legendaries get a name (`g.nm`, by slot). Reforge: 2 Glyph Fragments + 2 Marble Blocks (Catacomb Warden drops) + ¼ of the recipe's resources, never lowers quality. Engine hooks in p150: finishCraft, the hero-bonus sum, and gear labels in the Hero and Forge panels.
+- Bazaar: six caravan stalls per 6-hour window per player (seeded; caravans named after other tribes in the world), 1–3 trades each (`p.bz`). The Exchange swaps materials at market value less 25%. Resources and materials only: no Starshards or ◆.
+- Engine actions `forge` (`reforge`), `bazaar` (`list`/`buy`/`swap`). EO is single-world (LocalConn), so trading is with the world's tribes rather than other people, which also keeps it safe for kids.
