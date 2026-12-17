@@ -100,3 +100,10 @@ EO now runs on UDF's v737 clock (`echo.js`, computed, so no live sync is needed)
 - One road per Echo Season (28 days, same calendar as UDF): 40 tiers × 400 ruler XP, counted in the engine as XP is granted (`grantPlayerXp` → `EOPASS.xp`, stored on `p.psx`).
 - Free and earn-only. Tiers give resources (scaled by age), Starshards, hourglasses, tomes and materials; tiers 10/20/30 are Road Caches with the season's banner, ring and title for the Royal Wardrobe (`p.wd.sea`), tier 40 is the Season Chest.
 - Engine action `pass` (`one` / `all`). Realm hub tile "Season Road".
+
+## v149 — The Catacombs (EO's take on the catacomb descent)
+- Twenty floors beneath the Ancient Pyramid, fresh every Monday 00:00 UTC (`p.cata`). Each floor is a real battle-simulation fight (`game.skirmish`, report re-labelled `kind:"catacomb"`), fought with the player's own troops at home (up to 20 per kind, 40 in all) as units of their age. Troops are never lost.
+- Every 5th floor is a Warden guarding one of the week's four relics (12 in the Codex, `p.codex`); all twelve give the title Keeper of the Codex (Wardrobe, `p.wd.sea.cata_ttl`).
+- Alliance Descent: members' deepest floors this week add up; 20/50/100/200 tiers, each member claims once.
+- Engine action `cata` (`fight` / `al` / `al?`). Relic names are placeholders awaiting the owner's approval.
+- Fixed: the Realm's age list spelled World War "ww", so World War rulers got Stone Age reward sizes in v146–v148.

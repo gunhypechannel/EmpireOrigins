@@ -19,7 +19,7 @@
   R.engNow = eng => { try { const n = eng && eng.now; return typeof n === "function" ? n.call(eng) : (typeof n === "number" ? n : Date.now()); } catch (e) { return Date.now(); } };
   /* register an engine action; a mistake inside it comes back as a message instead of breaking the command */
   R.defOp = (k, f) => { OPS[k] = (eng, p, c) => { try { return f(eng, p, c); } catch (e) { console.warn("realm op " + k, e); return { ok: false, err: "Something went wrong (" + k + ")" }; } }; };
-  R.ERAS = ["stone", "bronze", "iron", "classical", "medieval", "renaissance", "industrial", "ww", "modern", "space"];
+  R.ERAS = ["stone", "bronze", "iron", "classical", "medieval", "renaissance", "industrial", "worldwar", "modern", "space"];
   R.eraIx = p => Math.max(0, R.ERAS.indexOf((p || R.me() || {}).era));
   /* a reward the engine understands: {res:{food,wood,stone,...}, gems, items:{id:n}, xp} */
   R.give = (eng, p, rw) => { try { eng.game.giveReward(p, rw); } catch (e) { if (rw.gems) p.gems = (p.gems || 0) + rw.gems; } };
