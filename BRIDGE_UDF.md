@@ -141,3 +141,9 @@ EO now runs on UDF's v737 clock (`echo.js`, computed, so no live sync is needed)
 ## v155 — bridge code carries the Realm (read by UDF v1228)
 - EO2 payload gains `x: {tf, ts, cx, lg, bs, sr}`: titans fought, killing blows, Codex relics (of 12), legendary pieces, beasts raised, best Season Road tier (0–40, kept in `p.srBest` across seasons). Old UDF builds ignore `x`.
 - Fixed: `e` (age index) was 0 for World War empires because EO calls that age "worldwar".
+
+## v156 — the Battle Lab (owner only; EO's mirror of UDF's Boss Lab)
+- Realm tile visible only to the owner (ruler "IH IY IP E" or `localStorage eo.owner=1`).
+- Lists all 19 super titans (7 Ancient Gods, 5 Elemental Titans, the Convergence, 4 Ancient World Bosses incl. the invasion ones, 2 Cosmic Invasions) plus world bosses and wild beasts: on the map now (X/Y, health) / returns in / comes with the Convergence; Go, Summon (EOCC.dev, beside your city; not for Elementals, the Convergence or invasion bosses) and Test fight.
+- Test fight: `EOALIEN.labBoss` runs the same boss simulator and report on a copy of the titan with your army or a Space Age legion (250 of each modern/space unit); nothing is written back, nothing lost or won.
+- Convergence controls: start the Celestial Convergence now, or awaken the Final Ascendant. Engine action `lab`.
