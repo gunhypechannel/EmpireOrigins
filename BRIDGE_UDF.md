@@ -156,3 +156,9 @@ EO now runs on UDF's v737 clock (`echo.js`, computed, so no live sync is needed)
 
 ## v158 — season captions live
 - Owner approved the season map captions (2026-12-17). The picked hero says each week's line once on the map (`EOADV.note`, `once` key `arc:<season>:<week>`, seen-list in `localStorage eo.arcSeen`); previews never trigger it. The Dark Door scorch trail now has glowing cracks so it reads on any ground.
+
+## v159 — the Continuum and the Hollow Choir (invasions IV and V in EO)
+- `invx.js` adds two kinds to EOINV: `cont` (the Continuum, every Season of Ruin, cycle 7; first Jul 19 2027) and `choir` (the Hollow Choir, every Season of Stone Eyes, cycle 9; first Sep 13 2027). Units: Continuum Sentinel (golem rig, black chrome, red light), Continuum Stalker (spider rig), raid boss The Resurrection Ark (week 3); Null Seeker (wolf rig, weathered bone, gold light), Eclipse Reaver (drake rig, obsidian, violet light), raid boss The Pale Cantor. Raid bosses have the same HP as the other raid bosses.
+- Mechanics mirror UDF: while the Ark stands, Continuum waves come twice as fast (like the Mirror Gate) and 30% of destroyed machines are rebuilt on the spot ("Rebuilt Sentinel/Stalker"); 20% of fallen Choir hunters leave a "Choir Echo". Raid kills give everyone who fought +10 echo points, like the others.
+- Hooks in p159 (unit choice, small spawns, the Ark check, raid credit, names, icons, descriptions); colours via a wrap of `EOBOSS` (`glow`, `chrome`). The Battle Lab lists both (Seasons and Invasions tabs, Test fights, Preview).
+- Names follow UDF; the descriptions and arrival lines are drafts for the owner.
