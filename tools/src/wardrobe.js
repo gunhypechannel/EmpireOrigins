@@ -58,9 +58,15 @@
     ["ttl_sh", "title", "Walker of the Shaded Night", {}, null, "Night of Shades keepsake", "hol"]
   ].map(a => ({ id: a[0], slot: a[1], name: a[2], look: a[3], deed: a[4], how: a[5], hol: a[6] === "hol" }));
   const BY = Object.fromEntries(P.map(x => [x.id, x])), DEF = { banner: "ban_tribe", frame: "frm_wood", title: "ttl_chief" };
-  function owns(p, x) { if (!p || !x) return false; if (x.hol) return !!(p.wd && p.wd.own && p.wd.own[x.id]); if (!x.deed) return true; const [h, n] = x.deed(p); return h >= n; }
-  function eq(p, slot) { const id = p && p.wd && p.wd.eq && p.wd.eq[slot]; return BY[id] && owns(p, BY[id]) ? id : DEF[slot]; }
-  R.defOp("wardrobe", (eng, p, c) => { if (c.act !== "equip") return { ok: false, err: "Unknown" }; const x = BY[c.id]; if (!x || !DEF[x.slot]) return { ok: false, err: "No such piece" };
+  /* season pieces live on the player record (p.wd.sea, written by the Season Road); the current season's are shown locked */
+  function seaList(p) { const out = [], have = (p && p.wd && p.wd.sea) || {}; for (const id in have) out.push(Object.assign({ id, sea: 1 }, have[id]));
+    try { for (const x of window.EOPASS.seaPieces(EOPASS.sea(Date.now()))) if (!have[x.id]) out.push(x); } catch (e) {} return out; }
+  const all = p => P.concat(seaList(p));
+  const find = (p, id) => BY[id] || seaList(p).find(x => x.id === id) || null;
+  function owns(p, x) { if (!p || !x) return false; if (x.hol || x.sea) return !!(p.wd && p.wd.own && p.wd.own[x.id]); if (!x.deed) return true; const [h, n] = x.deed(p); return h >= n; }
+  function eq(p, slot) { const id = p && p.wd && p.wd.eq && p.wd.eq[slot], x = id && find(p, id); return x && x.slot === slot && owns(p, x) ? id : DEF[slot]; }
+  const piece = (p, slot) => find(p, eq(p, slot));
+  R.defOp("wardrobe", (eng, p, c) => { if (c.act !== "equip") return { ok: false, err: "Unknown" }; const x = find(p, c.id); if (!x || !DEF[x.slot]) return { ok: false, err: "No such piece" };
     if (!owns(p, x)) return { ok: false, err: "Not earned yet" }; p.wd = p.wd || {}; p.wd.eq = p.wd.eq || {}; p.wd.eq[x.slot] = x.id; return { ok: true, data: { slot: x.slot, id: x.id } }; });
 
   /* ---------- emblems and cloth, drawn in code ---------- */
@@ -100,7 +106,7 @@
 
   /* ---------- the banner beside the Chieftain Hall ---------- */
   let flag = null;
-  function flagFor(v, id) { const E = T(), x = BY[id]; if (!E || !v || !v.scene || !x) return null; const g = new E.Group(); g.name = "eo-banner";
+  function flagFor(v, id, x) { const E = T(); if (!E || !v || !v.scene || !x) return null; const g = new E.Group(); g.name = "eo-banner";
     const pole = new E.Mesh(new E.CylinderGeometry(.09, .12, 9.5, 8), new E.MeshStandardMaterial({ color: 0x5c3d22, roughness: .9 })); pole.position.y = 4.75; g.add(pole);
     const cap = new E.Mesh(new E.SphereGeometry(.22, 10, 8), new E.MeshStandardMaterial({ color: 0xd8a84a, metalness: .7, roughness: .35 })); cap.position.y = 9.55; g.add(cap);
     const bar = new E.Mesh(new E.CylinderGeometry(.05, .05, 2.4, 6), pole.material); bar.rotation.z = Math.PI / 2; bar.position.set(1.2, 9.1, 0); g.add(bar);
@@ -112,7 +118,7 @@
     g.position.set(px, py, pz); g.rotation.y = .5; g.scale.setScalar(.95); v.scene.add(g);
     return { id, g, tick(now) { const t = now / 1000, a = geo.attributes.position.array; for (let i = 0; i < a.length; i += 3) { const u = Math.max(0, base[i] - .05) / 2.35; a[i + 2] = Math.sin(t * 1.3 - base[i] * 1.6 + base[i + 1] * .25) * .22 * u + Math.sin(t * .7 + base[i + 1] * .9) * .06 * u; } geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); },
       dispose() { v.scene.remove(g); geo.dispose(); mat.dispose(); tex.dispose(); } }; }
-  (function loop(now) { try { const v = window.ef && ef.base, p = R.me(); if (v && v.scene && p && ef.engine && ef.engine.view === v) { const id = eq(p, "banner"); if (!flag || flag.id !== id) { if (flag) flag.dispose(); flag = flagFor(v, id); } if (flag) flag.tick(now); } } catch (e) { if (!window.__wdErr) { window.__wdErr = 1; console.warn("wardrobe", e); } } requestAnimationFrame(loop); })(performance.now());
+  (function loop(now) { try { const v = window.ef && ef.base, p = R.me(); if (v && v.scene && p && ef.engine && ef.engine.view === v) { const id = eq(p, "banner"); if (!flag || flag.id !== id) { if (flag) flag.dispose(); flag = flagFor(v, id, piece(p, "banner")); } if (flag) flag.tick(now); } } catch (e) { if (!window.__wdErr) { window.__wdErr = 1; console.warn("wardrobe", e); } } requestAnimationFrame(loop); })(performance.now());
 
   /* ---------- the frame and title in the top bar (CSS, so the bar can redraw freely) ---------- */
   const FR = {
@@ -128,6 +134,9 @@
     petal: "border:3px solid #ff9cc2;box-shadow:0 0 0 2px #5a1a34,0 0 14px rgba(255,170,210,.7),inset 0 0 0 2px #ffe0ee",
     ghost: "border:3px solid #9fd8ff;box-shadow:0 0 0 2px #10141c,0 0 16px rgba(150,210,255,.7),inset 0 0 0 2px #e0f4ff"
   };
+  /* Season Road rings: a double band in each season's two colours */
+  [["#2a1a3a", "#e0c070"], ["#123a3a", "#9ff0e0"], ["#3a1414", "#ffb070"], ["#1a2a14", "#d8f08a"], ["#141e3a", "#a8c0ff"], ["#3a2a12", "#ffd890"], ["#24143a", "#d0a8ff"], ["#123048", "#b0e8ff"]].forEach(([d, l], i) => {
+    FR["sea" + i] = `border:3px double ${l};box-shadow:0 0 0 2px ${d},0 0 0 4px ${l}88,0 0 14px ${l}99,inset 0 0 0 2px ${d}`; });
   const css = document.createElement("style"); css.textContent = Object.entries(FR).map(([k, v]) => `body[data-rlfrm="${k}"] #top .ava,.rlfr-${k}{${v}}`).join("\n") + `
 body[data-rlfrm] #top .ava{border-radius:12px;box-sizing:border-box}
 #top .ttl small{display:block}
@@ -149,7 +158,7 @@ body.panel-open #rlttl,body.rl-open #rlttl{display:none}
 .rlwd-pc .nw{position:absolute;top:6px;right:6px;background:#e0412e;color:#fff;font:800 9.5px/1 system-ui;padding:3px 5px;border-radius:6px}`;
   document.head.appendChild(css);
   const tl = document.createElement("div"); tl.id = "rlttl";
-  function hud() { const p = R.me(); if (!p) return; const fr = BY[eq(p, "frame")], tt = BY[eq(p, "title")];
+  function hud() { const p = R.me(); if (!p) return; const fr = piece(p, "frame"), tt = piece(p, "title");
     if (document.body.dataset.rlfrm !== fr.look.k) document.body.dataset.rlfrm = fr.look.k;
     if (!tl.isConnected) document.body.appendChild(tl); const nm = [...document.querySelectorAll("#top .tb *")].find(e => e.childElementCount === 0 && e.textContent.trim().toUpperCase() === String(p.name || "").toUpperCase());
     if (!nm) { tl.style.display = "none"; return; } const r = nm.getBoundingClientRect(); tl.style.display = ""; tl.textContent = tt.name; tl.style.left = Math.round(r.left) + "px"; tl.style.top = Math.round(r.bottom + 1) + "px"; }
@@ -160,24 +169,24 @@ body.panel-open #rlttl,body.rl-open #rlttl{display:none}
   const markSeen = ids => { try { const s = seen(); ids.forEach(i => s[i] = 1); localStorage.setItem(SEEN, JSON.stringify(s)); } catch (e) {} };
   let tab = "banner";
   function avaUrl() { try { const a = document.querySelector("#top .ava"); const m = a && /url\(["']?([^"')]+)/.exec(a.style.backgroundImage); return m ? m[1] : ""; } catch (e) { return ""; } }
-  function pageHTML() { const p = R.me() || {}, ban = BY[eq(p, "banner")], fr = BY[eq(p, "frame")], tt = BY[eq(p, "title")], av = avaUrl();
-    const list = P.filter(x => x.slot === tab), nOwn = list.filter(x => owns(p, x)).length, sn = seen();
+  function pageHTML() { const p = R.me() || {}, ban = piece(p, "banner"), fr = piece(p, "frame"), tt = piece(p, "title"), av = avaUrl();
+    const list = all(p).filter(x => x.slot === tab), nOwn = list.filter(x => owns(p, x)).length, sn = seen();
     return `<div class="rl-card rlwd-prev"><canvas class="rlwd-ban" width="128" height="192" data-cl="${ban.id}"></canvas><div class="rlwd-ava rlfr-${fr.look.k}" style="background-image:url('${R.esc(av)}')"></div>
       <div class="rl-grow"><b style="font:800 17px Georgia,serif;color:#fff1d2">${R.esc(p.name || "")}</b><small style="display:block;color:#f1d38f;font:700 12.5px system-ui;margin-top:3px">${R.esc(tt.name)}</small><small style="display:block;opacity:.7;margin-top:6px">${R.esc(ban.name)} · ${R.esc(fr.name)}</small></div></div>
       <div class="rl-tabs">${[["banner", "Banners"], ["frame", "Frames"], ["title", "Titles"]].map(([k, l]) => `<button data-a="tab" data-k="${k}" class="${tab === k ? "on" : ""}">${l}</button>`).join("")}</div>
-      <p class="rl-note">${nOwn} of ${list.length} earned. Every piece is won by playing: ages, deeds and festivals.</p>
+      <p class="rl-note">${nOwn} of ${list.length} earned. Every piece is won by playing: ages, deeds, festivals and the Season Road.</p>
       <div class="rlwd-grid">${list.map(x => { const own = owns(p, x), on = eq(p, x.slot) === x.id, d = x.deed ? x.deed(p) : null, pc = d ? Math.min(1, d[0] / d[1]) : (own ? 1 : 0);
         const pic = x.slot === "banner" ? `<canvas width="128" height="192" data-cl="${x.id}"></canvas>` : x.slot === "frame" ? `<div class="fr rlfr-${x.look.k}" style="background-image:url('${R.esc(av)}')"></div>` : `<div class="tt">${R.esc(x.name)}</div>`;
         return `<button class="rlwd-pc${on ? " on" : ""}${own ? "" : " lock"}" data-a="eq" data-k="${x.id}" ${own ? "" : "data-lock=1"}>${own && !sn[x.id] && !Object.values(DEF).includes(x.id) ? `<i class="nw">NEW</i>` : ""}${pic}${x.slot === "title" ? "" : `<b>${R.esc(x.name)}</b>`}<small>${on ? "Wearing" : own ? "Tap to wear" : R.esc(x.how)}</small>${!own && d && d[1] > 1 ? `<div class="bar"><i style="width:${Math.round(pc * 100)}%"></i></div><small>${R.fmt(Math.min(d[0], d[1]))} / ${R.fmt(d[1])}</small>` : ""}</button>`; }).join("")}</div>`; }
-  function after(b) { b.querySelectorAll("canvas[data-cl]").forEach(c => { const x = BY[c.dataset.cl]; if (x) cloth(c.getContext("2d"), c.width, c.height, x.look); });
-    const p = R.me(); if (p) markSeen(P.filter(x => x.slot === tab && owns(p, x)).map(x => x.id)); }
+  function after(b) { const pp = R.me(); b.querySelectorAll("canvas[data-cl]").forEach(c => { const x = find(pp, c.dataset.cl); if (x) cloth(c.getContext("2d"), c.width, c.height, x.look); });
+    const p = R.me(); if (p) markSeen(all(p).filter(x => x.slot === tab && owns(p, x)).map(x => x.id)); }
   async function onClick(el) { const a = el.dataset.a;
     if (a === "tab") { tab = el.dataset.k; R.refresh(); return; }
-    if (a === "eq") { const x = BY[el.dataset.k]; if (el.dataset.lock) { R.toast(x.how, "info"); return; } const r = await R.cmd("wardrobe", { act: "equip", id: x.id });
+    if (a === "eq") { const x = find(R.me(), el.dataset.k); if (el.dataset.lock) { R.toast(x.how, "info"); return; } const r = await R.cmd("wardrobe", { act: "equip", id: x.id });
       if (r && r.ok) { R.toast(`Wearing: ${x.name}`); R.sfx("click"); hud(); } else R.toast(r && r.err || "Try again", "bad"); R.refresh(); } }
   function open(t) { if (t) tab = t; R.page({ key: "wardrobe", kick: "Your realm", title: "The Royal Wardrobe", sub: "Your banner, your portrait frame and your title, all earned on the road from stone to stars.", html: pageHTML, after, onClick }); }
-  R.add({ key: "wardrobe", order: 10, icon: "👑", name: "Royal Wardrobe", desc: () => { const p = R.me(); return p ? `${P.filter(x => owns(p, x)).length} of ${P.length} pieces earned` : "Banners, frames and titles"; },
-    badge: () => { const p = R.me(); return p ? P.filter(x => owns(p, x) && !seen()[x.id] && !Object.values(DEF).includes(x.id)).length : 0; }, open });
+  R.add({ key: "wardrobe", order: 10, icon: "👑", name: "Royal Wardrobe", desc: () => { const p = R.me(); return p ? `${all(p).filter(x => owns(p, x)).length} of ${all(p).length} pieces earned` : "Banners, frames and titles"; },
+    badge: () => { const p = R.me(); return p ? all(p).filter(x => owns(p, x) && !seen()[x.id] && !Object.values(DEF).includes(x.id)).length : 0; }, open });
   /* tapping your own portrait opens the Wardrobe from the profile */
-  window.EOWARDROBE = { P, BY, owns, eq, open, cloth, clothCanvas, emblem };
+  window.EOWARDROBE = { P, BY, owns, eq, find, all, open, cloth, clothCanvas, emblem };
 })();
