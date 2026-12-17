@@ -132,3 +132,8 @@ EO now runs on UDF's v737 clock (`echo.js`, computed, so no live sync is needed)
 - Annals: your empire's history built from real, date-stamped events: founding (`createdAt`), new ages (hook in advanceEra → `EOARCH.log`, `p.annals`), titans fought and killing blows, Catacomb relics, legendaries (`g.at` now stamped by the Forge), beasts found, Wardrobe keepsakes.
 - Bestiary: every wild beast and titan (27); the ones you've fought (beast defeats via the Sanctuary's `seen`, titan contributions) show the game's existing portrait and description.
 - Halls: Hall of Legends plus links to the Echo Chronicle, Codex, Titan Record and Beast Sanctuary.
+
+## v154 — Wheel bets + Free Games; battle sounds on the artifact
+- Lucky Wheel bets (EO's take on UDF v1159): a single Lucky spin can carry ×2 or ×3 (3,000 / 8,000 food and wood, scaled by age; never Starshards or ◆); the prize is multiplied. Not on the Golden Wheel or ×10 spins.
+- Free Games: 6% of Lucky spins that weren't free give 3 free spins (`wheel.free`), with a slow-fading banner after the wheel settles.
+- The artifact is at its 511-file limit, so `art/sfx/battle.mp3` is embedded in the page (`window.EOSFXB`, generated at build time into the gitignored `tools/src/_sfxb.gen.js`) and used when the file can't be fetched.
