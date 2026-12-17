@@ -23,7 +23,7 @@
     for (let i = 4; i >= 0; i--) { const w = Q.slice(i).reduce((a, x) => a + x[3], 0); if (r < w) { q = i; break; } }
     if (p.fg.m >= 9) q = Math.max(q, 3); if (p.fg.n >= 39) q = 4; q = Math.max(q, min || 0);
     p.fg.m = q >= 3 ? 0 : p.fg.m + 1; p.fg.n = q >= 4 ? 0 : p.fg.n + 1; return q; }
-  function stamp(g, q, d) { g.q = q; if (q === 4 && !g.nm) g.nm = legName(g, d); return g; }
+  function stamp(g, q, d) { g.q = q; if (q === 4 && !g.nm) { g.nm = legName(g, d); g.at = Date.now(); } return g; }
   /* engine hooks */
   window.EOFORGE = {
     Q, roll,

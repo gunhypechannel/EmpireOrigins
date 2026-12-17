@@ -126,3 +126,9 @@ EO now runs on UDF's v737 clock (`echo.js`, computed, so no live sync is needed)
 - Last Stand: a map banner when the current titan is ≤ 10% health.
 - Killing blow (hook `EOTITAN.slain` at the start of `bossDefeated`): +50 Starshards; first time also the title Titanslayer and the Titanfall Standard (Wardrobe `p.wd.sea`); a server notice.
 - Live finale: every human who fought gets `p.tfin` and sees a slow-fading finale card (killing blow, top three, your place and share). Engine action `titan` (`seen`).
+
+## v153 — The Royal Archives (EO's take on the Chronicle and Archives)
+- No new lore. EO's story Chronicle (Echo Stones, seals; EODEEP) stays as it is and is linked from the Halls tab.
+- Annals: your empire's history built from real, date-stamped events: founding (`createdAt`), new ages (hook in advanceEra → `EOARCH.log`, `p.annals`), titans fought and killing blows, Catacomb relics, legendaries (`g.at` now stamped by the Forge), beasts found, Wardrobe keepsakes.
+- Bestiary: every wild beast and titan (27); the ones you've fought (beast defeats via the Sanctuary's `seen`, titan contributions) show the game's existing portrait and description.
+- Halls: Hall of Legends plus links to the Echo Chronicle, Codex, Titan Record and Beast Sanctuary.

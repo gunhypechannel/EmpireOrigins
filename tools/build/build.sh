@@ -5,5 +5,5 @@
 set -e
 cd "$(dirname "$0")/../.."
 git show 4446fa7:index.html > index.html
-for n in ${WIRES:-146 147 148 149 150 151 152}; do python3 tools/patches/p${n}.py index.html || { echo "PATCH p${n} FAILED"; exit 1; }; done
+for n in ${WIRES:-146 147 148 149 150 151 152 153}; do python3 tools/patches/p${n}.py index.html || { echo "PATCH p${n} FAILED"; exit 1; }; done
 python3 tools/build/check.py index.html
