@@ -4,7 +4,7 @@
    the ten-season cycle), each built from the season's EO name. Nothing here changes a fight or an economy: it is the land
    telling the story. Motion is slow; nothing flashes, swells or pulses; every surface is textured.
    The owner previews any season and week from the Battle Lab (localStorage eo.arcPrev = {"id":..,"w":..}).
-   The week captions are drafts awaiting the owner's approval and are only shown in the Battle Lab. */
+   The week captions were approved by the owner (2026-12-17): the picked hero says each one once, on the map. */
 (function () {
   "use strict";
   const DAY = 864e5, WEEK = 7 * DAY, TEASE = 30 * 36e5, TAU = Math.PI * 2;
@@ -114,9 +114,10 @@
       const P = A.pl.P; A.p0.forEach((g, i) => { const j = Math.floor(((t * .08 + i * .37) % 1) * g.count); P.set(A.wb[i].userData.k < p ? [g.getX(j), g.getY(j) + .2, g.getZ(j)] : [0, -999, 0], i * 3); }); A.pl.g.attributes.position.needsUpdate = true; fade(A.pl.m, p > .05 ? .7 : 0, dt); } };
   /* 5 the Season of the Dark Door: something burns beneath the land; a scorched trail with rising embers */
   ARCS[5] = { kick: "The Season of the Dark Door", say: ["The ground is warm in places it never was. Something big is moving far below us.", "We can see its trail now. Embers rising through the earth wherever it passes.", "It's leaving scorch marks: whole fields burned black from below.", "The trail is circling closer to the cities. It never cools anymore.", "It's going to surface. Somewhere along that burning trail, the thing behind the Dark Door is coming up."],
-    build(A) { const r = rnd(5505), n = SZ() * .38, sc = decal("scorch", (g, w, h, rr) => { g.fillStyle = "rgba(18,12,8,.9)"; g.fillRect(0, 0, w, h); for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(${200 + rr() * 55},${70 + rr() * 60},20,${.2 + rr() * .5})`; g.fillRect(rr() * w, rr() * h, 1 + rr() * 3, 1 + rr() * 3); } });
+    build(A) { const r = rnd(5505), n = SZ() * .38, sc = decal("scorch", (g, w, h, rr) => { g.fillStyle = "rgba(14,9,6,.92)"; g.fillRect(0, 0, w, h); for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(${200 + rr() * 55},${70 + rr() * 60},20,${.2 + rr() * .5})`; g.fillRect(rr() * w, rr() * h, 1 + rr() * 3, 1 + rr() * 3); }
+        for (let k = 0; k < 7; k++) { g.strokeStyle = `rgba(255,${120 + rr() * 70},40,${.75 + rr() * .25})`; g.lineWidth = 2 + rr() * 2.5; g.beginPath(); let x = w / 2, y = h / 2, a = rr() * TAU; g.moveTo(x, y); for (let j = 0; j < 7; j++) { a += (rr() - .5) * .9; x += Math.cos(a) * 16; y += Math.sin(a) * 16; g.lineTo(x, y); } g.stroke(); } });
       A.path = []; const W = [A.site.pyr].concat(A.site.cities).concat([[n * .7, -n * .5], [-n * .6, n * .6], [-n * .7, -n * .4]]); for (let i = 0; i < 90; i++) { const u = i / 90 * (W.length), j = Math.floor(u) % W.length, f = u - Math.floor(u), P0 = W[j], P1 = W[(j + 1) % W.length], wob = Math.sin(i * .7) * 9; A.path.push([P0[0] + (P1[0] - P0[0]) * f + wob, P0[1] + (P1[1] - P0[1]) * f + Math.cos(i * .5) * 9]); }
-      A.sc = A.path.map(([x, z], i) => { const m = drape(A, x, z, 7 + r() * 4, 7 + r() * 4, sc, r() * TAU, .1, { em: 0xff5a14, ei: .45 }); m.userData.k = land(x, z) ? i / A.path.length : 9; return m; });
+      A.sc = A.path.map(([x, z], i) => { const m = drape(A, x, z, 7 + r() * 4, 7 + r() * 4, sc, r() * TAU, .1, { em: 0xff6a1e, ei: 1.1 }); m.userData.k = land(x, z) ? i / A.path.length : 9; return m; });
       A.em = points(A, 360, 1, glow("dd", "255,120,40", 1), { add: 1 }); A.e0 = Array.from({ length: 360 }, () => [Math.floor(r() * 90), r(), r() * TAU]); },
     tick(A, st, t, dt) { const p = st.w === 0 ? .04 : ease((st.w - 1 + st.u) / 4) * .96 + .04; A.sc.forEach(m => fade(m.material, m.userData.k < p ? (st.w >= 2 ? .85 : .45) : 0, dt, .25));
       const P = A.em.P; for (let i = 0; i < A.e0.length; i++) { const [j, k, a] = A.e0[i], q = A.path[j], on = j / 90 < p, ph = (t * .05 + k) % 1; P.set(on ? [q[0] + Math.cos(a) * 2.5, gy(q[0], q[1]) + ph * 7, q[1] + Math.sin(a) * 2.5] : [0, -999, 0], i * 3); } A.em.g.attributes.position.needsUpdate = true; fade(A.em.m, .75, dt); } };
@@ -165,14 +166,18 @@
     const E = window.EOECHO; if (!E) return null; const s = E.season(T), e = T - s.start;
     if (e > E.VP_LEN - TEASE) { const n = E.season(s.end + 1); return { id: idOf(n), w: 0, u: (e - (E.VP_LEN - TEASE)) / TEASE, k: n.k }; }
     const w = Math.min(4, 1 + Math.floor(e / WEEK)); return { id: idOf(s), w, u: (e - (w - 1) * WEEK) / WEEK, k: s.k }; }
-  let A = null, last = performance.now();
+  /* the owner approved the captions (2026-12-17): the picked hero points out each week's change once, on the map */
+  let A = null, last = performance.now(), lastSay = 0;
+  function sayWeek(st) { if (st.prev || st.k == null || !window.EOADV || !EOADV.note) return; const T = performance.now(); if (T - lastSay < 4000) return; lastSay = T; const key = `arc:${st.k}:${st.w}`; let seen = {};
+    try { seen = JSON.parse(localStorage.getItem("eo.arcSeen") || "{}"); } catch (e) {} if (seen[key]) return; const D = ARCS[st.id], line = D && D.say && D.say[st.w]; if (!line) return;
+    seen[key] = Date.now(); try { localStorage.setItem("eo.arcSeen", JSON.stringify(seen)); } catch (e) {} try { EOADV.note(null, line, { once: key }); } catch (e) {} }
   function free() { if (!A) return; try { A.grp.parent && A.grp.parent.remove(A.grp); A.sky.parent && A.sky.parent.remove(A.sky); A.grp.traverse(o => { o.geometry && o.geometry.dispose(); }); A.sky.traverse(o => { o.geometry && o.geometry.dispose(); }); } catch (e) {} A = null; }
   function frame(now) { requestAnimationFrame(frame); try { frame1(now); } catch (e) { window.__arcErr = String(e && e.stack || e); } }
   function frame1(now) { const dt = Math.min(.1, (now - last) / 1e3); last = now; const m = M(); if (!m || !m.scene || !m.terrainView || !E3()) return;
     if (document.body.classList.contains("eolay-base") || document.body.classList.contains("in-battle")) return;
     const st = state(Date.now()); if (!st) { free(); return; } const key = st.id + ":" + (st.prev ? "p" : st.k);
     if (!A || A.key !== key) { free(); const D = ARCS[st.id]; if (!D) return; const E = E3(); A = { key, id: st.id, grp: new E.Group(), sky: new E.Group(), site: sites(), t0: now }; A.grp.name = "eo-arc"; m.scene.add(A.grp); m.scene.add(A.sky); try { D.build(A); for (let j = 0; j < 14; j++) D.tick(A, st, 40 + j * .5, .5); } catch (e) { console.warn("arc build", st.id, e); free(); return; } }
-    try { const c = m.camera.position, g = m.controls.target, yaw = Math.atan2(c.x - g.x, c.z - g.z); A.sky.position.set(g.x - Math.sin(yaw) * 20, g.y, g.z - Math.cos(yaw) * 20); A.sky.rotation.y = yaw; ARCS[A.id].tick(A, st, (now - A.t0) / 1e3 + 40, dt); } catch (e) { console.warn("arc tick", e); free(); } }
+    sayWeek(st); try { const c = m.camera.position, g = m.controls.target, yaw = Math.atan2(c.x - g.x, c.z - g.z); A.sky.position.set(g.x - Math.sin(yaw) * 20, g.y, g.z - Math.cos(yaw) * 20); A.sky.rotation.y = yaw; ARCS[A.id].tick(A, st, (now - A.t0) / 1e3 + 40, dt); } catch (e) { console.warn("arc tick", e); free(); } }
   requestAnimationFrame(frame);
   window.EOARCS = { ARCS, state, preview(id, w) { try { if (id == null) localStorage.removeItem("eo.arcPrev"); else localStorage.setItem("eo.arcPrev", JSON.stringify({ id, w })); } catch (e) {} free(); }, idOf, free, cur: () => A };
 })();
