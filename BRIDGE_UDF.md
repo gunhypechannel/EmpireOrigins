@@ -119,3 +119,10 @@ EO now runs on UDF's v737 clock (`echo.js`, computed, so no live sync is needed)
 - Care: Feed (food, every 2 h) and Play (free, every 4 h) raise bond (levels 1–10). Mood falls slowly after 3 h without food / 5 h without play; beasts never leave or come to harm. The best Happy beast of each kind gives +0.4% × bond of one bonus (march speed, mounted attack, gathering, crafting, troop health, wall defence, ranged attack); Content gives half.
 - City: a fenced straw paddock outside the gate (13, 41) with the same sculpted rigs as the map (`ef.mkBeast`), idling, turning slowly and taking unhurried steps; scenery inside the fence is cleared.
 - Hooks (p151): `EOSANCT.post` after a beast fight, `EOSANCT.mods` in the hero-bonus sum, `ef.beastDefs` / `ef.mkBeast`. Engine action `sanct` (`feed`/`play`/`name`/`seen`).
+
+## v152 — The Titan War Room + the Last Stand (EO's take on Titans and live finales)
+- No new bosses: works on the titans EO already has (weekly boss, Ancient World Bosses, Elemental Titans, Convergence, Ancient Gods). "Current titan" = the weekly boss while it walks, else the wounded titan nearest to falling.
+- War Room (Realm tile): health, phase, time left, your damage/place, top three, Find/Attack; Your Titan Record (`p.titans`, last 24); Titans of the world list with Find.
+- Last Stand: a map banner when the current titan is ≤ 10% health.
+- Killing blow (hook `EOTITAN.slain` at the start of `bossDefeated`): +50 Starshards; first time also the title Titanslayer and the Titanfall Standard (Wardrobe `p.wd.sea`); a server notice.
+- Live finale: every human who fought gets `p.tfin` and sees a slow-fading finale card (killing blow, top three, your place and share). Engine action `titan` (`seen`).
