@@ -31,6 +31,7 @@
   /* ---------- the page ---------- */
   const css = document.createElement("style"); css.id = "realm-css";
   css.textContent = `
+#rlm button{text-transform:none;letter-spacing:normal;font-family:inherit}
 #rlm{position:fixed;inset:0;z-index:60;display:none;background:rgba(6,4,2,.62);backdrop-filter:blur(3px)}
 #rlm.on{display:block}
 #rlm .rl-pg{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:min(640px,calc(100% - 16px));transform:translateX(-50%);
