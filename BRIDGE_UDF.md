@@ -137,3 +137,7 @@ EO now runs on UDF's v737 clock (`echo.js`, computed, so no live sync is needed)
 - Lucky Wheel bets (EO's take on UDF v1159): a single Lucky spin can carry ×2 or ×3 (3,000 / 8,000 food and wood, scaled by age; never Starshards or ◆); the prize is multiplied. Not on the Golden Wheel or ×10 spins.
 - Free Games: 6% of Lucky spins that weren't free give 3 free spins (`wheel.free`), with a slow-fading banner after the wheel settles.
 - The artifact is at its 511-file limit, so `art/sfx/battle.mp3` is embedded in the page (`window.EOSFXB`, generated at build time into the gitignored `tools/src/_sfxb.gen.js`) and used when the file can't be fetched.
+
+## v155 — bridge code carries the Realm (read by UDF v1228)
+- EO2 payload gains `x: {tf, ts, cx, lg, bs, sr}`: titans fought, killing blows, Codex relics (of 12), legendary pieces, beasts raised, best Season Road tier (0–40, kept in `p.srBest` across seasons). Old UDF builds ignore `x`.
+- Fixed: `e` (age index) was 0 for World War empires because EO calls that age "worldwar".
