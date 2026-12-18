@@ -5396,7 +5396,7 @@ body.panel-open #eogoals,body.in-battle #eogoals,body.eo-cine #eogoals{display:n
 #eoinst .card{width:min(96vw,420px);margin-bottom:max(16px,env(safe-area-inset-bottom));padding:16px;border-radius:20px;background:var(--eo-card,#1b140e);border:1px solid rgba(255,194,122,.45);color:#ece2d4;font-family:var(--f-body,system-ui)}
 #eoinst h2{margin:0 0 8px;font:800 21px var(--f-display,system-ui);color:#fff3dc}#eoinst ol{margin:0 0 12px;padding-left:22px;font-size:16px;line-height:1.6}#eoinst b{color:#ffd36b}
 #eoinst button{width:100%;min-height:46px;border-radius:13px;border:1px solid #ffe6a6;background:var(--eo-btn,linear-gradient(180deg,#ffdc85,#c9821c));color:#2b1a04;font:800 14px var(--f-display,system-ui);letter-spacing:.08em;text-transform:uppercase}`,document.head.appendChild(e)}async function s(){if(n){n.prompt();try{await n.userChoice}catch{}n=null;return}a(),document.getElementById("eoinst")?.remove();const e=document.createElement("div");e.id="eoinst",e.innerHTML=c?'<div class="card"><h2>Put Empire Origins on your home screen</h2><ol><li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open the game from its new icon.</li></ol><button>Got it</button></div>':`<div class="card"><h2>Put Empire Origins on your home screen</h2><ol><li>Tap the <b>three dots</b> in the browser's corner.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Open the game from its new icon.</li></ol><button>Got it</button></div>`,document.body.appendChild(e),e.addEventListener("click",t=>{(t.target===e||t.target.tagName==="BUTTON")&&e.remove()})}function d(){const e=document.createElement("button");return e.type="button",e.className="eoinst-btn",e.dataset.eoinst="1",e.innerHTML=r+"Install the app",e.addEventListener("click",t=>{t.preventDefault(),t.stopPropagation();try{ef.ui.menuOpen(!1)}catch{}s()}),e}setInterval(()=>{try{a();const e=document.querySelector("#loginForm");if(e&&!e.querySelector("[data-eoinst]")&&e.offsetParent&&e.appendChild(d()),document.body.classList.contains("menu-open")){const t=document.querySelector("#gmenu .gm-list");if(t&&!t.querySelector("[data-eoinst]")){const o=d();o.className="gl",o.innerHTML=r+"<span>Install the app</span>",t.appendChild(o)}}}catch{}},700),window.EOINSTALL={install:s}})();</script>
-<script>(function(){"use strict";const l="v165",p=()=>window.ef&&ef.store&&ef.store.me,b=e=>String(e??"").replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]),f='<svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12.5h5"></path></svg>';function u(){const e=document.querySelector("#gmenu .gm-list");if(!e||e.querySelector("[data-eofb]"))return;const t=document.createElement("button");t.className="gl",t.dataset.eofb="1",t.innerHTML=f+"<span>Send feedback</span>",t.addEventListener("click",a=>{a.stopPropagation();try{ef.ui.menuOpen(!1)}catch{}c()}),e.appendChild(t)}function g(){const e=p(),t=document.body;let a=t.dataset.tab||"";if(t.classList.contains("panel-open"))try{a+=" / "+ef.ui.panelKind}catch{}const n=e&&e.buildings&&e.buildings.command&&e.buildings.command.level;return`${l} \xB7 ${e?e.era:"?"} age \xB7 hall ${n||"?"} \xB7 ${a} \xB7 ${innerWidth}\xD7${innerHeight} \xB7 ${(navigator.userAgent.match(/\(([^)]+)\)/)||[,""])[1].slice(0,60)}`}function m(){if(document.getElementById("eofb-css"))return;const e=document.createElement("style");e.id="eofb-css",e.textContent=`
+<script>(function(){"use strict";const l="v166",p=()=>window.ef&&ef.store&&ef.store.me,b=e=>String(e??"").replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]),f='<svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12.5h5"></path></svg>';function u(){const e=document.querySelector("#gmenu .gm-list");if(!e||e.querySelector("[data-eofb]"))return;const t=document.createElement("button");t.className="gl",t.dataset.eofb="1",t.innerHTML=f+"<span>Send feedback</span>",t.addEventListener("click",a=>{a.stopPropagation();try{ef.ui.menuOpen(!1)}catch{}c()}),e.appendChild(t)}function g(){const e=p(),t=document.body;let a=t.dataset.tab||"";if(t.classList.contains("panel-open"))try{a+=" / "+ef.ui.panelKind}catch{}const n=e&&e.buildings&&e.buildings.command&&e.buildings.command.level;return`${l} \xB7 ${e?e.era:"?"} age \xB7 hall ${n||"?"} \xB7 ${a} \xB7 ${innerWidth}\xD7${innerHeight} \xB7 ${(navigator.userAgent.match(/\(([^)]+)\)/)||[,""])[1].slice(0,60)}`}function m(){if(document.getElementById("eofb-css"))return;const e=document.createElement("style");e.id="eofb-css",e.textContent=`
 #eofb{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(5,4,3,.82)}
 #eofb .card{width:min(94vw,400px);padding:16px;border-radius:20px;background:var(--eo-card,#1b140e);border:1px solid var(--eo-edge,rgba(255,194,122,.42));box-shadow:var(--eo-glow);color:var(--text);font-family:var(--f-body)}
 #eofb h2{margin:0 0 4px;font:800 22px var(--f-display);color:#fff3dc}#eofb p{margin:0 0 10px;color:#d9c6a6;font-size:14px}
@@ -8711,6 +8711,74 @@ body.fin-film #eorail,body.fin-film .ed-live{opacity:0!important;pointer-events:
     try { g.store.setMeta("sea8", String(Date.now())); } catch (e) {} }
   setInterval(() => { try { move(); } catch (e) {} }, 3000);
   window.EOSEA8 = { move };
+})();
+
+</script>
+<script>/* v166 Cloud Save */
+/* Empire Origins — Cloud Save (v166), the first step toward UDF's shared online world: your world, saved to the same
+   Supabase project as Ultra Deep Field under a private cloud code, so it can be loaded on any device (the website, the
+   desktop app, a phone).
+   • Make a cloud code: the world is uploaded and the code is shown once to write down; this device then backs up by itself
+     every 15 minutes while you play (and when you tap Back up now).
+   • Load on another device: type the code, check the name and date, and replace that device's world with it.
+   • Only the code's SHA-256 is stored on the server; the table can't be listed or read without the code (row-level
+     security with no policies; three functions do the work: eo_cloud_put, eo_cloud_get, eo_cloud_info).
+   The claude.ai copy already saves to your Claude account by itself; it can make and back up a code, and loading a code
+   works on the website and in the desktop app. A shared world for everyone is the next step after this. */
+(function () {
+  "use strict";
+  const R = window.EOREALM; if (!R) return;
+  const URL0 = "https://slubtpfnimxtrfcozvhk.supabase.co", KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNsdWJ0cGZuaW14dHJmY296dmhrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM0NzQ4MjEsImV4cCI6MjEwOTA1MDgyMX0.WL1KcDXjxF2hrUpjojUSooiMwffCI8HSzuVhlX3bQZw";
+  const LS = { code: "eo.cloud.code", at: "eo.cloud.at", sv: "eo.cloud.sv" }, W = "ef.offline.v2", EMP = "ef.empire.v3", TOK = "ef.token";
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  const inClaude = () => !!(window.claude && window.claude.use);
+  async function rpc(fn, body) { if (window.__eoCloudMock) return window.__eoCloudMock(fn, body); const r = await fetch(`${URL0}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) { let m = ""; try { m = (await r.json()).message; } catch (e) {} throw new Error(m || "The cloud answered " + r.status); } return r.json(); }
+  const A = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+  function newCode() { const b = new Uint8Array(16); crypto.getRandomValues(b); let s = ""; for (let i = 0; i < 16; i++) { s += A[b[i] % A.length]; if (i % 4 === 3 && i < 15) s += "-"; } return s; }
+  const norm = c => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/(.{4})(?=.)/g, "$1-");
+  /* the world as this device keeps it, freshly written */
+  async function snapshot() { try { const g = window.EOALIEN && EOALIEN.g; g && g.store && g.store.flush && g.store.flush(true); } catch (e) {} await new Promise(z => setTimeout(z, 1800));
+    const w = get(W); if (!w) throw new Error("There's no world on this device to save yet"); const me = R.me();
+    return { s: JSON.stringify({ v: 1, eo: 1, at: Date.now(), world: w, empire: get(EMP), token: get(TOK), name: me ? me.name : "" }), name: me ? me.name : "" }; }
+  let busy = false, last = { at: +get(LS.at) || 0, err: "" };
+  async function backup(code, quiet) { if (busy) return false; busy = true; try { const S = await snapshot(); await rpc("eo_cloud_put", { p_code: code, p_data: S.s, p_name: S.name }); last = { at: Date.now(), err: "", kb: Math.round(S.s.length / 1024) }; set(LS.at, String(last.at)); if (!quiet) R.toast("Saved to the cloud ☁️"); return true; }
+    catch (e) { last.err = String(e.message || e); if (!quiet) R.toast(/Failed to fetch|NetworkError|Load failed/.test(last.err) ? "Couldn't reach the cloud from here" : last.err, "warn"); return false; } finally { busy = false; R.isOpen("cloud") && R.refresh(); } }
+  /* back up on its own every 15 minutes while linked */
+  setInterval(() => { const c = get(LS.code); if (c && !document.hidden && Date.now() - (+get(LS.at) || 0) > 15 * 6e4) backup(c, true); }, 6e4);
+  async function restore(code) { const r = await rpc("eo_cloud_get", { p_code: code }); const row = r && r[0]; if (!row) throw new Error("No world saved under that code"); const d = JSON.parse(row.data); if (!d || !d.world) throw new Error("That save can't be read");
+    set(W, d.world); set(EMP, d.empire || null); if (d.token) set(TOK, d.token); set(LS.code, code); set(LS.at, String(Date.now())); return d; }
+
+  /* ---------- the page ---------- */
+  let show = false, look = null, typed = "", step = 0;
+  const when = t => t ? new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "never";
+  function html() { const code = get(LS.code);
+    const top = code ? `<div class="rl-card"><div class="rl-row"><div class="rl-ic">☁️</div><div class="rl-grow"><b>This world is backed up</b><small>Last backup: ${when(+get(LS.at))}${last.kb ? ` · ${last.kb.toLocaleString()} KB` : ""} · backs up by itself every 15 minutes while you play</small>${last.err ? `<small style="color:#ff9a7a">${R.esc(/Failed to fetch|NetworkError|Load failed/.test(last.err) ? "Couldn't reach the cloud from here" : last.err)}</small>` : ""}</div></div>
+        <div class="cs-code">${show ? R.esc(code) : "••••-••••-••••-••••"}</div><div class="rl-row" style="gap:6px;justify-content:center;flex-wrap:wrap"><button class="rl-btn ghost" data-a="show">${show ? "Hide code" : "Show code"}</button><button class="rl-btn ghost" data-a="copy">Copy code</button><button class="rl-btn" data-a="now"${busy ? " disabled" : ""}>${busy ? "Saving…" : "Back up now"}</button></div>
+        <p class="rl-note">Keep the code private: anyone who has it can load your world. To play on another device, open Cloud Save there and type the code.</p><div style="text-align:center"><button class="rl-btn ghost" data-a="unlink" style="font-size:12px">Stop backing up on this device</button></div></div>`
+      : `<div class="rl-card"><div class="rl-row"><div class="rl-ic">☁️</div><div class="rl-grow"><b>Save this world to the cloud</b><small>You get a private cloud code. Type it on any other device (the website, the desktop app, a phone) to carry on there.${inClaude() ? " This copy already saves to your Claude account by itself; the code lets you take the world elsewhere." : ""}</small></div></div><div style="text-align:center;margin-top:10px"><button class="rl-btn" data-a="make"${busy ? " disabled" : ""}>${busy ? "Saving…" : "Make a cloud code"}</button></div></div>`;
+    const load = `<div class="rl-sec">Load a world from another device</div><div class="rl-card"><input class="cs-in" id="cs-in" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${R.esc(typed)}"><div style="text-align:center;margin-top:8px"><button class="rl-btn ghost" data-a="find">Find the save</button></div>
+      ${look ? look.err ? `<p class="rl-note" style="color:#ff9a7a">${R.esc(look.err)}</p>` : `<div class="rl-row" style="margin-top:10px"><div class="rl-grow"><b>${R.esc(look.name || "A world")}</b><small>Saved ${when(Date.parse(look.updated_at))} · ${Math.round((look.bytes || 0) / 1024).toLocaleString()} KB</small></div></div>
+        ${inClaude() ? `<p class="rl-note">Loading a cloud code works on the website and in the desktop app. This copy keeps its own world in your Claude account.</p>` : step ? `<p class="rl-note" style="color:#ffd56a">This replaces the world on this device with the one above. The world here now is lost unless it has its own cloud code.</p><div style="text-align:center"><button class="rl-btn" data-a="load2">Yes, replace it and reload</button> <button class="rl-btn ghost" data-a="cancel">Cancel</button></div>` : `<div style="text-align:center;margin-top:8px"><button class="rl-btn" data-a="load1">Load this world here</button></div>`}` : ""}</div>`;
+    return top + load; }
+  function after(b) { const i = b.querySelector("#cs-in"); if (i) i.oninput = () => { typed = i.value; look = null; step = 0; }; }
+  async function onClick(el) { const a = el.dataset.a, code = get(LS.code);
+    if (a === "make") { const c = newCode(); const ok = await backup(c); if (ok) { set(LS.code, c); show = true; } return R.refresh(); }
+    if (a === "now" && code) return backup(code);
+    if (a === "show") { show = !show; return R.refresh(); }
+    if (a === "copy" && code) { try { await navigator.clipboard.writeText(code); R.toast("Code copied"); } catch (e) { show = true; R.refresh(); R.toast("Copy it from the screen", "warn"); } return; }
+    if (a === "unlink") { set(LS.code, null); set(LS.at, null); show = false; R.toast("This device won't back up anymore. The cloud save is still there."); return R.refresh(); }
+    if (a === "find") { const c = norm(typed); typed = c; step = 0; if (c.replace(/-/g, "").length < 16) { look = { err: "A cloud code has 16 letters and numbers" }; return R.refresh(); }
+      try { const r = await rpc("eo_cloud_info", { p_code: c }); look = r && r[0] ? r[0] : { err: "No world saved under that code" }; } catch (e) { look = { err: /Failed to fetch|NetworkError|Load failed/.test(String(e.message)) ? "Couldn't reach the cloud from here" : String(e.message) }; } return R.refresh(); }
+    if (a === "load1") { step = 1; return R.refresh(); } if (a === "cancel") { step = 0; return R.refresh(); }
+    if (a === "load2" && !inClaude()) { try { await restore(norm(typed)); R.toast("World loaded. Reloading…"); setTimeout(() => location.reload(), 900); } catch (e) { look = { err: String(e.message || e) }; step = 0; R.refresh(); } } }
+  function open() { show = false; R.page({ key: "cloud", kick: "Your realm", title: "Cloud Save", sub: "Carry your world to any device", html, onClick, after }); }
+  const css = document.createElement("style"); css.textContent = `
+#rlm .cs-code{margin:12px 0 10px;text-align:center;font:800 22px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#ffe3a0;background:rgba(0,0,0,.35);border:1px dashed rgba(255,194,122,.45);border-radius:12px;padding:12px 6px;user-select:all}
+#rlm .cs-in{width:100%;box-sizing:border-box;background:#120d08;border:1px solid rgba(255,194,122,.4);border-radius:10px;color:#fff1d2;padding:11px 12px;font:700 17px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-align:center;text-transform:uppercase}`;
+  document.head.appendChild(css);
+  R.add({ key: "cloud", order: 95, icon: "☁️", name: "Cloud Save", desc: () => get(LS.code) ? `Backed up ${when(+get(LS.at))}` : "Carry your world to any device", open });
+  window.EOCLOUD = { open, backup, restore, newCode, norm, rpc };
 })();
 
 </script>
