@@ -197,3 +197,10 @@ weeks to come stay sealed. No new lore (UI names "Realm Herald" and "Season Log"
 - Raids between real players: 3-day shield on joining, 12 hours after being raided (host battle hook).
 - Sign-in: the UDF account (supabase-js 2.45.4, storageKey "udf.auth", shared with UDF on gunhypechannel.github.io).
 - Tested over the BroadcastChannel test transport with two tabs (join, commands, own record, host handover, leave).
+
+## v169 (2026-12-18): NHALIS IN THE SKY (owner: our world is Nhalis's neighbour; "do whatever is most logical")
+nhalis.js: when the view looks past the edge of the world, Nhalis hangs in the far haze (painted on its own canvas above the
+map: the map's haze pass washes 3D objects there out), textured, soft night side, a rim of air, one turn in ~25 minutes, slow
+fades; never in the base or battle. No words. Also sayOf counts years from EOECHO.PRO (year-2 lines no longer start one
+season early). The ground-view story (four Aetherion seasons, Black Stone link, Sky Records, the rest of UDF's calendar) is
+drafted for approval in the doc "Empire Origins: the story from the ground".
