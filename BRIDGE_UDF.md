@@ -173,3 +173,14 @@ EO's take on UDF's Galactic News and "Read the whole season" (herald.js). The He
 hero's line for this week, the season's end or finale, the titan of the moment, recent results, festivals, invasion camps,
 the Catacombs, the Bazaar and the Season Road. The Season Log keeps every weekly line already said, season by season;
 weeks to come stay sealed. No new lore (UI names "Realm Herald" and "Season Log" sent to the owner with the v162 drafts).
+
+## v162–v166 (2026-12-17), approved by the owner ("Approve all, release")
+- v162 SEASON FINALES (finale.js): the season's last week's weekly boss is its finale titan (EOFIN.weekType first, then the
+  Chronicle, then invasions); staged letterboxed arrival with three lines; held (+100 Starshards and a Titan Core per fighter)
+  or lost; the Finale Record (world meta "eofin"); carved sigil slabs in a ring round the pyramid; replay films.
+- v163 THE OMEN BOARD (omens.js): 12 omens / 4 threads, unlocked by world deeds counted from first opening; title Reader of Omens.
+- v164 FIGHT SONGS (fightmusic.js, Web Audio, titan/finale/boss/raid) and THE ROYAL LOCKER (locker.js: 3D Standard, 6 looks, compare).
+- v165 EIGHT-WEEK SEASONS (season8.js): EOECHO VP_LEN 56 days from 9 Nov 2026 like UDF; arcs keep four two-week stages with nine
+  lines; second-cycle lines (SAYC2) for every season; Season Road 800 XP a tier; one-time renumbering of season records.
+- v166 CLOUD SAVE (cloudsave.js): Supabase project Ultradeepfield, table eo_cloud (RLS on, no policies) and functions
+  eo_cloud_put / eo_cloud_get / eo_cloud_info (code stored as SHA-256 only).
