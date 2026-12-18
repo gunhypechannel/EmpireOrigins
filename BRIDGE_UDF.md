@@ -167,3 +167,9 @@ EO now runs on UDF's v737 clock (`echo.js`, computed, so no live sync is needed)
 ## v160 — sculpted invasion units + the Battle Lab Stress test
 - `unitmodels.js`: the Continuum (Sentinel walker, six-legged Stalker, Resurrection Ark tower with three slow rings around a red heart) and the Hollow Choir (Null Seeker bone hound, Eclipse Reaver with crescent blade wings, the Pale Cantor with four blade wings and a gold halo) are built in code from textured parts (black chrome + red light; weathered bone, obsidian + gold/violet light) and replace the borrowed rigs' meshes on the map and in battle (wrap of `EOBOSS`; the rig still drives position, phases and hits). Slow motion only.
 - Battle Lab → Stress test: every boss, titan, beast and invasion unit (41) fights a Space Age stress army (3,000 of every modern/space unit) through `EOALIEN.labBoss`; each row checks the report (rounds, damage, health, phase, survivors) and that the model builds, with timing and Replay. The Titans tab now groups invasion units under "Invasion forces" (they used to show under Wild Beasts).
+
+## v161 (2026-12-17): the Realm Herald and the Season Log
+EO's take on UDF's Galactic News and "Read the whole season" (herald.js). The Herald (first tile in the Realm) shows the
+hero's line for this week, the season's end or finale, the titan of the moment, recent results, festivals, invasion camps,
+the Catacombs, the Bazaar and the Season Road. The Season Log keeps every weekly line already said, season by season;
+weeks to come stay sealed. No new lore (UI names "Realm Herald" and "Season Log" sent to the owner with the v162 drafts).
