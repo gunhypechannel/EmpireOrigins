@@ -188,5 +188,5 @@ body.panel-open #rlttl,body.rl-open #rlttl{display:none}
   R.add({ key: "wardrobe", order: 10, icon: "👑", name: "Royal Wardrobe", desc: () => { const p = R.me(); return p ? `${all(p).filter(x => owns(p, x)).length} of ${all(p).length} pieces earned` : "Banners, frames and titles"; },
     badge: () => { const p = R.me(); return p ? all(p).filter(x => owns(p, x) && !seen()[x.id] && !Object.values(DEF).includes(x.id)).length : 0; }, open });
   /* tapping your own portrait opens the Wardrobe from the profile */
-  window.EOWARDROBE = { P, BY, owns, eq, find, all, open, cloth, clothCanvas, emblem };
+  window.EOWARDROBE = { P, BY, owns, eq, find, all, open, cloth, clothCanvas, emblem, FR };
 })();

@@ -1,13 +1,13 @@
 /* Empire Origins — the Season Road (v148), Empire Origins' own take on UDF's Void Pass.
-   One road per Echo Season (28 days, the seasons EO already shares with UDF): 40 tiers of 400 XP. Season XP is ruler XP
+   One road per Echo Season (56 days since v165, the seasons EO shares with UDF): 40 tiers of 800 XP. Season XP is ruler XP
    (every build, study, gather, battle, giant and new age), counted by the engine as it is granted (EOPASS.xp is called
    from grantPlayerXp, patched in p148), so nothing is missed between visits. Every 10th tier is a Road Cache; tiers 10,
    20 and 30 also give the season's own banner, frame and title for the Royal Wardrobe. Free for everyone, earn only. */
 (function () {
   "use strict";
   const R = window.EOREALM; if (!R) return;
-  const TIERS = 40, PER = 400;
-  const sea = t => { try { return EOECHO.season(t); } catch (e) { const L = 28 * 864e5, k = Math.floor((t - 1794182400000) / L); return { k, name: "Season " + (k + 1), echo: "", start: 1794182400000 + k * L, end: 1794182400000 + (k + 1) * L }; } };
+  const TIERS = 40, PER = 800; /* v165: eight-week seasons, twice the XP a tier */
+  const sea = t => { try { return EOECHO.season(t); } catch (e) { const L = 56 * 864e5, k = Math.floor((t - 1794182400000) / L); return { k, name: "Season " + (k + 1), echo: "", start: 1794182400000 + k * L, end: 1794182400000 + (k + 1) * L }; } };
   /* called by the engine for every bit of ruler XP */
   window.EOPASS = { xp(p, n, now) { if (!(n > 0)) return; const s = sea(now || Date.now()); const S = p.psx && p.psx.k === s.k ? p.psx : (p.psx = { k: s.k, x: 0, got: [] }); S.x += n; } };
   const cur = (p, t) => { const s = sea(t); return p && p.psx && p.psx.k === s.k ? p.psx : { k: s.k, x: 0, got: [] }; };

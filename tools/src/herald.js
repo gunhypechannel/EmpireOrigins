@@ -24,7 +24,7 @@
     const x = seaAt(T); if (!x) return ""; return `<div class="rl-card"><div class="rl-row"><div class="rl-ic">⏳</div><div class="rl-grow"><b>${R.esc(x.s.echo || x.s.name)} ends in ${left(x.s.end - T)}</b><small>The next season begins ${dd(x.s.end)}.</small></div></div></div>`; }
   function titanCard() { try { const c = window.EOTITAN && EOTITAN.current(); if (!c) return ""; const pct = Math.max(0, Math.round(c.f * 100));
     return `<div class="rl-card"><div class="rl-row"><div class="rl-ic">⚔️</div><div class="rl-grow"><b>${R.esc(c.e.name || (c.d && c.d.name) || "A titan")}</b><small>${pct}% health left${c.e.expires ? ` · leaves in ${left(c.e.expires - Date.now())}` : ""}</small><div class="rl-bar" style="margin-top:6px"><i style="width:${pct}%"></i></div></div><button class="rl-btn" data-a="go" data-k="titan">War Room</button></div></div>`; } catch (e) { return ""; } }
-  function weekCard(T) { const x = seaAt(T), st = weekNow(T); if (!x || !st) return ""; const say = (A().ARCS[st.id] || {}).say || [], n = weeksOf(), ln = lineOf(say, st.w);
+  function weekCard(T) { const x = seaAt(T), st = weekNow(T); if (!x || !st) return ""; const say = A().sayOf ? A().sayOf(st.id, st.k) : (A().ARCS[st.id] || {}).say || [], n = weeksOf(), ln = lineOf(say, st.w);
     return `<div class="rl-card hr-lead"><small class="hr-k">${st.w ? `Week ${st.w} of ${n}` : "Before the season"} · ${R.esc((A().ARCS[st.id] || {}).kick || x.s.echo)}</small>
       ${ln ? `<p class="hr-q">“${R.esc(ln)}”</p>` : `<p class="hr-q" style="opacity:.6">The land is quiet this week.</p>`}<div class="rl-row"><small class="rl-grow" style="opacity:.7">The hero's word on the map this week</small><button class="rl-btn ghost" data-a="log">Read the whole season</button></div></div>`; }
   function recentCard(p) { const L = []; try { if (window.EOFIN && EOFIN.recent) L.push(...EOFIN.recent(4)); } catch (e) {}
@@ -54,7 +54,7 @@
   function seasons(T) { const e = E(); if (!e) return []; const now = e.season(T), out = []; for (let k = now.k; k >= 0; k--) out.push(e.season(e.SRV0 + k * e.VP_LEN + HOUR)); return out; }
   function logHTML() { const T = Date.now(), e = E(), a = A(); if (!e || !a) return `<div class="rl-card"><small>The season calendar isn't loaded.</small></div>`;
     const st = weekNow(T), n = weeksOf(), L = seasons(T); if (logOpen < 0 && L[0]) logOpen = L[0].k;
-    return `<p class="rl-note">Every line your hero has said about the land, season by season. Weeks still to come stay sealed until they arrive.</p>` + L.map(s => { const id = a.idOf(s), D = a.ARCS[id] || {}, say = D.say || [], cur = s.k === (st && st.k), open = s.k === logOpen;
+    return `<p class="rl-note">Every line your hero has said about the land, season by season. Weeks still to come stay sealed until they arrive.</p>` + L.map(s => { const id = a.idOf(s), D = a.ARCS[id] || {}, say = a.sayOf ? a.sayOf(id, s.k) : D.say || [], cur = s.k === (st && st.k), open = s.k === logOpen;
       const reached = cur ? (st ? st.w : 0) : n, fin = window.EOFIN && EOFIN.resultOf ? EOFIN.resultOf(s.k) : null;
       const rows = []; for (let w = 1; w <= n; w++) { const ln = lineOf(say, w), wk = s.start + (w - 1) * WEEK;
         rows.push(w <= reached && ln ? `<div class="sl-w"><small>Week ${w} · ${dd(wk)}</small><p>“${R.esc(ln)}”</p></div>` : `<div class="sl-w lock"><small>Week ${w} · ${dd(wk)}</small><p>${w <= reached ? "The land was quiet this week." : "Sealed until it arrives."}</p></div>`); }
