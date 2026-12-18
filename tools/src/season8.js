@@ -6,7 +6,7 @@
   "use strict";
   const G = () => { try { return window.EOALIEN && EOALIEN.g && EOALIEN.g.world ? EOALIEN.g : null; } catch (e) { return null; } };
   /* once per world: the rulers already in it when v165 arrives; anyone founded later starts on the new numbers */
-  function move() { const g = G(); if (!g) return; try { if (g.store.getMeta("sea8")) return; } catch (e) { return; }
+  function move() { const g = G(); if (!g || (window.EOSW && EOSW.client && EOSW.client())) return; try { if (g.store.getMeta("sea8")) return; } catch (e) { return; }
     for (const p of g.players.values()) { if (p.bot) continue;
       try { if (p.psx && typeof p.psx.k === "number") p.psx.k = Math.floor(p.psx.k / 2); if (p.echoSea && typeof p.echoSea.k === "number") p.echoSea.k = Math.floor(p.echoSea.k / 2); } catch (e) {}
       try { g.touch(p); } catch (e) {} }

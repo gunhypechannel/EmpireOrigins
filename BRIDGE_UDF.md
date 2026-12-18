@@ -184,3 +184,16 @@ weeks to come stay sealed. No new lore (UI names "Realm Herald" and "Season Log"
   lines; second-cycle lines (SAYC2) for every season; Season Road 800 XP a tier; one-time renumbering of season records.
 - v166 CLOUD SAVE (cloudsave.js): Supabase project Ultradeepfield, table eo_cloud (RLS on, no policies) and functions
   eo_cloud_put / eo_cloud_get / eo_cloud_info (code stored as SHA-256 only).
+
+## v168 (2026-12-18): THE SHARED REALM (owner: "build the shared world just like UDF", "do whatever is most logical")
+- Supabase: Empire Origins lives in its own schema `eo` (cloud, world, world_part, member, cmd), RLS on with no policies,
+  no API usage for anon; reached only through public.eo_* security-definer functions. Realtime policies eo_topics_read /
+  eo_topics_write cover only eo:... topics (UDF's udf:... policy untouched). Owner asked for the two games to be partitioned.
+- Host lease (40 s, renewed every 12 s) decides which player's device runs the world; it loads the last save (eo_world_load,
+  host only), saves every minute and on close (parts ≤ 800 kB, gzip+base64). Players' commands: eo_cmd (stamped with
+  auth.uid()) → realtime.send to private eo:host:main → the host runs them and answers on eo:u:<uid> (REST broadcast).
+  Players boot a read-only copy of the world (no clock, never saved locally); 'me' pushed after each command and every 2 s.
+- Joining keeps the single-player world on the device (eo.sw.solo) and brings the empire along once; leaving restores it.
+- Raids between real players: 3-day shield on joining, 12 hours after being raided (host battle hook).
+- Sign-in: the UDF account (supabase-js 2.45.4, storageKey "udf.auth", shared with UDF on gunhypechannel.github.io).
+- Tested over the BroadcastChannel test transport with two tabs (join, commands, own record, host handover, leave).

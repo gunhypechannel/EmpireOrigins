@@ -28,7 +28,7 @@
   async function backup(code, quiet) { if (busy) return false; busy = true; try { const S = await snapshot(); await rpc("eo_cloud_put", { p_code: code, p_data: S.s, p_name: S.name }); last = { at: Date.now(), err: "", kb: Math.round(S.s.length / 1024) }; set(LS.at, String(last.at)); if (!quiet) R.toast("Saved to the cloud ☁️"); return true; }
     catch (e) { last.err = String(e.message || e); if (!quiet) R.toast(/Failed to fetch|NetworkError|Load failed/.test(last.err) ? "Couldn't reach the cloud from here" : last.err, "warn"); return false; } finally { busy = false; R.isOpen("cloud") && R.refresh(); } }
   /* back up on its own every 15 minutes while linked */
-  setInterval(() => { const c = get(LS.code); if (c && !document.hidden && Date.now() - (+get(LS.at) || 0) > 15 * 6e4) backup(c, true); }, 6e4);
+  setInterval(() => { const c = get(LS.code); if (window.EOSW && EOSW.on && EOSW.on()) return; if (c && !document.hidden && Date.now() - (+get(LS.at) || 0) > 15 * 6e4) backup(c, true); }, 6e4);
   async function restore(code) { const r = await rpc("eo_cloud_get", { p_code: code }); const row = r && r[0]; if (!row) throw new Error("No world saved under that code"); const d = JSON.parse(row.data); if (!d || !d.world) throw new Error("That save can't be read");
     set(W, d.world); set(EMP, d.empire || null); if (d.token) set(TOK, d.token); set(LS.code, code); set(LS.at, String(Date.now())); return d; }
 

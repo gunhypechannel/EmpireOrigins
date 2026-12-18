@@ -19,6 +19,7 @@
   const DAY = 864e5, HOUR = 36e5, WEEK = 7 * DAY, TAU = Math.PI * 2;
   const EC = () => window.EOECHO, AR = () => window.EOARCS;
   const G = () => { try { return window.EOALIEN && EOALIEN.g && EOALIEN.g.world ? EOALIEN.g : null; } catch (e) { return null; } };
+  const W = () => !(window.EOSW && EOSW.client && EOSW.client()); /* a Shared Realm player only reads: the host keeps the record */
   const ERAS = ["stone", "bronze", "iron", "classical", "medieval", "renaissance", "industrial", "worldwar", "modern", "space"];
   /* the finale titan of each season: the first whose age the strongest empire has reached */
   const FIN = { p0: ["tharok", "guardian"], ps: ["varkhoss", "warden", "guardian"], p1: ["omega0", "varkhoss", "warden", "guardian"], 0: ["wyrm", "devourer", "guardian"], 1: ["omega0", "varkhoss", "warden", "guardian"],
@@ -68,7 +69,7 @@
     try { window.EOARCH && EOARCH.log && C.forEach(([u]) => { const P = g.players.get(u); P && !P.bot && EOARCH.log(P, "fin", `Held the finale against ${ent.name}`, now); }); } catch (e) {}
   } catch (e) { console.warn("fin held", e); } }
   /* lost: the season ends with the titan still standing */
-  function sweep() { const g = G(); if (!g) return; const m = load(g), T = g.now ? g.now() : Date.now(); let ch = false;
+  function sweep() { const g = G(); if (!g || !W()) return; const m = load(g), T = g.now ? g.now() : Date.now(); let ch = false;
     for (const k in m.s) { const r = m.s[k]; if (r.r) continue; const e = r.ent && g.world.entities.get(r.ent), alive = e && (e.hp ?? 0) > 0;
       if (T >= (r.end || 0) || (!e && T >= r.at + HOUR)) { r.r = "lost"; r.t = Math.min(T, r.end || T); ch = true; } else if (!alive && e) { /* fell without the hook: count it */ r.r = "held"; r.t = T; r.kb = r.kb || ""; ch = true; } }
     if (ch) { save(g, m); carve(true); } }
