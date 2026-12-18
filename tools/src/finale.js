@@ -21,11 +21,12 @@
   const G = () => { try { return window.EOALIEN && EOALIEN.g && EOALIEN.g.world ? EOALIEN.g : null; } catch (e) { return null; } };
   const ERAS = ["stone", "bronze", "iron", "classical", "medieval", "renaissance", "industrial", "worldwar", "modern", "space"];
   /* the finale titan of each season: the first whose age the strongest empire has reached */
-  const FIN = { p0: ["tharok", "guardian"], p1: ["omega0", "varkhoss", "warden", "guardian"], 0: ["wyrm", "devourer", "guardian"], 1: ["omega0", "varkhoss", "warden", "guardian"],
+  const FIN = { p0: ["tharok", "guardian"], ps: ["varkhoss", "warden", "guardian"], p1: ["omega0", "varkhoss", "warden", "guardian"], 0: ["wyrm", "devourer", "guardian"], 1: ["omega0", "varkhoss", "warden", "guardian"],
     2: ["ignaroth", "colossus"], 3: ["brood", "guardian"], 4: ["mirrorgate", "warden", "guardian"], 5: ["wyrm", "devourer", "warden"], 6: ["shardcol", "guardian"], 7: ["morvath", "colossus"], 8: ["eryndor", "warden", "guardian"], 9: ["solkaris", "colossus"] };
   /* DRAFT lines for the owner's approval: three for the arrival, then held and lost. {boss} is the titan's name. */
   const LINES = {
     p0: ["Every fire round the pyramid flared at once, and then went out.", "The ground is shaking from the east. Not an earthquake. Footsteps.", "This is what the omens were warning us about: {boss}.", "{boss} is down. The omens were a warning, and we listened.", "{boss} walked away from us, and the omens have gone quiet. We weren't ready."],
+    ps: ["The beam went dark all at once.", "Far out past the hills, something is coming down the path the light made.", "This is what answered the call: {boss}.", "{boss} is down. Whatever sent it will know we answered back.", "{boss} has gone back the way it came. The pyramid is silent, and so is the sky."],
     p1: ["The last standing stone is lit. The circle is closed.", "The count has stopped. Everything has gone very quiet.", "Whatever the stones were counting down to is here: {boss}.", "{boss} has fallen. The stones have gone dark. The count is over, for now.", "{boss} outlasted the count. The stones are dark, but nobody feels safe."],
     0: ["The coast has split open from end to end.", "The sea is pulling back from the shore. Much too far.", "The Serpent has come ashore: {boss}.", "{boss} has been driven back into the deep. The coast is ours again.", "{boss} slid back into the sea on its own terms. The coast will remember."],
     1: ["The lattice has lit up all at once, every shard humming the same note.", "The black stone beside the pyramid has cracked open from inside.", "Something has climbed out of the black stone: {boss}.", "{boss} is broken, and the lattice has gone silent.", "{boss} has gone back into the stone. The lattice still hums at night."],
@@ -42,7 +43,7 @@
   const fill = (s, ty) => String(s || "").replace(/\{boss\}/g, nm(ty));
   const dd = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
   const sea = t => { const e = EC(); return e ? e.season(t) : null; };
-  const idOf = s => { const a = AR(); return a ? a.idOf(s) : (s.prologue ? "p" + Math.max(0, s.k) : s.cyc); };
+  const idOf = s => { const a = AR(); return a ? a.idOf(s) : (s.prologue ? (["p0", "ps", "p1"][Math.max(0, s.k)] || "p1") : s.cyc); };
   const finStart = s => s.end - WEEK;
   function maxEra(g) { let n = 0; try { for (const p of g.players.values()) { if (p.bot) continue; const i = Math.max(ERAS.indexOf(p.era), p.era === "ww" ? 7 : -1); if (i > n) n = i; } } catch (e) {} return n; }
   function pick(id, era) { const D = defs(), L = FIN[id] || ["guardian"]; for (const ty of L) { const d = D[ty]; if (d && (d.era == null || d.era <= era)) return ty; } return L[L.length - 1]; }
@@ -151,7 +152,7 @@ body.fin-film #eorail,body.fin-film .ed-live{opacity:0!important;pointer-events:
   const slabTex = (key, base) => canvasTex("sl" + key, (g, w, r) => { g.fillStyle = base; g.fillRect(0, 0, w, w); for (let i = 0; i < 4200; i++) { g.fillStyle = `rgba(${r() < .55 ? "0,0,0" : "255,240,220"},${.06 + r() * .12})`; g.fillRect(r() * w, r() * w, 1 + r() * 3, 1 + r() * 3); }
     for (let i = 0; i < 7; i++) { g.strokeStyle = `rgba(0,0,0,${.2 + r() * .2})`; g.lineWidth = 1; g.beginPath(); let x = r() * w, y = r() * w; g.moveTo(x, y); for (let j = 0; j < 5; j++) { x += (r() - .5) * 50; y += (r() - .5) * 50; g.lineTo(x, y); } g.stroke(); } });
   /* each season's sigil: a ring and a star with its own number of points; gold for held, bare cracked stone for lost */
-  const SIGN = { p0: 3, p1: 12, 0: 5, 1: 4, 2: 5, 3: 6, 4: 8, 5: 7, 6: 9, 7: 10, 8: 6, 9: 11 };
+  const SIGN = { p0: 3, ps: 13, p1: 12, 0: 5, 1: 4, 2: 5, 3: 6, 4: 8, 5: 7, 6: 9, 7: 10, 8: 6, 9: 11 };
   function sigilTex(id, ok) { return canvasTex("sg" + id + (ok ? "h" : "l"), (g, w, r) => { g.fillStyle = ok ? "#544638" : "#2e2924"; g.fillRect(0, 0, w, w);
     for (let i = 0; i < 2200; i++) { g.fillStyle = `rgba(${r() < .5 ? "0,0,0" : "255,240,220"},${.04 + r() * .08})`; g.fillRect(r() * w, r() * w, 1 + r() * 3, 1 + r() * 3); }
     const c = w / 2, n = SIGN[id] || 5, ink = ok ? "rgba(255,206,110,.95)" : "rgba(18,14,12,.9)"; g.lineCap = g.lineJoin = "round";
