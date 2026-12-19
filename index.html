@@ -5396,7 +5396,7 @@ body.panel-open #eogoals,body.in-battle #eogoals,body.eo-cine #eogoals{display:n
 #eoinst .card{width:min(96vw,420px);margin-bottom:max(16px,env(safe-area-inset-bottom));padding:16px;border-radius:20px;background:var(--eo-card,#1b140e);border:1px solid rgba(255,194,122,.45);color:#ece2d4;font-family:var(--f-body,system-ui)}
 #eoinst h2{margin:0 0 8px;font:800 21px var(--f-display,system-ui);color:#fff3dc}#eoinst ol{margin:0 0 12px;padding-left:22px;font-size:16px;line-height:1.6}#eoinst b{color:#ffd36b}
 #eoinst button{width:100%;min-height:46px;border-radius:13px;border:1px solid #ffe6a6;background:var(--eo-btn,linear-gradient(180deg,#ffdc85,#c9821c));color:#2b1a04;font:800 14px var(--f-display,system-ui);letter-spacing:.08em;text-transform:uppercase}`,document.head.appendChild(e)}async function s(){if(n){n.prompt();try{await n.userChoice}catch{}n=null;return}a(),document.getElementById("eoinst")?.remove();const e=document.createElement("div");e.id="eoinst",e.innerHTML=c?'<div class="card"><h2>Put Empire Origins on your home screen</h2><ol><li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open the game from its new icon.</li></ol><button>Got it</button></div>':`<div class="card"><h2>Put Empire Origins on your home screen</h2><ol><li>Tap the <b>three dots</b> in the browser's corner.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Open the game from its new icon.</li></ol><button>Got it</button></div>`,document.body.appendChild(e),e.addEventListener("click",t=>{(t.target===e||t.target.tagName==="BUTTON")&&e.remove()})}function d(){const e=document.createElement("button");return e.type="button",e.className="eoinst-btn",e.dataset.eoinst="1",e.innerHTML=r+"Install the app",e.addEventListener("click",t=>{t.preventDefault(),t.stopPropagation();try{ef.ui.menuOpen(!1)}catch{}s()}),e}setInterval(()=>{try{a();const e=document.querySelector("#loginForm");if(e&&!e.querySelector("[data-eoinst]")&&e.offsetParent&&e.appendChild(d()),document.body.classList.contains("menu-open")){const t=document.querySelector("#gmenu .gm-list");if(t&&!t.querySelector("[data-eoinst]")){const o=d();o.className="gl",o.innerHTML=r+"<span>Install the app</span>",t.appendChild(o)}}}catch{}},700),window.EOINSTALL={install:s}})();</script>
-<script>(function(){"use strict";const l="v170",p=()=>window.ef&&ef.store&&ef.store.me,b=e=>String(e??"").replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]),f='<svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12.5h5"></path></svg>';function u(){const e=document.querySelector("#gmenu .gm-list");if(!e||e.querySelector("[data-eofb]"))return;const t=document.createElement("button");t.className="gl",t.dataset.eofb="1",t.innerHTML=f+"<span>Send feedback</span>",t.addEventListener("click",a=>{a.stopPropagation();try{ef.ui.menuOpen(!1)}catch{}c()}),e.appendChild(t)}function g(){const e=p(),t=document.body;let a=t.dataset.tab||"";if(t.classList.contains("panel-open"))try{a+=" / "+ef.ui.panelKind}catch{}const n=e&&e.buildings&&e.buildings.command&&e.buildings.command.level;return`${l} \xB7 ${e?e.era:"?"} age \xB7 hall ${n||"?"} \xB7 ${a} \xB7 ${innerWidth}\xD7${innerHeight} \xB7 ${(navigator.userAgent.match(/\(([^)]+)\)/)||[,""])[1].slice(0,60)}`}function m(){if(document.getElementById("eofb-css"))return;const e=document.createElement("style");e.id="eofb-css",e.textContent=`
+<script>(function(){"use strict";const l="v171",p=()=>window.ef&&ef.store&&ef.store.me,b=e=>String(e??"").replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]),f='<svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12.5h5"></path></svg>';function u(){const e=document.querySelector("#gmenu .gm-list");if(!e||e.querySelector("[data-eofb]"))return;const t=document.createElement("button");t.className="gl",t.dataset.eofb="1",t.innerHTML=f+"<span>Send feedback</span>",t.addEventListener("click",a=>{a.stopPropagation();try{ef.ui.menuOpen(!1)}catch{}c()}),e.appendChild(t)}function g(){const e=p(),t=document.body;let a=t.dataset.tab||"";if(t.classList.contains("panel-open"))try{a+=" / "+ef.ui.panelKind}catch{}const n=e&&e.buildings&&e.buildings.command&&e.buildings.command.level;return`${l} \xB7 ${e?e.era:"?"} age \xB7 hall ${n||"?"} \xB7 ${a} \xB7 ${innerWidth}\xD7${innerHeight} \xB7 ${(navigator.userAgent.match(/\(([^)]+)\)/)||[,""])[1].slice(0,60)}`}function m(){if(document.getElementById("eofb-css"))return;const e=document.createElement("style");e.id="eofb-css",e.textContent=`
 #eofb{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(5,4,3,.82)}
 #eofb .card{width:min(94vw,400px);padding:16px;border-radius:20px;background:var(--eo-card,#1b140e);border:1px solid var(--eo-edge,rgba(255,194,122,.42));box-shadow:var(--eo-glow);color:var(--text);font-family:var(--f-body)}
 #eofb h2{margin:0 0 4px;font:800 22px var(--f-display);color:#fff3dc}#eofb p{margin:0 0 10px;color:#d9c6a6;font-size:14px}
@@ -9141,7 +9141,7 @@ window.EOSAFEW="W1siYmVhbmVyIiwgMSwgMl0sIFsiY2hpbmsiLCAxLCAyXSwgWyJjb29uIiwgMSwg
   /* ---------- the owner's moderator desk ---------- */
   const R = window.EOREALM;
   const OWNER = () => { try { return (ef.store.me && ef.store.me.name === "IH IY IP E") || localStorage.getItem("eo.owner") === "1"; } catch (e) { return false; } };
-  if (R) { R.defOp("modr", (eng, p, c) => { if (!(p.name === "IH IY IP E" || c.owner)) return { ok: false, err: "Owner only" }; const g = eng.g;
+  if (R) { R.defOp("modr", (eng, p, c) => { if (!(p.name === "IH IY IP E" || c.owner)) return { ok: false, err: "Owner only" }; const g = eng.game || eng.g;
       if (c.act === "list") return { ok: true, data: [...g.players.values()].filter(P => P.mod && (P.mod.s || []).length).map(P => ({ id: P.id, n: P.name, s: P.mod.s.length, until: P.mod.until || 0, log: (P.mod.log || []).slice(-5) })) };
       if (c.act === "clear") { const P = g.players.get(c.id); if (!P) return { ok: false, err: "No such ruler" }; P.mod = { s: [], until: 0, log: (P.mod && P.mod.log || []).concat([{ t: Date.now(), k: "cleared" }]) }; g.touch(P); return { ok: true, data: {} }; }
       return { ok: false, err: "Unknown action" }; });
@@ -9154,6 +9154,81 @@ window.EOSAFEW="W1siYmVhbmVyIiwgMSwgMl0sIFsiY2hpbmsiLCAxLCAyXSwgWyJjb29uIiwgMSwg
       const q = await R.cmd("modr", { act: "list", owner: 1 }); L = q.ok ? q.data : []; R.refresh(); } }); }
   const css = document.createElement("style"); css.textContent = `.pc-hon{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.pc-hon span{padding:4px 9px;border-radius:999px;background:rgba(255,206,130,.12);border:1px solid rgba(255,206,130,.32);font:700 11.5px system-ui,sans-serif;color:#ffe3a8}.eo-pacts{margin-top:6px}`;
   document.head.appendChild(css);
+})();
+
+</script>
+<script>/* v171 friends and daily gifts */
+/* Empire Origins — Friends and daily gifts (v171), from UDF's friend requests (fr_req) and alliance gifts.
+   • Send a friend request from any ruler's profile card, or find them by name. They accept or decline. Up to 50 friends.
+   • Once a day you can send each friend a gift (a crate of food, wood and stone, or a 15-minute speed-up), and claim the
+     gifts friends sent you. Gifts are earn-only and can't be bought.
+   • In the Shared Realm your friends are real testers. In a single-player world the AI tribes answer requests after a while,
+     and now and then a tribe friend sends a gift, so the feature is alive there too.
+   Kept on each ruler's record (p.fr): friends, requests in and out, gifts waiting, and what was sent today. */
+(function () {
+  "use strict";
+  const R = window.EOREALM; if (!R) return;
+  const MAXF = 50, DAY = 864e5;
+  const day = t => Math.floor(t / DAY);
+  const GIFTS = [{ k: "crate", n: "Supply crate", ic: "📦", rw: { res: { food: 600, wood: 600, stone: 400 } } }, { k: "speed", n: "15-minute speed-up", ic: "⏩", rw: { items: { speed_15m: 1 } } }];
+  const F = p => { const f = p.fr = p.fr || {}; f.list = f.list || {}; f.inn = f.inn || {}; f.out = f.out || {}; f.got = f.got || []; f.sent = f.sent || {}; return f; };
+  function give(eng, P, rw) { try { R.give(eng, P, rw); } catch (e) { const r = P.res = P.res || {}; for (const k in rw.res || {}) r[k] = (r[k] || 0) + rw.res[k]; } }
+  R.defOp("friend", (eng, p, c) => { const g = eng.game || eng.g, t = R.engNow(eng), f = F(p), Q = c.id && g.players.get(c.id), q = Q ? F(Q) : null, note = (P, kind, text) => { try { g.notice(P.id, kind, text); } catch (e) {} }, touch = P => { try { g.touch(P); } catch (e) {} };
+    if (c.act === "find") { const s = String(c.q || "").trim().toLowerCase(); if (s.length < 2) return { ok: true, data: [] }; const out = [];
+      for (const P of g.players.values()) { if (P.id === p.id || !P.name || !P.name.toLowerCase().includes(s)) continue; out.push({ id: P.id, n: P.name, era: P.era, bot: !!P.bot, real: !!P.sw, f: !!f.list[P.id], o: !!f.out[P.id] }); if (out.length >= 20) break; }
+      out.sort((a, b) => (b.real - a.real) || a.n.localeCompare(b.n)); return { ok: true, data: out }; }
+    if (c.act === "view") { const nm = id => { const P = g.players.get(id); return P ? { id, n: P.name, era: P.era, bot: !!P.bot, real: !!P.sw, seen: P.lastSeen || P.lastActive || 0, gift: f.sent[id] === day(t) } : null; };
+      return { ok: true, data: { list: Object.keys(f.list).map(nm).filter(Boolean), inn: Object.keys(f.inn).map(nm).filter(Boolean), out: Object.keys(f.out).map(nm).filter(Boolean), got: f.got.slice(-40) } }; }
+    if (c.act === "claim") { if (!f.got.length) return { ok: false, err: "No gifts waiting" }; const n = f.got.length; for (const x of f.got) { const G = GIFTS.find(z => z.k === x.k) || GIFTS[0]; give(eng, p, G.rw); } f.got = []; return { ok: true, data: { n } }; }
+    if (!Q || Q.id === p.id) return { ok: false, err: "No such ruler" };
+    if (c.act === "ask") { if (f.list[Q.id]) return { ok: false, err: "You're already friends" }; if (Object.keys(f.list).length >= MAXF) return { ok: false, err: `You have ${MAXF} friends already` }; if (f.out[Q.id]) return { ok: false, err: "Request already sent" };
+      if (f.inn[Q.id]) return acceptPair(); f.out[Q.id] = t; q.inn[p.id] = t; touch(Q); note(Q, "info", `👥 ${p.name} wants to be your friend. Open Friends in the Realm to answer.`); return { ok: true, data: { sent: 1 } }; }
+    function acceptPair() { if (Object.keys(f.list).length >= MAXF || Object.keys(q.list).length >= MAXF) return { ok: false, err: "Friend list is full" }; delete f.inn[Q.id]; delete q.out[p.id]; delete f.out[Q.id]; delete q.inn[p.id]; f.list[Q.id] = t; q.list[p.id] = t; touch(Q); note(Q, "good", `👥 ${p.name} is now your friend.`); return { ok: true, data: { friends: 1 } }; }
+    if (c.act === "accept") { if (!f.inn[Q.id]) return { ok: false, err: "No request from them" }; return acceptPair(); }
+    if (c.act === "decline") { delete f.inn[Q.id]; delete q.out[p.id]; touch(Q); return { ok: true, data: {} }; }
+    if (c.act === "cancel") { delete f.out[Q.id]; delete q.inn[p.id]; touch(Q); return { ok: true, data: {} }; }
+    if (c.act === "remove") { delete f.list[Q.id]; delete q.list[p.id]; touch(Q); return { ok: true, data: {} }; }
+    if (c.act === "gift") { if (!f.list[Q.id]) return { ok: false, err: "Only friends can get gifts" }; if (f.sent[Q.id] === day(t)) return { ok: false, err: "You've sent them a gift today" };
+      const G = GIFTS.find(z => z.k === c.k) || GIFTS[0]; f.sent[Q.id] = day(t); q.got.push({ from: p.id, fn: p.name, k: G.k, at: t }); if (q.got.length > 60) q.got.splice(0, q.got.length - 60); touch(Q); note(Q, "good", `🎁 ${p.name} sent you a gift. Claim it in Friends.`);
+      for (const k in f.sent) if (f.sent[k] < day(t)) delete f.sent[k]; return { ok: true, data: {} }; }
+    return { ok: false, err: "Unknown action" }; });
+  /* tribes answer: in a single-player world the AI rulers accept requests after a few minutes and sometimes send gifts */
+  setInterval(() => { try { if (window.EOSW && EOSW.client && EOSW.client()) return; const g = window.EOALIEN && EOALIEN.g; if (!g || !g.players) return; const t = Date.now();
+    for (const P of g.players.values()) { if (P.bot || !P.fr) continue; const f = F(P);
+      for (const id in f.out) { const Q = g.players.get(id); if (!Q || !Q.bot || t - f.out[id] < 3 * 6e4) continue; delete f.out[id]; const q = F(Q); delete q.inn[P.id]; if (Math.random() < .85) { f.list[id] = t; q.list[P.id] = t; try { g.notice(P.id, "good", `👥 ${Q.name} accepted your friend request.`); } catch (e) {} } g.touch(P); }
+      for (const id in f.list) { const Q = g.players.get(id); if (!Q || !Q.bot) continue; const q = F(Q); if (q.sent[P.id] === day(t) || Math.random() > .002) continue; q.sent[P.id] = day(t); f.got.push({ from: id, fn: Q.name, k: Math.random() < .7 ? "crate" : "speed", at: t }); try { g.notice(P.id, "good", `🎁 ${Q.name} sent you a gift.`); } catch (e) {} g.touch(P); } } } catch (e) {} }, 2e4);
+
+  /* ---------- the page ---------- */
+  let tab = "list", V = null, found = null, q = "";
+  const ago = t => { if (!t) return ""; const m = (Date.now() - t) / 6e4; return m < 10 ? "online" : m < 90 ? Math.round(m) + " min ago" : m < 2880 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
+  const who = x => `<b>${R.esc(x.n)}</b><small>${x.real ? "🌐 Shared Realm tester" : x.bot ? "AI tribe" : "Ruler"}${x.seen ? " · " + ago(x.seen) : ""}</small>`;
+  async function load() { const r = await R.cmd("friend", { act: "view" }); V = r.ok ? r.data : { list: [], inn: [], out: [], got: [] }; R.refresh(); }
+  function html() { if (!V) return `<div class="rl-card"><small>Loading…</small></div>`; const tabs = [["list", `Friends ${V.list.length}`], ["inn", `Requests${V.inn.length ? " " + V.inn.length : ""}`], ["got", `Gifts${V.got.length ? " " + V.got.length : ""}`], ["find", "Find"]];
+    const top = `<div class="rl-tabs">${tabs.map(([k, l]) => `<button data-a="tab" data-k="${k}" class="${tab === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
+    if (tab === "inn") return top + (V.inn.length ? V.inn.map(x => `<div class="rl-card"><div class="rl-row"><div class="rl-grow">${who(x)}</div><button class="rl-btn" data-a="accept" data-k="${x.id}">Accept</button><button class="rl-btn ghost" data-a="decline" data-k="${x.id}">No</button></div></div>`).join("") : `<p class="rl-note">No friend requests right now.</p>`)
+      + (V.out.length ? `<div class="rl-sec">Sent</div>` + V.out.map(x => `<div class="rl-card"><div class="rl-row"><div class="rl-grow">${who(x)}</div><button class="rl-btn ghost" data-a="cancel" data-k="${x.id}">Cancel</button></div></div>`).join("") : "");
+    if (tab === "got") return top + (V.got.length ? `<div style="text-align:center;margin:6px 0 10px"><button class="rl-btn" data-a="claim">Claim all ${V.got.length}</button></div>` + V.got.slice().reverse().map(x => { const G = GIFTS.find(z => z.k === x.k) || GIFTS[0]; return `<div class="rl-card"><div class="rl-row"><div class="rl-ic">${G.ic}</div><div class="rl-grow"><b>${R.esc(G.n)}</b><small>From ${R.esc(x.fn)} · ${ago(x.at)}</small></div></div></div>`; }).join("") : `<p class="rl-note">No gifts waiting. Friends can send you one gift each a day.</p>`);
+    if (tab === "find") return top + `<div class="rl-card"><input class="sw-in" id="fr-q" placeholder="A ruler's name" value="${R.esc(q)}" autocomplete="off"><div style="text-align:center;margin-top:6px"><button class="rl-btn ghost" data-a="find">Search</button></div></div>`
+      + (found ? found.length ? found.map(x => `<div class="rl-card"><div class="rl-row"><div class="rl-grow">${who(x)}</div>${x.f ? `<small style="color:#9fe07a">Friends</small>` : x.o ? `<small style="opacity:.7">Request sent</small>` : `<button class="rl-btn" data-a="ask" data-k="${x.id}">Add friend</button>`}</div></div>`).join("") : `<p class="rl-note">Nobody by that name.</p>` : `<p class="rl-note">You can also add a friend from any ruler's profile card.</p>`);
+    return top + (V.list.length ? V.list.map(x => `<div class="rl-card"><div class="rl-row"><div class="rl-grow">${who(x)}</div>${x.gift ? `<small style="opacity:.7">Gift sent ✓</small>` : `<button class="rl-btn" data-a="gift" data-k="${x.id}">🎁 Gift</button>`}<button class="rl-btn ghost" data-a="remove" data-k="${x.id}" style="padding:6px 9px">✕</button></div></div>`).join("")
+      : `<p class="rl-note">No friends yet. Find a ruler by name, or add one from their profile card. Friends can send each other a gift every day.</p>`); }
+  let confirmRm = null;
+  async function onClick(el) { const a = el.dataset.a, k = el.dataset.k;
+    if (a === "tab") { tab = k; return R.refresh(); }
+    if (a === "find") { const i = document.getElementById("fr-q"); q = i ? i.value : q; const r = await R.cmd("friend", { act: "find", q }); found = r.ok ? r.data : []; return R.refresh(); }
+    if (a === "remove" && confirmRm !== k) { confirmRm = k; return R.toast("Tap ✕ again to remove this friend", "warn"); }
+    const r = await R.cmd("friend", a === "gift" ? { act: "gift", id: k, k: "crate" } : { act: a, id: k }); if (!r.ok) return R.toast(r.err, "warn");
+    R.toast(a === "ask" ? (r.data.friends ? "You're friends now!" : "Friend request sent") : a === "accept" ? "You're friends now!" : a === "gift" ? "Gift sent 🎁" : a === "claim" ? `Claimed ${r.data.n} gift${r.data.n > 1 ? "s" : ""}` : "Done");
+    if (a === "ask" && found) { const x = found.find(z => z.id === k); if (x) x.o = 1; } confirmRm = null; load(); }
+  function open() { V = null; found = null; tab = "list"; R.page({ key: "friends", kick: "Your realm", title: "Friends", sub: "Friend requests and a gift a day", html, onClick }); load(); }
+  R.add({ key: "friends", order: 3, icon: "👥", name: "Friends", desc: () => { const p = R.me(), f = p && p.fr; return f ? `${Object.keys(f.list || {}).length} friends${(f.got || []).length ? ` · ${f.got.length} gifts waiting` : ""}` : "Friends and a gift a day"; },
+    badge: () => { const p = R.me(), f = p && p.fr; return f ? Object.keys(f.inn || {}).length + ((f.got || []).length ? 1 : 0) : 0; }, open });
+  /* profile cards: an Add friend button and a Friends chip */
+  if (window.EOPROF) EOPROF.add({ extra(P, o) { o.nf = Object.keys((P.fr && P.fr.list) || {}).length; },
+    chip: x => x.nf ? `👥 ${x.nf} friend${x.nf > 1 ? "s" : ""}` : "",
+    acts(x, s) { if (s.me) return ""; const f = (R.me() && R.me().fr) || {}; if ((f.list || {})[s.id]) return `<button data-eofr="gift" data-id="${R.esc(s.id)}">🎁 Send a gift</button>`; if ((f.out || {})[s.id]) return `<button disabled>Request sent</button>`; return `<button data-eofr="ask" data-id="${R.esc(s.id)}">👥 Add friend</button>`; } });
+  document.addEventListener("click", async ev => { const b = ev.target.closest && ev.target.closest("[data-eofr]"); if (!b) return; ev.stopPropagation(); const r = await R.cmd("friend", { act: b.dataset.eofr, id: b.dataset.id, k: "crate" }); R.toast(r.ok ? (b.dataset.eofr === "gift" ? "Gift sent 🎁" : r.data.friends ? "You're friends now!" : "Friend request sent") : r.err, r.ok ? "" : "warn"); if (r.ok) { b.disabled = true; b.textContent = b.dataset.eofr === "gift" ? "Gift sent ✓" : "Request sent"; } }, true);
+  window.EOFRIENDS = { open, GIFTS };
 })();
 
 </script>

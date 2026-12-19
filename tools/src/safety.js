@@ -54,7 +54,7 @@
   /* ---------- the owner's moderator desk ---------- */
   const R = window.EOREALM;
   const OWNER = () => { try { return (ef.store.me && ef.store.me.name === "IH IY IP E") || localStorage.getItem("eo.owner") === "1"; } catch (e) { return false; } };
-  if (R) { R.defOp("modr", (eng, p, c) => { if (!(p.name === "IH IY IP E" || c.owner)) return { ok: false, err: "Owner only" }; const g = eng.g;
+  if (R) { R.defOp("modr", (eng, p, c) => { if (!(p.name === "IH IY IP E" || c.owner)) return { ok: false, err: "Owner only" }; const g = eng.game || eng.g;
       if (c.act === "list") return { ok: true, data: [...g.players.values()].filter(P => P.mod && (P.mod.s || []).length).map(P => ({ id: P.id, n: P.name, s: P.mod.s.length, until: P.mod.until || 0, log: (P.mod.log || []).slice(-5) })) };
       if (c.act === "clear") { const P = g.players.get(c.id); if (!P) return { ok: false, err: "No such ruler" }; P.mod = { s: [], until: 0, log: (P.mod && P.mod.log || []).concat([{ t: Date.now(), k: "cleared" }]) }; g.touch(P); return { ok: true, data: {} }; }
       return { ok: false, err: "Unknown action" }; });

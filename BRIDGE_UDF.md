@@ -210,3 +210,7 @@ safety.js: UDF's mod_words list (69, base64 in _safewords.gen.js), leetspeak/rep
 replaced with "removed by the moderator"; phone numbers, emails, street addresses and links blanked; UDF's ladder (warn, 1 h,
 24 h, ban; 1 strike/min; 30-day fade) on chatSend; ruler and alliance names filtered; owner Moderator desk (op modr).
 Profile cards show honours (EOPROF.extra in the engine's profile op; EOPROF.add for later rows).
+
+## v171 (2026-12-18): FRIENDS AND DAILY GIFTS
+friends.js (op friend): requests, up to 50 friends, one gift a day each (crate or 15-min speed-up), claim; AI tribes answer in
+single-player; profile card buttons. Fixed: ops reach the game as eng.game (eng.g in the moderator desk).
