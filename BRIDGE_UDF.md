@@ -204,3 +204,9 @@ map: the map's haze pass washes 3D objects there out), textured, soft night side
 fades; never in the base or battle. No words. Also sayOf counts years from EOECHO.PRO (year-2 lines no longer start one
 season early). The ground-view story (four Aetherion seasons, Black Stone link, Sky Records, the rest of UDF's calendar) is
 drafted for approval in the doc "Empire Origins: the story from the ground".
+
+## v170 (2026-12-18): CHAT SAFETY + PROFILE HONOURS (owner: "Build all of the rest, i want all of the udf big features")
+safety.js: UDF's mod_words list (69, base64 in _safewords.gen.js), leetspeak/repeats/spaced letters, Scunthorpe-safe; message
+replaced with "removed by the moderator"; phone numbers, emails, street addresses and links blanked; UDF's ladder (warn, 1 h,
+24 h, ban; 1 strike/min; 30-day fade) on chatSend; ruler and alliance names filtered; owner Moderator desk (op modr).
+Profile cards show honours (EOPROF.extra in the engine's profile op; EOPROF.add for later rows).
