@@ -214,3 +214,9 @@ Profile cards show honours (EOPROF.extra in the engine's profile op; EOPROF.add 
 ## v171 (2026-12-18): FRIENDS AND DAILY GIFTS
 friends.js (op friend): requests, up to 50 friends, one gift a day each (crate or 15-min speed-up), claim; AI tribes answer in
 single-player; profile card buttons. Fixed: ops reach the game as eng.game (eng.g in the moderator desk).
+
+## v172 Market Square (UDF's Exchange)
+- `tools/src/market.js`, op `mkt` (view / list / cancel / buy / bid), world meta `eomkt`. Goods are held by the market while listed; bids are held and paid back when outbid.
+- Fixed price (48 h) or auction (6 h / 24 h, +5% steps, a late bid adds 5 minutes). Up to 6 stalls per ruler; 5% fee.
+- Paid in food / wood / stone / metal only. No Starshards, no ◆.
+- AI tribes keep ~5 stalls, buy fairly priced stalls (≤115% of fair) and bid on auctions. In the Shared Realm only the host runs the market clock.
