@@ -232,3 +232,11 @@ single-player; profile card buttons. Fixed: ops reach the game as eng.game (eng.
 - `tools/src/throne.js`, op `throne`, world meta `eothr`: the host counts minutes each alliance (or lone ruler) holds the Ancient Pyramid (controlled or conquered). Monday 00:00 UTC: top three paid (✦300/150/75 + 3/2/1 hourglasses to every member), crown chip on profiles for the week, Hall of Crowns.
 - `tools/src/showcase.js`, op `like` (like / show / refer). Likes once a day per ruler, ✦2 each (≤✦20/day); AI tribes like real cities up to 4×/day. Showcase: most liked this week / all time, Visit flies to the city.
 - Friend codes `EO-XXXXXX` (from the player id). A Stone/Bronze Age ruler enters one once: both get ✦50 + 1000 food, 1000 wood, 800 stone; a ruler is thanked for up to 10 friends. Codes match rulers in the same realm.
+
+## v175 The story from the ground (the four Aetherion seasons)
+- `tools/src/aetherion.js`: EOECHO.season/seaName/echoName report EO seasons K0..K0+3 (K0 = PRO+21; Jul 15, Sep 9, Nov 4, Dec 30 2030, the same days as UDF Seasons 25–28) as a1..a4 with their EO and UDF names.
+- EOARCS.ARCS.a1..a4 carry the owner-approved teaser + eight weekly lines. Map: shelters and watchtowers beside cities (a2), warm star-shards in the fields (a3; visual only).
+- Sky painted on `#eo-aeth` beside Nhalis week by week; after the Season of the Ring, Nhalis stays teal with its open ring.
+- finale.js: WIT table, witnessed finales (no titan; the camera rises until Nhalis is in view; result "witnessed"); Season Log, Herald and Record show them. The Season of the Black Stone's finale gains the approved STONE line after held/lost.
+- Archives → Halls → Sky Records (6 records, each opening with its season). Battle Lab → Seasons lists and previews a1–a4.
+- Still to do: UDF's other post-2028 seasons (Choir, Chains, Neverending Punishment, Pantheon, Nivalor, Vorakh) need approved EO lines before EO's calendar follows them (from Nov 2028 EO still runs its own cycle except a1–a4). The black stone glowing teal is not built (EO has no permanent black stone on the map).

@@ -5396,7 +5396,7 @@ body.panel-open #eogoals,body.in-battle #eogoals,body.eo-cine #eogoals{display:n
 #eoinst .card{width:min(96vw,420px);margin-bottom:max(16px,env(safe-area-inset-bottom));padding:16px;border-radius:20px;background:var(--eo-card,#1b140e);border:1px solid rgba(255,194,122,.45);color:#ece2d4;font-family:var(--f-body,system-ui)}
 #eoinst h2{margin:0 0 8px;font:800 21px var(--f-display,system-ui);color:#fff3dc}#eoinst ol{margin:0 0 12px;padding-left:22px;font-size:16px;line-height:1.6}#eoinst b{color:#ffd36b}
 #eoinst button{width:100%;min-height:46px;border-radius:13px;border:1px solid #ffe6a6;background:var(--eo-btn,linear-gradient(180deg,#ffdc85,#c9821c));color:#2b1a04;font:800 14px var(--f-display,system-ui);letter-spacing:.08em;text-transform:uppercase}`,document.head.appendChild(e)}async function s(){if(n){n.prompt();try{await n.userChoice}catch{}n=null;return}a(),document.getElementById("eoinst")?.remove();const e=document.createElement("div");e.id="eoinst",e.innerHTML=c?'<div class="card"><h2>Put Empire Origins on your home screen</h2><ol><li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open the game from its new icon.</li></ol><button>Got it</button></div>':`<div class="card"><h2>Put Empire Origins on your home screen</h2><ol><li>Tap the <b>three dots</b> in the browser's corner.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Open the game from its new icon.</li></ol><button>Got it</button></div>`,document.body.appendChild(e),e.addEventListener("click",t=>{(t.target===e||t.target.tagName==="BUTTON")&&e.remove()})}function d(){const e=document.createElement("button");return e.type="button",e.className="eoinst-btn",e.dataset.eoinst="1",e.innerHTML=r+"Install the app",e.addEventListener("click",t=>{t.preventDefault(),t.stopPropagation();try{ef.ui.menuOpen(!1)}catch{}s()}),e}setInterval(()=>{try{a();const e=document.querySelector("#loginForm");if(e&&!e.querySelector("[data-eoinst]")&&e.offsetParent&&e.appendChild(d()),document.body.classList.contains("menu-open")){const t=document.querySelector("#gmenu .gm-list");if(t&&!t.querySelector("[data-eoinst]")){const o=d();o.className="gl",o.innerHTML=r+"<span>Install the app</span>",t.appendChild(o)}}}catch{}},700),window.EOINSTALL={install:s}})();</script>
-<script>(function(){"use strict";const l="v174",p=()=>window.ef&&ef.store&&ef.store.me,b=e=>String(e??"").replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]),f='<svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12.5h5"></path></svg>';function u(){const e=document.querySelector("#gmenu .gm-list");if(!e||e.querySelector("[data-eofb]"))return;const t=document.createElement("button");t.className="gl",t.dataset.eofb="1",t.innerHTML=f+"<span>Send feedback</span>",t.addEventListener("click",a=>{a.stopPropagation();try{ef.ui.menuOpen(!1)}catch{}c()}),e.appendChild(t)}function g(){const e=p(),t=document.body;let a=t.dataset.tab||"";if(t.classList.contains("panel-open"))try{a+=" / "+ef.ui.panelKind}catch{}const n=e&&e.buildings&&e.buildings.command&&e.buildings.command.level;return`${l} \xB7 ${e?e.era:"?"} age \xB7 hall ${n||"?"} \xB7 ${a} \xB7 ${innerWidth}\xD7${innerHeight} \xB7 ${(navigator.userAgent.match(/\(([^)]+)\)/)||[,""])[1].slice(0,60)}`}function m(){if(document.getElementById("eofb-css"))return;const e=document.createElement("style");e.id="eofb-css",e.textContent=`
+<script>(function(){"use strict";const l="v175",p=()=>window.ef&&ef.store&&ef.store.me,b=e=>String(e??"").replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]),f='<svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12.5h5"></path></svg>';function u(){const e=document.querySelector("#gmenu .gm-list");if(!e||e.querySelector("[data-eofb]"))return;const t=document.createElement("button");t.className="gl",t.dataset.eofb="1",t.innerHTML=f+"<span>Send feedback</span>",t.addEventListener("click",a=>{a.stopPropagation();try{ef.ui.menuOpen(!1)}catch{}c()}),e.appendChild(t)}function g(){const e=p(),t=document.body;let a=t.dataset.tab||"";if(t.classList.contains("panel-open"))try{a+=" / "+ef.ui.panelKind}catch{}const n=e&&e.buildings&&e.buildings.command&&e.buildings.command.level;return`${l} \xB7 ${e?e.era:"?"} age \xB7 hall ${n||"?"} \xB7 ${a} \xB7 ${innerWidth}\xD7${innerHeight} \xB7 ${(navigator.userAgent.match(/\(([^)]+)\)/)||[,""])[1].slice(0,60)}`}function m(){if(document.getElementById("eofb-css"))return;const e=document.createElement("style");e.id="eofb-css",e.textContent=`
 #eofb{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(5,4,3,.82)}
 #eofb .card{width:min(94vw,400px);padding:16px;border-radius:20px;background:var(--eo-card,#1b140e);border:1px solid var(--eo-edge,rgba(255,194,122,.42));box-shadow:var(--eo-glow);color:var(--text);font-family:var(--f-body)}
 #eofb h2{margin:0 0 4px;font:800 22px var(--f-display);color:#fff3dc}#eofb p{margin:0 0 10px;color:#d9c6a6;font-size:14px}
@@ -7560,6 +7560,7 @@ body.panel-open #rlttl,body.rl-open #rlttl{display:none}
   function hallsHTML(p) { const G = gears(), L = (p.gear || []).filter(g => g.q === 4), cx = Object.keys(p.codex || {}).length, tr = (p.titans || []).length;
     const row = (ic, t, s, a) => `<div class="rl-card rl-row"><div class="rl-ic" style="width:42px;height:42px;font-size:21px">${ic}</div><div class="rl-grow"><b>${t}</b><small>${s}</small></div>${a ? `<button class="rl-btn" data-a="go" data-k="${a}">Open</button>` : ""}</div>`;
     return `<div class="rl-card ar-legend"><b style="font:800 16px Georgia,serif">Hall of Legends</b>${L.length ? L.map(g => { const d = G.get(g.id); return `<div class="ar-l">${d ? d.icon : "⚔️"} <b>${R.esc(g.nm)}</b> <small>${R.esc(d ? d.name : "")}${g.at ? ` · forged ${day(g.at)}` : ""}</small></div>`; }).join("") : `<small style="display:block;opacity:.7;margin-top:4px">No legendary gear yet. Every finished craft at the Forge has a chance.</small>`}</div>
+      ${window.EOAETH ? row("🔭", "Sky Records", "What our stargazers have seen in the sky", "sky") : ""}
       ${row("📖", "The Echo Chronicle", "The story of the seals, chapter by chapter", window.EODEEP && EODEEP.openChron ? "chron" : "")}
       ${row("🏺", "The Codex", `${cx} of 12 Catacomb relics`, window.EOCATA ? "codex" : "")}
       ${row("⚔️", "Titan Record", `${tr} titan${tr === 1 ? "" : "s"} fought · ${p.tslay || 0} killing blow${p.tslay === 1 ? "" : "s"}`, window.EOTITAN ? "titan" : "")}
@@ -7571,7 +7572,7 @@ body.panel-open #rlttl,body.rl-open #rlttl{display:none}
   function onClick(el) { const a = el.dataset.a, k = el.dataset.k;
     if (a === "tab") { tab = k; open1 = null; R.render(); top(); return; }
     if (a === "b") { open1 = k; R.render(); top(); return; } if (a === "bk") { open1 = null; R.render(); return; }
-    if (a === "go") { if (k === "chron") { R.close(); try { EODEEP.openChron(); } catch (e) {} return; }
+    if (a === "go") { if (k === "sky") { R.close(); try { EOAETH.openSky(); } catch (e) {} return; } if (k === "chron") { R.close(); try { EODEEP.openChron(); } catch (e) {} return; }
       if (k === "codex") { EOCATA.open(); setTimeout(() => { const b = document.querySelector('#rlm [data-a=tab][data-k=codex]'); b && b.click(); }, 50); return; }
       if (k === "titan") return EOTITAN.open(); if (k === "sanct") return EOSANCT.open(); } }
   function open() { open1 = null; R.page({ key: "arch", kick: "The Royal Archives", title: "Annals and Bestiary", sub: "Your empire's history, the creatures of the world, your legends", html: pageHTML, onClick }); }
@@ -7697,7 +7698,7 @@ body.panel-open #rlttl,body.rl-open #rlttl{display:none}
   /* ---------- Seasons: the calendar in order, each season's hunts, skies, invasion and map arc, previewable week by week ---------- */
   const INV = { 1: ["shell", "🦀 The Shell Raiders", ["shellraider", "shellbrute", "shellmatriarch"]], 3: ["hive", "🦠 The Hive Spores", ["hivepod", "brood"]], 4: ["mirror", "🪞 The Mirror Plague", ["mirror", "mirrorgate"]], 7: ["cont", "⚙️ The Continuum", ["contsent", "contstalk", "resark"]], 9: ["choir", "🕯️ The Hollow Choir", ["choirseek", "choirreav", "cantor"]] };
   const dd = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-  function seasonList() { const E = window.EOECHO; if (!E) return []; const out = []; for (let k = 0; k < 14; k++) { const s = E.season(E.SRV0 + k * E.VP_LEN + 36e5); out.push(s); } return out; }
+  function seasonList() { const E = window.EOECHO; if (!E) return []; const out = []; for (let k = 0; k < 14; k++) { const s = E.season(E.SRV0 + k * E.VP_LEN + 36e5); out.push(s); } for (let k = E.PRO + 21; k < E.PRO + 25; k++) out.push(E.season(E.SRV0 + k * E.VP_LEN + 36e5)); /* v175 the four Aetherion seasons (summer 2030) */ return out; }
   function weekInfo(k, j) { const E = window.EOECHO, e = Math.round(E.VP_LEN / E.WEEK) * k + j - 2, hk = E.rotKeyS ? E.rotKeyS(e) : null, sk = E.rotKey ? E.rotKey(e) : null, H = hk && E.HUNT[hk], S = sk && E.SKY[sk];
     return { hunt: H ? `${H[1]} Hunt of Omens: ${H[3].replace(/^the /, "The ")}` : "", sky: S ? `${S.ic} ${S.n}` : "" }; }
   function seasonsHTML() { const E = window.EOECHO, A = window.EOARCS; if (!E || !A) return `<div class="rl-card"><small>The season calendar isn't loaded.</small></div>`; const T = Date.now(), now = E.season(T), pv = (() => { try { return JSON.parse(localStorage.getItem("eo.arcPrev") || "null"); } catch (e) { return null; } })();
@@ -7744,7 +7745,7 @@ body.panel-open #rlttl,body.rl-open #rlttl{display:none}
     if (a === "replay") { const x = ST.rows.find(r => r.id === k); if (!x || !x.rep) return; pend = 1; R.close(); try { ef.watchReport(x.rep); } catch (e) { pend = null; open(); } return; }
     if (a === "tab") { tab = k; R.render(); try { document.querySelector("#rlm .rl-body").scrollTop = 0; } catch (x) {} return; }
     if (a === "finfilm") { R.close(); const i = el.dataset.i; window.EOFIN && EOFIN.film(+k, /^p/.test(i) ? i : +i); return; }
-    if (a === "arc") { const w = +el.dataset.w, id = /^p/.test(k) ? k : +k; EOARCS.preview(id, w); R.close(); try { ef.setTab("map"); } catch (x) {} setTimeout(() => { try { const s = [...ef.store.entities.values()].find(e => e.kind === "pyramid"), me = ef.store.me; const far = ["0", "4", "5", "3"].includes(String(id)); const tx = far && me && me.x != null ? me.x : s ? s.x : 224, ty = far && me && me.y != null ? me.y : s ? s.y : 224; ef.map.flyTo(tx + .5, ty + .5, 60, !0); } catch (x) {} }, 300); R.toast(`Map preview: ${EOARCS.ARCS[id].kick}, ${w ? "week " + w : "the teaser"} (this device only)`); return; }
+    if (a === "arc") { const w = +el.dataset.w, id = /^[a-z]/.test(k) ? k : +k; EOARCS.preview(id, w); R.close(); try { ef.setTab("map"); } catch (x) {} setTimeout(() => { try { const s = [...ef.store.entities.values()].find(e => e.kind === "pyramid"), me = ef.store.me; const far = ["0", "4", "5", "3"].includes(String(id)); const tx = far && me && me.x != null ? me.x : s ? s.x : 224, ty = far && me && me.y != null ? me.y : s ? s.y : 224; ef.map.flyTo(tx + .5, ty + .5, /^a/.test(String(id)) ? 330 : 60, !0); } catch (x) {} }, 300); R.toast(`Map preview: ${EOARCS.ARCS[id].kick}, ${w ? "week " + w : "the teaser"} (this device only)`); return; }
     if (a === "arcOff") { EOARCS.preview(null); R.refresh(); return; }
     if (a === "inv" || a === "invOff") { try { a === "inv" ? localStorage.setItem("eo.inv.force", k) : localStorage.removeItem("eo.inv.force"); } catch (x) {} R.toast(a === "inv" ? "Starting the invasion preview…" : "Ending the invasion preview…"); setTimeout(() => location.reload(), 700); return; }
     if (a === "go") { const e = live(k)[0]; R.close(); if (!e) return; try { ef.setTab("map"); } catch (x) {} setTimeout(() => { try { ef.map.flyTo(e.x + .5, e.y + .5, 30, !0); } catch (x) {} }, 300); return; }
@@ -8239,7 +8240,7 @@ body.panel-open #rlttl,body.rl-open #rlttl{display:none}
       const rows = []; for (let w = 1; w <= n; w++) { const ln = lineOf(say, w), wk = s.start + (w - 1) * WEEK;
         rows.push(w <= reached && ln ? `<div class="sl-w"><small>Week ${w} · ${dd(wk)}</small><p>“${R.esc(ln)}”</p></div>` : `<div class="sl-w lock"><small>Week ${w} · ${dd(wk)}</small><p>${w <= reached ? "The land was quiet this week." : "Sealed until it arrives."}</p></div>`); }
       if (say[0]) rows.unshift(`<div class="sl-w"><small>The day before it began</small><p>“${R.esc(say[0])}”</p></div>`);
-      return `<div class="rl-card sl-s${cur ? " cur" : ""}"><button class="sl-hd" data-a="sea" data-k="${s.k}"><div class="rl-grow"><small>${s.prologue ? "Prologue" : "Season " + (s.k - 1)} · ${dd(s.start)} – ${dd(s.end - 1)}${cur ? " · now" : ""}</small><b>${R.esc(s.echo || s.name)}</b>${fin ? `<small style="color:${fin.held ? "#ffd56a" : "#d98a7a"}">${fin.held ? "Finale held" : "Finale lost"}</small>` : ""}</div><span>${open ? "▾" : "▸"}</span></button>
+      return `<div class="rl-card sl-s${cur ? " cur" : ""}"><button class="sl-hd" data-a="sea" data-k="${s.k}"><div class="rl-grow"><small>${s.prologue ? "Prologue" : "Season " + (s.k - 1)} · ${dd(s.start)} – ${dd(s.end - 1)}${cur ? " · now" : ""}</small><b>${R.esc(s.echo || s.name)}</b>${fin ? `<small style="color:${fin.r.r === "witnessed" ? "#8ff0e0" : fin.held ? "#ffd56a" : "#d98a7a"}">${fin.r.r === "witnessed" ? "Finale witnessed" : fin.held ? "Finale held" : "Finale lost"}</small>` : ""}</div><span>${open ? "▾" : "▸"}</span></button>
         ${open ? `<div class="sl-body">${rows.join("")}${fin && window.EOFIN.film ? `<button class="rl-btn ghost" style="margin-top:8px" data-a="film" data-k="${s.k}">▶ Watch the finale</button>` : ""}</div>` : ""}</div>`; }).join(""); }
   function openLog() { R.page({ key: "slog", kick: "The Realm Herald", title: "The Season Log", sub: "Read the whole season", html: logHTML, onClick }); }
 
@@ -8306,6 +8307,14 @@ body.panel-open #rlttl,body.rl-open #rlttl{display:none}
     7: ["The ring of ruins has stood up.", "Toppled columns are rising, stone by stone, round the pyramid.", "The graveyard has a king, and he's awake: {boss}.", "{boss} has fallen, and the ruins have lain down again.", "{boss} walked back into the ruins. Our city could be next."],
     8: ["The eye above the pyramid has closed.", "The Gate is opening beneath where it looked.", "The one who asks the riddle is here: {boss}.", "{boss} is down. We answered the riddle with an army.", "{boss} has gone back through the Gate. The riddle is still unanswered."],
     9: ["The stone star has cracked open.", "Light is pouring out of the cracks, and the stone field is warm.", "What was inside the star has woken: {boss}.", "{boss} has fallen. The stone is already cracking back into soil.", "{boss} has gone, and the stone field stays stone."] };
+  /* v175 the Aetherion seasons end with a WITNESSED finale: no titan, the camera pulls back to the sky event and the hero
+     says three lines (approved by the owner from "the story from the ground", Dec 2026). */
+  const WIT = { a1: ["The star has woken.", "Its light is moving, as if it's looking for something.", "The traders from the stars have a name for it: Vesper Station. And it is alive.", "We watched it wake. Nobody slept that night."],
+    a2: ["Its shadow crossed the whole land at noon, and the birds went silent.", "Then it passed us by, and came down on Nhalis.", "It didn't break. It sank into the planet like a stone into water.", "We were spared. Nhalis was not."],
+    a3: ["The needles all lit at once.", "A sound came down from the sky, deep enough to shake the walls.", "Nhalis has finished whatever it was doing to itself.", "Nhalis is quiet now, and it glows."],
+    a4: ["The dark in the centre of the ring turned to light.", "Through it, for a moment, we saw stars that aren't ours.", "The ring is open.", "It's a door. Someone built it to be opened from both sides."] };
+  /* the Season of the Black Stone's finale gains one line after it is held or lost (approved, Dec 2026) */
+  const STONE = "The stargazers say the black stone fell from a great wreck somewhere in the sky. Some of it is still up there, drifting.";
   const defs = () => { try { return ef.beastDefs(); } catch (e) { return {}; } };
   const nm = ty => { const d = defs()[ty]; return d && d.name || "the titan"; };
   const fill = (s, ty) => String(s || "").replace(/\{boss\}/g, nm(ty));
@@ -8322,7 +8331,7 @@ body.panel-open #rlttl,body.rl-open #rlttl{display:none}
   function rec(k) { try { const g = G(); return g ? load(g).s[k] || null : null; } catch (e) { return null; } }
 
   /* the weekly boss asks this first: in a season's last week, the finale titan */
-  function weekType(t) { try { const s = sea(t + HOUR); if (!s || t + HOUR < finStart(s)) return null; const g = G(); if (!g) return null; const r = load(g).s[s.k]; if (r && r.r) return null; return pick(idOf(s), maxEra(g)); } catch (e) { return null; } }
+  function weekType(t) { try { const s = sea(t + HOUR); if (!s || t + HOUR < finStart(s) || WIT[idOf(s)]) return null; const g = G(); if (!g) return null; const r = load(g).s[s.k]; if (r && r.r) return null; return pick(idOf(s), maxEra(g)); } catch (e) { return null; } }
   /* ...and calls this on the boss it raises */
   function mark(ent, t) { try { const s = sea(t + HOUR), g = G(); if (!s || !g || t + HOUR < finStart(s) || ent.bossType !== weekType(t) && !(ent.fin === s.k)) return; if (ent.fin === s.k) return;
     ent.fin = s.k; ent.maxHp = Math.round((ent.maxHp || ent.hp) * 1.5); ent.hp = ent.maxHp; ent.expires = s.end; try { g.saveEntity(ent); } catch (e) {}
@@ -8337,6 +8346,7 @@ body.panel-open #rlttl,body.rl-open #rlttl{display:none}
   } catch (e) { console.warn("fin held", e); } }
   /* lost: the season ends with the titan still standing */
   function sweep() { const g = G(); if (!g || !W()) return; const m = load(g), T = g.now ? g.now() : Date.now(); let ch = false;
+    try { const s = sea(T), id = s && idOf(s); if (s && WIT[id] && T >= finStart(s) && !m.s[s.k]) { m.s[s.k] = { k: s.k, id, r: "witnessed", at: finStart(s), t: finStart(s), end: s.end }; ch = true; } } catch (e) {}
     for (const k in m.s) { const r = m.s[k]; if (r.r) continue; const e = r.ent && g.world.entities.get(r.ent), alive = e && (e.hp ?? 0) > 0;
       if (T >= (r.end || 0) || (!e && T >= r.at + HOUR)) { r.r = "lost"; r.t = Math.min(T, r.end || T); ch = true; } else if (!alive && e) { /* fell without the hook: count it */ r.r = "held"; r.t = T; r.kb = r.kb || ""; ch = true; } }
     if (ch) { save(g, m); carve(true); } }
@@ -8345,8 +8355,8 @@ body.panel-open #rlttl,body.rl-open #rlttl{display:none}
 
   /* the hero's word on the result, once */
   function sayResult() { try { const g = G(); if (!g || !window.EOADV) return; const m = load(g); let seen = {}; try { seen = JSON.parse(localStorage.getItem("eo.finSaid") || "{}"); } catch (e) {}
-    for (const k in m.s) { const r = m.s[k]; if (!r.r || seen[k] || Date.now() - (r.t || 0) > 3 * DAY) continue; const L = LINES[r.id] || LINES[idOf(sea(r.at))]; if (!L) continue; seen[k] = 1; try { localStorage.setItem("eo.finSaid", JSON.stringify(seen)); } catch (e) {}
-      EOADV.note(null, fill(L[r.r === "held" ? 3 : 4], r.ty), { once: "fin:" + k }); } } catch (e) {} }
+    for (const k in m.s) { const r = m.s[k]; if (!r.r || seen[k] || Date.now() - (r.t || 0) > 3 * DAY) continue; if (r.r === "witnessed") continue; const L = LINES[r.id] || LINES[idOf(sea(r.at))]; if (!L) continue; seen[k] = 1; try { localStorage.setItem("eo.finSaid", JSON.stringify(seen)); } catch (e) {}
+      EOADV.note(null, fill(L[r.r === "held" ? 3 : 4], r.ty), { once: "fin:" + k }); if (String(r.id) === "1") setTimeout(() => { try { EOADV.note(null, STONE, { once: "fin:" + k + ":stone" }); } catch (e) {} }, 9000); } } catch (e) {} }
   setInterval(sayResult, 9e3);
 
   /* ---------- the staged arrival on the map ---------- */
@@ -8372,6 +8382,7 @@ body.fin-film #eorail,body.fin-film .ed-live{opacity:0!important;pointer-events:
 #rlm .fr-s{display:flex;gap:10px;align-items:center}
 #rlm .fr-s .sg{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 18px Georgia,serif;border:2px solid #d9a441;color:#ffd56a;background:radial-gradient(circle at 35% 30%,#4a3a28,#1b140c)}
 #rlm .fr-s .sg.lost{border-color:#5a4c44;color:#8c7c70;background:radial-gradient(circle at 35% 30%,#2a2420,#0e0b09)}
+#rlm .fr-s .sg.wit{border-color:#5fd6c4;color:#8ff0e0;background:radial-gradient(circle at 35% 30%,#1f3a38,#0a1414)}
 #rlm .fr-s .sg.open{border-style:dashed;color:#e9b765}`;
   document.head.appendChild(css);
   let film = null;
@@ -8380,7 +8391,7 @@ body.fin-film #eorail,body.fin-film .ed-live{opacity:0!important;pointer-events:
   /* everything but the map's own canvas steps aside while a film plays */
   let hidden = [];
   function hideHUD() { showHUD(); try { const cv = (ef.map && (ef.map.renderer && ef.map.renderer.domElement || ef.map.engine && ef.map.engine.canvas)) || document.querySelector("canvas"); let node = document.body;
-    for (let d = 0; d < 12 && node && node !== cv; d++) { let next = null; for (const c of [...node.children]) { if (c.id === "finfilm" || c.tagName === "SCRIPT" || c.tagName === "STYLE") continue; if (cv && c.contains(cv)) { next = c; continue; } if (c === cv) continue; hidden.push([c, c.style.visibility]); c.style.visibility = "hidden"; } node = next; } } catch (e) {} }
+    for (let d = 0; d < 12 && node && node !== cv; d++) { let next = null; for (const c of [...node.children]) { if (c.id === "finfilm" || c.id === "eo-nhalis" || c.id === "eo-aeth" || c.tagName === "SCRIPT" || c.tagName === "STYLE") continue; if (cv && c.contains(cv)) { next = c; continue; } if (c === cv) continue; hidden.push([c, c.style.visibility]); c.style.visibility = "hidden"; } node = next; } } catch (e) {} }
   function showHUD() { for (const [c, v] of hidden) try { c.style.visibility = v; } catch (e) {} hidden = []; }
   function endFilm() { if (!film) return; const f = film; film = null; f.done = true; try { f.restore && f.restore(); } catch (e) {} document.body.classList.remove("fin-film"); showHUD(); const o = f.o; o.classList.remove("on"); o.querySelectorAll(".cap,.ttl,.art").forEach(x => x.classList.remove("on")); setTimeout(() => o.remove(), 2400); }
   /* a timed script of captions, then the title card */
@@ -8397,18 +8408,30 @@ body.fin-film #eorail,body.fin-film .ed-live{opacity:0!important;pointer-events:
       try { m.fly = null; m.camera.position.set(P.x + Math.sin(a) * d, P.y + h, P.z + Math.cos(a) * d); m.controls.target.set(P.x, P.y + 3, P.z); m.camera.lookAt(m.controls.target); } catch (x) {} requestAnimationFrame(step); })(t0);
     f.T = script(o, L.slice(0, 3).map(l => fill(l, ty)), nm(ty), `Bring it down before ${dd(ent.expires || Date.now() + WEEK)}, or the finale is lost.`, "SEASON FINALE", endFilm);
     o.querySelector(".skip").onclick = () => { (f.T || []).forEach(clearTimeout); endFilm(); }; }
+  /* the witnessed finale: the camera rises slowly over the pyramid until the sky past the edge of the land is in view */
+  function witness(k, id) { if (film) return; const m = ef.map, L = WIT[id]; if (!m || !m.camera || !m.controls || !L) return; const s = sea(EC().SRV0 + k * EC().VP_LEN + HOUR);
+    const o = overlay(false); document.body.classList.add("fin-film"); hideHUD(); const en0 = m.controls.enabled; let py = null; try { py = [...ef.store.entities.values()].find(e => e.kind === "pyramid"); } catch (e) {}
+    const P = py ? m.w(py.x + .5, py.y + .5) : m.controls.target.clone(), c0 = m.camera.position.clone(), a0 = Math.atan2(c0.x - P.x, c0.z - P.z), d0 = Math.max(40, Math.hypot(c0.x - P.x, c0.z - P.z)), h0 = Math.max(20, c0.y - P.y), t0 = performance.now(), DUR = 1200 + 3 * 6800 + 6000;
+    if (id === "a2") { const sh = document.createElement("div"); sh.style.cssText = "position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(4,6,8,.55) 18%,rgba(4,6,8,.62) 30%,transparent 48%);background-size:260% 100%;background-position:120% 0;transition:background-position 16s linear"; o.insertBefore(sh, o.firstChild); setTimeout(() => { sh.style.backgroundPosition = "-120% 0"; }, 800); }
+    const f = film = { o, done: false, restore: () => { m.controls.enabled = en0; try { m.controls.update(); } catch (e) {} } }; m.controls.enabled = false;
+    (function step(now) { if (f.done) return; const t = Math.min(1, (now - t0) / DUR), e = t * t * (3 - 2 * t), a = a0 + t * .35, d = d0 + (330 - d0) * e, h = h0 + (240 - h0) * e;
+      try { m.fly = null; m.camera.position.set(P.x + Math.sin(a) * d, P.y + h, P.z + Math.cos(a) * d); m.controls.target.set(P.x, P.y, P.z); m.camera.lookAt(m.controls.target); } catch (x) {} requestAnimationFrame(step); })(t0);
+    f.T = script(o, L.slice(0, 3), s ? (s.echo || s.name) : "Season finale", L[3], "SEASON FINALE · WITNESSED", endFilm); o.querySelector(".skip").onclick = () => { (f.T || []).forEach(clearTimeout); endFilm(); }; }
+  setInterval(() => { try { if (film || document.hidden) return; const B = document.body.classList; if (B.contains("eolay-base") || B.contains("in-battle") || B.contains("rl-open") || document.querySelector("#heropick,.ed-live")) return;
+    const T = Date.now(), s = sea(T), id = s && idOf(s); if (!s || !WIT[id] || T < finStart(s)) return; let seen = {}; try { seen = JSON.parse(localStorage.getItem("eo.finSeen") || "{}"); } catch (x) {} if (seen["w" + s.k]) return;
+    seen["w" + s.k] = Date.now(); try { localStorage.setItem("eo.finSeen", JSON.stringify(seen)); } catch (x) {} witness(s.k, id); } catch (x) {} }, 2500);
   function finEnt() { try { for (const e of ef.store.entities.values()) if (e.fin != null && (e.hp ?? 0) > 0) return e; } catch (x) {} return null; }
   setInterval(() => { try { if (film || document.hidden) return; const B = document.body.classList; if (B.contains("eolay-base") || B.contains("in-battle") || B.contains("rl-open") || document.querySelector("#heropick,.ed-live")) return;
     const e = finEnt(); if (!e) return; let seen = {}; try { seen = JSON.parse(localStorage.getItem("eo.finSeen") || "{}"); } catch (x) {} if (seen[e.fin]) return; seen[e.fin] = Date.now(); try { localStorage.setItem("eo.finSeen", JSON.stringify(seen)); } catch (x) {}
     const s = sea(EC().SRV0 + e.fin * EC().VP_LEN + HOUR); arrive(e, e.fin, idOf(s)); } catch (x) {} }, 2500);
 
   /* ---------- the film: watch any finale again ---------- */
-  function playFilm(k, id) { if (film) return; const r = rec(k), s = sea(EC().SRV0 + k * EC().VP_LEN + HOUR); id = id != null ? id : r && r.id != null ? r.id : idOf(s); const ty = r ? r.ty : pick(id, 9), L = LINES[id] || LINES.p0;
+  function playFilm(k, id) { if (film) return; const r = rec(k), s = sea(EC().SRV0 + k * EC().VP_LEN + HOUR); id = id != null ? id : r && r.id != null ? r.id : idOf(s); if (WIT[id]) return witness(k, id); const ty = r ? r.ty : pick(id, 9), L = LINES[id] || LINES.p0;
     const o = overlay(true), art = o.querySelector(".art"); let url = ""; try { if (window.EOART && EOART.has("monster", ty)) url = EOART.url("monster", ty); } catch (e) {}
     art.style.backgroundImage = url ? `url("${url}")` : "radial-gradient(circle at 50% 45%,#3b2a1a,#0b0806)"; art.style.transition = "opacity 3s, background-position 40s linear"; art.style.backgroundPosition = "38% 40%";
     setTimeout(() => { art.classList.add("on"); art.style.backgroundPosition = "62% 46%"; }, 400);
     const res = !r || !r.r ? ["SEASON FINALE", nm(ty), r ? "Still standing. The season isn't over." : "Not yet fought."] : r.r === "held" ? ["FINALE HELD", nm(ty), `${dd(r.t)}${r.kb ? ` · ${r.kb} struck the last blow` : ""}${r.top && r.top.length ? ` · ${r.top.map(x => x.n).join(", ")}` : ""}`] : ["FINALE LOST", nm(ty), `${dd(r.t)} · it walked away`];
-    const lines = L.slice(0, 3).map(l => fill(l, ty)); if (r && r.r) lines.push(fill(L[r.r === "held" ? 3 : 4], ty));
+    const lines = L.slice(0, 3).map(l => fill(l, ty)); if (r && r.r) lines.push(fill(L[r.r === "held" ? 3 : 4], ty)); if (r && r.r && String(id) === "1") lines.push(STONE);
     const f = film = { o, done: false }; document.body.classList.add("fin-film"); hideHUD(); f.T = script(o, lines, res[1], res[2], (s ? (s.echo || s.name) + " · " : "") + res[0], endFilm);
     o.querySelector(".skip").onclick = () => { (f.T || []).forEach(clearTimeout); endFilm(); }; }
 
@@ -8430,7 +8453,7 @@ body.fin-film #eorail,body.fin-film .ed-live{opacity:0!important;pointer-events:
     if (ok) { const G2 = g.createRadialGradient(c, c, 0, c, c, w * .4); G2.addColorStop(0, "rgba(255,220,140,.12)"); G2.addColorStop(1, "rgba(255,220,140,0)"); g.fillStyle = G2; g.fillRect(0, 0, w, w); }
     else { g.strokeStyle = "rgba(8,6,5,.85)"; g.lineWidth = 3; for (let j = 0; j < 3; j++) { g.beginPath(); let x = c + (r() - .5) * 40, y = c + (r() - .5) * 40; g.moveTo(x, y); for (let q = 0; q < 6; q++) { x += (r() - .5) * 70; y += (r() - .5) * 70; g.lineTo(x, y); } g.stroke(); } } }); }
   let grp = null, carvedKey = "";
-  function carve(force) { try { const m = ef.map; if (!m || !m.scene || !m.terrainView || !E3()) return; const g = G(); if (!g) return; const M = load(g), done = Object.values(M.s).filter(r => r.r);
+  function carve(force) { try { const m = ef.map; if (!m || !m.scene || !m.terrainView || !E3()) return; const g = G(); if (!g) return; const M = load(g), done = Object.values(M.s).filter(r => r.r === "held" || r.r === "lost");
     const key = done.map(r => r.k + r.r).join(","); if (!force && key === carvedKey && grp) return; carvedKey = key;
     if (grp) { grp.parent && grp.parent.remove(grp); grp.traverse(o => o.geometry && o.geometry.dispose()); grp = null; } if (!done.length) return;
     const E = E3(); grp = new E.Group(); grp.name = "eo-fin-sigils"; m.scene.add(grp); const n = (m.terrain && m.terrain.size) || 448;
@@ -8452,21 +8475,21 @@ body.fin-film #eorail,body.fin-film .ed-live{opacity:0!important;pointer-events:
   function recordHTML() { const T = Date.now(), g = G(), M = g ? load(g) : { s: {} }, L = seasonsSoFar(T), H = Object.values(M.s).filter(r => r.r === "held").length, Lo = Object.values(M.s).filter(r => r.r === "lost").length;
     return `<div class="rl-card"><b style="font:800 16px Georgia,serif">${H} held · ${Lo} lost</b><small style="display:block;opacity:.75;margin-top:4px">Every season ends with a finale in its last week. Each result is carved into the land in a ring round the pyramid: gold for a held finale, dark cracked stone for a lost one.</small></div>` +
       L.map(s => { const r = M.s[s.k], id = idOf(s), fs = finStart(s), live = T >= fs && T < s.end && !(r && r.r), soon = T < fs;
-        const sg = r && r.r ? (r.r === "held" ? `<div class="sg">✦</div>` : `<div class="sg lost">✕</div>`) : `<div class="sg open">${soon ? "…" : "!"}</div>`;
-        const sub = r && r.r === "held" ? `Held ${dd(r.t)} against ${R.esc(nm(r.ty))}${r.kb ? ` · ${R.esc(r.kb)} struck last` : ""}${r.top && r.top.length ? ` · top: ${r.top.map(x => R.esc(x.n)).join(", ")}` : ""}` : r && r.r === "lost" ? `Lost ${dd(r.t)} · ${R.esc(nm(r.ty))} walked away` : live ? `Now: ${R.esc(nm((r && r.ty) || pick(id, maxEra(g || { players: new Map() }))))} · ends in ${window.EOHERALD ? EOHERALD.left(s.end - T) : ""}` : soon ? `The finale begins ${dd(fs)}` : "No finale was fought this season";
+        const wit = WIT[id]; const sg = r && r.r === "witnessed" ? `<div class="sg wit">◎</div>` : r && r.r ? (r.r === "held" ? `<div class="sg">✦</div>` : `<div class="sg lost">✕</div>`) : `<div class="sg open">${soon ? "…" : "!"}</div>`;
+        const sub = r && r.r === "witnessed" ? `Witnessed ${dd(r.t)}: “${R.esc(wit ? wit[3] : "")}”` : wit && !r ? (soon ? `A witnessed finale, ${dd(fs)}` : `Witnessed in the sky, ${dd(fs)}`) : r && r.r === "held" ? `Held ${dd(r.t)} against ${R.esc(nm(r.ty))}${r.kb ? ` · ${R.esc(r.kb)} struck last` : ""}${r.top && r.top.length ? ` · top: ${r.top.map(x => R.esc(x.n)).join(", ")}` : ""}` : r && r.r === "lost" ? `Lost ${dd(r.t)} · ${R.esc(nm(r.ty))} walked away` : live ? `Now: ${R.esc(nm((r && r.ty) || pick(id, maxEra(g || { players: new Map() }))))} · ends in ${window.EOHERALD ? EOHERALD.left(s.end - T) : ""}` : soon ? `The finale begins ${dd(fs)}` : "No finale was fought this season";
         return `<div class="rl-card fr-s">${sg}<div class="rl-grow"><small style="display:block;font:600 11.5px system-ui;opacity:.75">${s.prologue ? "Prologue" : "Season " + (s.k - 1)} · ${dd(s.start)}</small><b style="display:block;font:800 15px Georgia,serif;color:#fff1d2">${R.esc(s.echo || s.name)}</b><small style="display:block;font:500 12px/1.35 system-ui;opacity:.8">${sub}</small></div>${r ? `<button class="rl-btn ghost" data-a="film" data-k="${s.k}">▶ Film</button>` : ""}</div>`; }).join(""); }
   function openRecord() { R.page({ key: "finrec", kick: "The Realm Herald", title: "The Finale Record", sub: "How every season ended", html: recordHTML, onClick: el => { if (el.dataset.a === "film") { R.close(); playFilm(+el.dataset.k); } } }); }
 
   /* ---------- the Herald's finale card ---------- */
   function heraldCard(T) { const s = sea(T); if (!s) return ""; const fs = finStart(s), g = G(), r = g ? load(g).s[s.k] : null, id = idOf(s), e = finEnt();
-    let body; if (r && r.r) body = `<b>${r.r === "held" ? "Finale held" : "Finale lost"}: ${R.esc(nm(r.ty))}</b><small>${r.r === "held" ? `${r.kb ? R.esc(r.kb) + " struck the last blow · " : ""}` : ""}The next season begins in ${EOHERALD.left(s.end - T)}.</small>`;
+    let body; if (WIT[id]) body = r && r.r ? `<b>Witnessed: ${R.esc(s.echo || s.name)}</b><small>“${R.esc(WIT[id][3])}” · The next season begins in ${EOHERALD.left(s.end - T)}.</small>` : `<b>The finale of ${R.esc(String(s.echo || s.name).replace(/^The /, "the "))} will be in the sky, in ${EOHERALD.left(Math.max(0, fs - T))}</b><small>There is nothing to fight. Look up past the edge of the land.</small>`; else if (r && r.r) body = `<b>${r.r === "held" ? "Finale held" : "Finale lost"}: ${R.esc(nm(r.ty))}</b><small>${r.r === "held" ? `${r.kb ? R.esc(r.kb) + " struck the last blow · " : ""}` : ""}The next season begins in ${EOHERALD.left(s.end - T)}.</small>`;
     else if (T >= fs) { const pct = e ? Math.max(0, Math.round(e.hp / (e.maxHp || 1) * 100)) : 100; body = `<b>Season Finale: ${R.esc(nm((r && r.ty) || (e && e.bossType) || pick(id, maxEra(g || { players: new Map() }))))}</b><small>${pct}% health left · ends in ${EOHERALD.left(s.end - T)}</small><div class="rl-bar" style="margin-top:6px"><i style="width:${pct}%"></i></div>`; }
     else body = `<b>The finale of ${R.esc(String(s.echo || s.name).replace(/^The /, "the "))} begins in ${EOHERALD.left(fs - T)}</b><small>The season ends ${dd(s.end - 1)}. Hold the finale to carve its sigil into the land.</small>`;
     return `<div class="rl-card"><div class="rl-row"><div class="rl-ic">🔺</div><div class="rl-grow">${body}</div></div><div class="rl-row" style="margin-top:8px;gap:6px;justify-content:flex-end">${e ? `<button class="rl-btn" data-a="finfind">Find it</button>` : ""}<button class="rl-btn ghost" data-a="record">The Finale Record</button></div></div>`; }
-  function recent(n) { const g = G(); if (!g) return []; return Object.values(load(g).s).filter(r => r.r).sort((a, b) => b.t - a.t).slice(0, n).map(r => ({ t: r.t, ic: r.r === "held" ? "🔺" : "🕳️", x: r.r === "held" ? `Finale held against ${nm(r.ty)}` : `Finale lost: ${nm(r.ty)} walked away`, sub: r.r === "held" && r.kb ? r.kb + " struck last" : "", go: null })); }
+  function recent(n) { const g = G(); if (!g) return []; return Object.values(load(g).s).filter(r => r.r).sort((a, b) => b.t - a.t).slice(0, n).map(r => r.r === "witnessed" ? { t: r.t, ic: "◎", x: `Witnessed in the sky: ${(WIT[r.id] || ["", "", "", ""])[3]}`, sub: "" } : ({ t: r.t, ic: r.r === "held" ? "🔺" : "🕳️", x: r.r === "held" ? `Finale held against ${nm(r.ty)}` : `Finale lost: ${nm(r.ty)} walked away`, sub: r.r === "held" && r.kb ? r.kb + " struck last" : "", go: null })); }
   document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("#rlm [data-a=finfind]"); if (!b) return; const e = finEnt(); if (!e) return; R.close(); try { ef.map.flyTo(e.x + .5, e.y + .5, 30); ef.map.selectTile(Math.floor(e.x), Math.floor(e.y)); } catch (x) {} }, true);
 
-  window.EOFIN = { FIN, LINES, weekType, mark, held, sweep, rec, resultOf: k => { const r = rec(k); return r && r.r ? { held: r.r === "held", r } : null; }, recent, heraldCard, openRecord, film: (k, id) => playFilm(+k, id), arrive, carve, pick, load, save };
+  window.EOFIN = { FIN, LINES, WIT, STONE, witness, weekType, mark, held, sweep, rec, resultOf: k => { const r = rec(k); return r && r.r ? { held: r.r === "held", r } : null; }, recent, heraldCard, openRecord, film: (k, id) => playFilm(+k, id), arrive, carve, pick, load, save };
 })();
 
 </script>
@@ -9586,6 +9609,161 @@ window.EOSAFEW="W1siYmVhbmVyIiwgMSwgMl0sIFsiY2hpbmsiLCAxLCAyXSwgWyJjb29uIiwgMSwg
     acts(x, s) { return s.me ? "" : `<button data-eolk="${R.esc(s.id)}">👍 Like</button>`; } });
   document.addEventListener("click", async ev => { const b = ev.target.closest && ev.target.closest("[data-eolk]"); if (!b) return; ev.stopPropagation(); b.disabled = true; const r = await R.cmd("like", { act: "like", id: b.dataset.eolk }); R.toast(r.ok ? "👍 Liked" : r.err, r.ok ? "" : "warn"); }, true);
   window.EOSHOW = { open, codeOf };
+})();
+
+</script>
+<script>/* v175 the story from the ground: the Aetherion seasons */
+/* Empire Origins — the story from the ground: the four Aetherion seasons (v175).
+   Our world shares its sky with Nhalis. Everything Ultra Deep Field's commanders fight in space, our people see from the
+   ground, as lights, shadows and falling stones. On UDF's own days (from Jul 15 2030, Seasons 25-28 of UDF's calendar)
+   Empire Origins runs four seasons of its own in that sky:
+     a1 The Season of the New Star       (UDF: The First Contamination)
+     a2 The Season of the Falling Star   (UDF: The Living Station)  — everyone thought it would hit us; it hit Nhalis
+     a3 The Season of the Waking Neighbour (UDF: The Planet That Awoke)
+     a4 The Season of the Ring           (UDF: The First Aperture)
+   Every line here was approved by the owner ("Empire Origins: the story from the ground", Dec 2026). Each season has a
+   teaser and eight weekly lines (the Season Log and the hero say them), sky pictures around Nhalis that change week by
+   week, things on the map (shelters and watchtowers beside the cities while the star falls, warm star-shards in the fields
+   once Nhalis wakes), and a WITNESSED finale (finale.js): no titan, the camera rises until the sky is in view.
+   Our people never meet the Aetherion; "Vesper Station" is the only UDF name they learn.
+   The Sky Records shelf in the Royal Archives keeps what the stargazers wrote, each record opening once its season is seen.
+   The sky is painted on its own canvas beside Nhalis (#eo-aeth), only when Nhalis is in view; motion is slow; nothing
+   flashes, swells or pulses; every glow is grainy. */
+(function () {
+  "use strict";
+  const E = window.EOECHO, AR = window.EOARCS; if (!E || !AR) return;
+  const TAU = Math.PI * 2, DAY = 864e5, K0 = E.PRO + 21;
+  const EON = ["The Season of the New Star", "The Season of the Falling Star", "The Season of the Waking Neighbour", "The Season of the Ring"];
+  const UDF = ["The First Contamination", "The Living Station", "The Planet That Awoke", "The First Aperture"];
+  /* ---------- the calendar: UDF's Seasons 25-28 fall on EO's seasons K0..K0+3 (same 56-day grid, same days) ---------- */
+  const ix = k => { const i = k - K0; return i >= 0 && i < 4 ? i : -1; };
+  const S0 = E.season, N0 = E.seaName, Y0 = E.echoName;
+  E.season = t => { const s = S0(t), i = ix(s.k); if (i >= 0) { s.cyc = "a" + (i + 1); s.name = UDF[i]; s.echo = EON[i]; s.aeth = i + 1; } return s; };
+  if (N0) E.seaName = k => ix(k) >= 0 ? UDF[ix(k)] : N0(k);
+  if (Y0) E.echoName = k => ix(k) >= 0 ? EON[ix(k)] : Y0(k);
+  /* where the sky story stands: -1 before it, 0..3 during a season (with its week), 4 after */
+  function where(T) { const pv = (() => { try { return JSON.parse(localStorage.getItem("eo.arcPrev") || "null"); } catch (e) { return null; } })();
+    if (pv && /^a[1-4]$/.test(pv.id)) return { i: +pv.id[1] - 1, w: pv.w, u: .6, prev: 1 };
+    const st = AR.state(T); if (st && /^a[1-4]$/.test(st.id)) return { i: +st.id[1] - 1, w: st.w, u: st.u };
+    const s = E.season(T); return { i: s.k >= K0 + 4 ? 4 : -1, w: 8, u: 1 }; }
+
+  /* ---------- grainy sprites (no flat discs) ---------- */
+  const SP = {};
+  function sprite(key, rgb, hard) { if (SP[key]) return SP[key]; const c = document.createElement("canvas"); c.width = c.height = 96; const g = c.getContext("2d"), G = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+    if (hard) { G.addColorStop(0, `rgba(${rgb},1)`); G.addColorStop(.45, `rgba(${rgb},.85)`); G.addColorStop(.75, `rgba(${rgb},.3)`); G.addColorStop(1, `rgba(${rgb},0)`); } else { G.addColorStop(0, `rgba(${rgb},.85)`); G.addColorStop(.18, `rgba(${rgb},.55)`); G.addColorStop(.55, `rgba(${rgb},.12)`); G.addColorStop(1, `rgba(${rgb},0)`); } g.fillStyle = G; g.fillRect(0, 0, 96, 96);
+    const d = g.getImageData(0, 0, 96, 96); let s = key.length * 7919; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < d.data.length; i += 4) d.data[i + 3] *= .62 + r() * .38; g.putImageData(d, 0, 0); return SP[key] = c; }
+  const TEAL = "120,240,220", PALE = "205,255,245", DEEP = "60,190,175";
+  const rnd = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+  function glow(g, x, y, r, rgb, a, hard) { g.globalAlpha = Math.max(0, Math.min(1, a)); g.drawImage(sprite(rgb + (hard ? "h" : ""), rgb, hard), x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; }
+  /* branching frost lines from a point, grown to a fraction */
+  function frost(g, x, y, len, frac, seed, rgb, a) { const r = rnd(seed); g.lineCap = "round";
+    const br = (x0, y0, ang, L, depth) => { if (depth > 3 || L < 2) return; const n = 6, seg = L / n; let px = x0, py = y0; for (let i = 0; i < n; i++) { const t = (i + 1) / n; if (t > frac) return; ang += (r() - .5) * .5; const nx = px + Math.cos(ang) * seg, ny = py + Math.sin(ang) * seg;
+        g.strokeStyle = `rgba(${rgb},${a * (1 - t * .6) * (1 - depth * .2)})`; g.lineWidth = Math.max(.8, len * .012 * (3 - depth)); g.beginPath(); g.moveTo(px, py); g.lineTo(nx, ny); g.stroke(); if (r() < .38) br(nx, ny, ang + (r() < .5 ? -1 : 1) * (.5 + r() * .6), L * .45, depth + 1); px = nx; py = ny; } };
+    for (let k = 0; k < 7; k++) br(x, y, k / 7 * TAU + r() * .4, len * (.7 + r() * .5), 0); }
+  /* the made star: a slow wheel of light with spokes; `turn` stops when it goes still */
+  function wheel(g, x, y, R, ang, a) { g.save(); g.translate(x, y); g.rotate(ang); g.lineCap = "round";
+    for (const [col, k] of [[`rgba(20,70,66,${.55 * a})`, 1.9], [`rgba(${PALE},${.9 * a})`, 1]]) { g.strokeStyle = col; g.lineWidth = Math.max(1, R * .07 * k); g.beginPath(); g.ellipse(0, 0, R, R * .55, 0, 0, TAU); g.stroke();
+      g.lineWidth = Math.max(.8, R * .035 * k); for (let i = 0; i < 6; i++) { const t = i / 6 * TAU; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(t) * R, Math.sin(t) * R * .55); g.stroke(); } } g.restore(); }
+  /* a textured body of light: dark-teal grain rim, bright grainy core */
+  function body(g, x, y, r, a) { glow(g, x, y, r * 2.6, TEAL, .7 * a); glow(g, x, y, r * 1.3, "25,110,100", .85 * a, true); glow(g, x, y, r * 1.05, "90,225,205", a, true); glow(g, x, y, r * .6, "245,255,252", a, true); }
+
+  /* ---------- the sky canvas, centred on Nhalis ---------- */
+  let cv = null, ctx = null, lastP = 0;
+  function ensure() { if (cv) return true; const st = document.getElementById("stage"); if (!st) return false; cv = document.createElement("canvas"); cv.id = "eo-aeth"; cv.style.cssText = "position:absolute;left:0;top:0;pointer-events:none;opacity:0;z-index:1;display:none"; st.appendChild(cv); ctx = cv.getContext("2d"); return true; }
+  function paint(T, now) { const N = window.EONHALIS && EONHALIS.get(), nc = N && N.cv; if (!nc || !ensure()) return; const w = where(T);
+    if (w.i < 0 || nc.style.display === "none" || !(N.op > .01)) { cv.style.display = "none"; return; }
+    const sz = parseFloat(nc.style.width) || 0; if (!sz) return; const dpr = Math.min(2, devicePixelRatio || 1), S = sz * 3.2, px = Math.round(S * dpr);
+    cv.style.display = "block"; cv.style.opacity = N.op.toFixed(3); cv.style.width = cv.style.height = S + "px"; cv.style.left = (parseFloat(nc.style.left) + sz / 2 - S / 2) + "px"; cv.style.top = (parseFloat(nc.style.top) + sz / 2 - S / 2) + "px";
+    if (now - lastP < 90) return; lastP = now; if (cv.width !== px) cv.width = cv.height = px; const g = ctx; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, px);
+    const c = px / 2, R = (sz - 8 / dpr) / 2 * dpr, t = now / 1000; SKY[Math.min(3, w.i)](g, c, R, w.i === 4 ? 9 : w.w, w.u, t); }
+  /* each season's sky, week by week. w: 0 teaser, 1..8 weeks (8 = the finale week), 9 = ever after */
+  let VT = null; const voidTex = () => { if (VT) return VT; const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"), r = rnd(77); g.fillStyle = "#05070c"; g.fillRect(0, 0, 128, 128);
+    for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${r() < .5 ? "30,40,60" : "0,0,0"},${.2 + r() * .4})`; g.fillRect(r() * 128, r() * 128, 1 + r() * 2, 1 + r() * 2); } return VT = c; };
+  const nhTint = (g, c, R, a, rgb) => { g.save(); g.beginPath(); g.arc(c, c, R * .99, 0, TAU); g.clip(); glow(g, c - R * .2, c - R * .2, R * 1.6, rgb || TEAL, a); g.restore(); };
+  const SKY = [
+    /* a1 the New Star: a made thing turning like a wheel above Nhalis; frost lines; pieces breaking off; still; awake */
+    (g, c, R, w, u, t) => { const x = c - R * 1.45, y = c - R * .35, br = w >= 5 ? 1 : .7 + w * .06, still = w === 7, r0 = R * .2 * (w >= 5 ? 1.3 : 1);
+      if (w >= 3) frost(g, x, y, R * (.35 + .5 * ease((Math.min(w, 6) - 2 + u) / 4)), Math.min(1, .25 + (w - 3 + u) * .25), 61, "40,170,155", .85);
+      if (w >= 4) { const r = rnd(9); for (let i = 0; i < 7; i++) { const a = r() * TAU, d = r0 * 1.5 + ((t * (.6 + r() * .6) + r() * 40) % 40) / 40 * R * .9; glow(g, x + Math.cos(a) * d, y + Math.sin(a) * d, R * .05, PALE, .55 * (1 - d / (R * 1.2))); } }
+      body(g, x, y, r0, br); wheel(g, x, y, r0 * 1.7, still ? 1.1 : t * TAU / 90, br);
+      if (w >= 8) { for (let i = 0; i < 2; i++) { const a = t * .05 + i * Math.PI + .6; g.save(); g.globalAlpha = .18; g.strokeStyle = `rgb(${TEAL})`; g.lineWidth = r0 * .5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * R * 1.3, y + Math.sin(a) * R * 1.3); g.stroke(); g.restore(); } } },
+    /* a2 the Falling Star: grows every week, sheds swarms, turns toward Nhalis, comes down on it */
+    (g, c, R, w, u, t) => { if (w >= 9) { nhTint(g, c, R, .28); body(g, c + R * .15, c + R * .05, R * .18, .7); return; }
+      const f = ease(Math.max(0, w - 6 + u) / 2), x = c - R * 1.45 * (1 - f) + R * .05 * f, y = c - R * .35 * (1 - f) - R * .05 * f, r0 = R * (.1 + Math.min(8, w + u) * .05);
+      if (w >= 2) { const r = rnd(17); for (let i = 0; i < 26; i++) { const a = r() * TAU, d = r0 * 1.1 + ((t * (1 + r()) + r() * 60) % 60) / 60 * R * 1.1; glow(g, x + Math.cos(a) * d, y + Math.sin(a) * d * .7, R * .04, "60,180,165", .85 * (1 - d / (R * 1.4)), true); } }
+      body(g, x, y, r0, 1); if (r0 < R * .34) wheel(g, x, y, r0 * 1.5, t * TAU / 120, .9);
+      if (w >= 8) body(g, c + R * .15, c + R * .05, R * .2, .6 * u); },
+    /* a3 the Waking Neighbour: teal veins across Nhalis, star-shards falling, needles of light, the colour of the star */
+    (g, c, R, w, u, t) => { nhTint(g, c, R, .28); const p = Math.min(1, (Math.min(w, 9) - .5 + u) / 6.5);
+      g.save(); g.beginPath(); g.arc(c, c, R * .98, 0, TAU); g.clip(); frost(g, c + R * .15, c + R * .05, R * 1.25, Math.max(.1, p), 131, "110,250,225", .95); frost(g, c - R * .4, c + R * .3, R * .9, Math.max(0, p - .2), 177, "110,250,225", .8); g.restore();
+      if (w >= 6) nhTint(g, c, R, Math.min(.5, .25 + (w - 6 + u) * .12), DEEP);
+      if (w >= 2) glow(g, c, c, R * (1.2 + Math.min(1, (w - 2 + u) / 3) * .15), TEAL, .16);
+      if (w >= 3 && w < 9) { const r = rnd(23); for (let i = 0; i < 8; i++) { const a = -.6 + r() * 1.2 + Math.PI * .5, d = R * 1.05 + ((t * 3 + r() * 100) % 100) / 100 * R * .55; glow(g, c + Math.cos(a) * d, c + Math.sin(a) * d, R * .035, PALE, .6); } }
+      if (w >= 5) { const fx = c, fy = c - R * 1.45, lit = w >= 8 ? .95 : .45 + (w - 5) * .12; for (let i = 0; i < 9; i++) { const a = Math.PI + i / 8 * Math.PI, bx = c + Math.cos(a) * R * .95, by = c + Math.sin(a) * R * .95; g.strokeStyle = `rgba(40,150,140,${lit * .6})`; g.lineWidth = Math.max(2, R * .05); g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + (fx - bx) * .55, by + (fy - by) * .55); g.stroke(); g.strokeStyle = `rgba(${PALE},${lit})`; g.lineWidth = Math.max(1, R * .022); g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + (fx - bx) * .55, by + (fy - by) * .55); g.stroke(); }
+        if (w >= 8) glow(g, fx, fy, R * .22, PALE, .45, true); } },
+    /* a4 the Ring: a band lifts off Nhalis and closes segment by segment; ghost copies of the old star; a dark centre; open */
+    (g, c, R, w, u, t) => { nhTint(g, c, R, .45, DEEP); const cx = c, cy = c - R * 1.25, RX = R * .95, RY = R * .32, frac = w >= 7 ? 1 : Math.min(1, (Math.max(0, w) + u) / 7) * .98 + .02;
+      if (w >= 7) { g.save(); g.beginPath(); g.ellipse(cx, cy, RX * .86, RY * .7, 0, 0, TAU); g.clip(); g.drawImage(voidTex(), cx - RX, cy - RY, RX * 2, RY * 2);
+        if (w >= 8 && u > .05 || w >= 9) { const r = rnd(5); glow(g, cx, cy, RX * .8, PALE, .3); for (let i = 0; i < 26; i++) glow(g, cx + (r() - .5) * RX * 1.6, cy + (r() - .5) * RY * 1.3, R * .03, r() < .5 ? "255,220,200" : "200,220,255", .8); }
+        g.restore(); }
+      const steps = 120, a0 = Math.PI * .5; for (let i = 0; i < steps * frac; i++) { const a = a0 + i / steps * TAU, x = cx + Math.cos(a) * RX, y = cy + Math.sin(a) * RY, front = Math.sin(a) > 0;
+        glow(g, x, y, R * .12, front ? "40,160,150" : "30,120,110", front ? .85 : .55, true); glow(g, x, y, R * .065, "240,255,252", front ? 1 : .6, true); }
+      if (w >= 3 && w < 9) { const r = rnd(41); for (let i = 0; i < 10; i++) { const a = r() * TAU, on = Math.sin(t * .35 + i * 2.1) > .55; if (on && a / TAU < frac) glow(g, cx + Math.cos(a + a0) * RX, cy + Math.sin(a + a0) * RY, R * .08, "230,255,250", .55, true); } }
+      if (w >= 4 && w < 9) { for (let i = 0; i < 3; i++) { const a = t * .02 + i * 2.1, x = cx + Math.cos(a) * RX * 1.25, y = cy + Math.sin(a) * RY * 1.6; const v = .2 + .15 * Math.sin(t * .25 + i); glow(g, x, y, R * .12, TEAL, v); wheel(g, x, y, R * .14, a * 3, v); } } }];
+  function frame(now) { requestAnimationFrame(frame); try { paint(Date.now(), now); } catch (e) { window.__aethErr = String(e && e.stack || e); } }
+  requestAnimationFrame(frame);
+
+  /* ---------- the map arcs: lines (approved), shelters while the star falls, star-shards once Nhalis wakes ---------- */
+  const M = () => window.ef && ef.map, E3 = () => window.EO3;
+  const SZ = () => { try { return ef.map.terrain.size || 448; } catch (e) { return 448; } };
+  const gy = (x, z) => { try { const n = SZ(); return ef.map.terrainView.groundAt(x + n / 2, z + n / 2) || 0; } catch (e) { return 0; } };
+  const land = (x, z) => { try { const n = SZ(); return ef.map.terrainView.heightAt(x + n / 2, z + n / 2) > .15; } catch (e) { return true; } };
+  function cities() { const out = []; try { const n = SZ(); for (const q of EOALIEN.g.players.values()) if (!q.bot && q.x != null) out.push([q.x + .5 - n / 2, q.y + .5 - n / 2]); if (!out.length) { const p = [...ef.store.entities.values()].find(e => e.kind === "pyramid"); if (p) out.push([p.x - n / 2, p.y - n / 2]); } } catch (e) {} return out.length ? out : [[0, 0]]; }
+  const TX = {};
+  function ctex(key, draw) { if (TX[key]) return TX[key]; const c = document.createElement("canvas"); c.width = c.height = 128; draw(c.getContext("2d"), 128, rnd(key.length * 331)); const t = new (E3().CanvasTexture)(c); t.encoding = 3001; return TX[key] = t; }
+  const earth = () => ctex("earth", (g, w, r) => { g.fillStyle = "#4a3d2c"; g.fillRect(0, 0, w, w); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${r() < .6 ? "12,9,5" : "200,180,140"},${.1 + r() * .2})`; g.fillRect(r() * w, r() * w, 1 + r() * 3, 1 + r() * 3); } for (let y = 6; y < w; y += 14) { g.strokeStyle = `rgba(20,30,10,${.35 + r() * .2})`; g.lineWidth = 3; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 16) g.lineTo(x, y + (r() - .5) * 5); g.stroke(); g.strokeStyle = `rgba(90,110,50,${.3 + r() * .2})`; g.lineWidth = 2; g.stroke(); } });
+  const timber = () => ctex("timber", (g, w, r) => { g.fillStyle = "#3e2b1d"; g.fillRect(0, 0, w, w); for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(10,6,3,${.3 + r() * .3})`; g.fillRect(0, r() * w, w, 1 + r() * 2); } for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(240,220,190,${.04 + r() * .08})`; g.fillRect(r() * w, r() * w, 1 + r() * 4, 1); } });
+  const shardT = () => ctex("shard", (g, w, r) => { g.fillStyle = "rgb(70,190,175)"; g.fillRect(0, 0, w, w); for (let i = 0; i < 1600; i++) { g.fillStyle = r() < .5 ? `rgba(10,50,50,${.12 + r() * .2})` : `rgba(210,255,245,${.1 + r() * .25})`; g.fillRect(r() * w, r() * w, 1 + r() * 3, 1 + r() * 2); } for (let i = 0; i < 10; i++) { g.strokeStyle = `rgba(230,255,250,${.3 + r() * .3})`; g.beginPath(); g.moveTo(r() * w, r() * w); g.lineTo(r() * w, r() * w); g.stroke(); } });
+  function place(cx, cz, r, n, seed, fn) { const R = rnd(seed), out = []; for (let i = 0, tries = 0; i < n && tries < n * 12; tries++) { const a = R() * TAU, d = r * (.45 + R() * .55), x = cx + Math.cos(a) * d, z = cz + Math.sin(a) * d; if (!land(x, z)) continue; out.push(fn(x, z, R, i)); i++; } return out; }
+  function build2(A) { const E = E3(), mE = new E.MeshStandardMaterial({ map: earth(), roughness: 1, color: 0xb8a890 }), mT = new E.MeshStandardMaterial({ map: timber(), roughness: .95, color: 0xb09a86 }); A.items = [];
+    cities().forEach(([cx, cz], ci) => { place(cx, cz, 9, 5, 700 + ci, (x, z, R, i) => { const o = new E.Group(); if (i % 3 === 2) { const post = new E.Mesh(new E.CylinderGeometry(.22, .3, 3.2, 6), mT); post.position.y = 1.6; const top = new E.Mesh(new E.ConeGeometry(.9, .9, 6), mT); top.position.y = 3.5; const deck = new E.Mesh(new E.BoxGeometry(1.2, .25, 1.2), mT); deck.position.y = 3; o.add(post, deck, top); o.userData.stage = 3; }
+        else { const dome = new E.Mesh(new E.SphereGeometry(1.15, 12, 6, 0, TAU, 0, Math.PI / 2), mE); dome.scale.y = .6; const door = new E.Mesh(new E.BoxGeometry(.55, .5, .3), mT); door.position.set(0, .25, 1.05); o.add(dome, door); o.userData.stage = 2; }
+        o.position.set(x, gy(x, z) - .05, z); o.rotation.y = R() * TAU; o.scale.setScalar(.001); A.grp.add(o); A.items.push(o); return o; }); }); }
+  function build3(A) { const E = E3(), m = new E.MeshStandardMaterial({ map: shardT(), roughness: .45, metalness: .1, emissive: 0x1c6a60, emissiveMap: shardT(), emissiveIntensity: .55 }); A.items = [];
+    cities().forEach(([cx, cz], ci) => { place(cx, cz, 16, 12, 900 + ci, (x, z, R, i) => { const s = new E.Mesh(new E.OctahedronGeometry(.45 + R() * .3, 0), m); s.scale.set(1, 1.6, 1); s.position.set(x, gy(x, z) + .35, z); s.rotation.set(R() * .5, R() * TAU, R() * .5); s.userData.stage = 1 + (i % 4) * .9; s.visible = false; A.grp.add(s); A.items.push(s); return s; }); }); }
+  const grow = (A, st, dt) => { for (const o of A.items || []) { const on = st.w >= o.userData.stage, sc = on ? 1 : .001; if (o.isMesh) o.visible = on; else o.scale.setScalar(o.scale.x + (sc - o.scale.x) * Math.min(1, dt * .6)); } };
+  const SAY = [
+    ["A new star rose tonight, low over Nhalis. It doesn't twinkle.", "The new star is a made thing. The stargazers say it turns, like a wheel.", "The new star has stopped blinking. Now it just glows, the same soft teal every night.", "Lines of teal light are growing out of the star, like frost spreading across a window.", "Pieces are breaking off the star and drifting away. Some burn up above our hills.", "The star is twice as bright as it was. The elders won't let the children watch it.", "Every dog in the city howls when the star crosses the sky.", "The light inside the star has gone still. The stargazers think something in there is reading.", "The star went dark for a moment tonight, then came back brighter. Whatever was asleep in it is awake."],
+    ["The new star is moving. Not across the sky like the others. Toward us.", "The star grows a little larger every night. The stargazers have started counting the days.", "Swarms of tiny lights pour off the star and scatter. Some of them have fallen into the sea.", "Every chart says the same thing: the star is coming here. The cities are digging shelters.", "Families are leaving the coast for the hills. The roads are full at night.", "The star fills a quarter of the sky now. You can see it in daylight.", "The temples are full. Even the stargazers have stopped arguing and started praying.", "It's turning. The newest charts don't end at our world any more.", "It's slowing over Nhalis, not over us. Everyone is up on the rooftops, watching."],
+    ["There's a light on Nhalis where the star went down. It hasn't gone out.", "Teal lines are spreading across Nhalis's face, like cracks in old glaze.", "Nhalis looks bigger tonight. The stargazers swear it isn't any closer.", "Stones are falling from the sky, warm and humming. The smiths call them star-shards.", "Shards land in our fields every night now. They hum louder when they're near each other.", "Needles of light are rising out of Nhalis, all leaning toward one point above it.", "Nhalis isn't grey any more. It's the colour of the star that fell into it.", "Our oldest maps of Nhalis are useless now. Its seas are gone.", "Nhalis isn't a planet any more. The stargazers say it's building something."],
+    ["A pale band has lifted off Nhalis's face. It's floating free above the planet.", "More of Nhalis is lifting away, piece by piece, into a curve above it.", "The curve is a ring, and it's half closed.", "Lights flicker along the ring at night, like a lightning storm that never ends.", "Ghostly shapes drift around the ring: copies of the old star, flickering in and out.", "The ring is three-quarters closed. Its light reaches our fields at night.", "There's almost no gap left in the ring.", "The ring is whole. Its centre is dark, darker than the night around it.", "Something is moving in the centre of the ring. The door is about to open."]];
+  /* the land changes in four stages (vis), each over two weeks; the sky keeps the real week */
+  AR.ARCS.a1 = { kick: EON[0], say: SAY[0], build(A) {}, tick() {} };
+  AR.ARCS.a2 = { kick: EON[1], say: SAY[1], build: build2, tick(A, st, t, dt) { grow(A, { w: st.w + st.u * .5 }, dt); } };
+  AR.ARCS.a3 = { kick: EON[2], say: SAY[2], build: build3, tick(A, st, t, dt) { grow(A, { w: st.w + st.u }, dt); for (const o of A.items || []) if (o.visible) o.rotation.y += dt * .05; } };
+  AR.ARCS.a4 = { kick: EON[3], say: SAY[3], build(A) {}, tick() {} };
+
+  /* ---------- the Sky Records shelf in the Royal Archives ---------- */
+  const REC = [
+    { n: "Nhalis, Our Neighbour", k: 0, udf: "", x: "A quiet grey-green world, always low in the east. No fires, no lights. The oldest charts show it the same as it is now." },
+    { n: "The Black Stone", k: E.PRO + 1, udf: "", x: "A shard of a wreck far out in the sky. Far away, others found more of that wreck, and something inside it. The new star came from them." },
+    { n: "The New Star", k: K0, udf: "The First Contamination", x: "A made thing, turning like a wheel, that woke up teal. The traders from the stars call it Vesper Station." },
+    { n: "The Fall That Missed", k: K0 + 1, udf: "The Living Station", x: "Every chart said it would end us. It came down on Nhalis instead. We never learned why it changed its course." },
+    { n: "The Waking Neighbour", k: K0 + 2, udf: "The Planet That Awoke", x: "Nhalis stopped being a planet. Its seas went, its colour changed, and the shards it shed fell on our fields." },
+    { n: "The Ring", k: K0 + 3, udf: "The First Aperture", x: "Nhalis lifted itself into a ring and opened it. Through it we saw stars that aren't ours." }];
+  const R = window.EOREALM;
+  const dd = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  function skyHTML() { const now = E.season(Date.now()).k, opened = REC.filter(r => now >= r.k).length;
+    return `<div class="rl-card"><b style="font:800 16px Georgia,serif">Sky Records</b><small style="display:block;opacity:.75;margin-top:4px">What our stargazers have written about the sky we share with Nhalis. ${opened} of ${REC.length} records opened; each opens once its season has been seen.</small></div>` +
+      REC.map(r => { const open = now >= r.k, s = E.season(E.SRV0 + r.k * E.VP_LEN + 36e5);
+        return `<div class="rl-card sk-r${open ? "" : " lock"}"><div class="sk-ic">${open ? "🔭" : "🔒"}</div><div class="rl-grow"><b>${R.esc(r.n)}</b>${open ? `<p>“${R.esc(r.x)}”</p>${r.udf ? `<small>Ultra Deep Field's record: ${R.esc(r.udf)}</small>` : ""}` : `<small>Opens with ${R.esc(s.echo || s.name)}, ${dd(s.start)}</small>`}</div></div>`; }).join(""); }
+  function openSky() { if (!R) return; R.page({ key: "sky", kick: "The Royal Archives", title: "Sky Records", sub: "Written by our stargazers", html: skyHTML }); }
+  if (R) { const css = document.createElement("style"); css.textContent = `
+#rlm .sk-r{display:flex;gap:12px;align-items:flex-start} #rlm .sk-r.lock{opacity:.6}
+#rlm .sk-ic{font-size:24px;line-height:1;margin-top:2px} #rlm .sk-r b{display:block;font:800 15px Georgia,serif;color:#fff1d2}
+#rlm .sk-r p{margin:6px 0 4px;font:italic 500 14px/1.45 Georgia,serif;color:#f3e4c4} #rlm .sk-r small{display:block;opacity:.75}`; document.head.appendChild(css); }
+  window.EOAETH = { K0, EON, UDF, where, openSky, REC, SAY };
 })();
 
 </script>

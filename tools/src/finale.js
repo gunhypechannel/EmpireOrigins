@@ -39,6 +39,14 @@
     7: ["The ring of ruins has stood up.", "Toppled columns are rising, stone by stone, round the pyramid.", "The graveyard has a king, and he's awake: {boss}.", "{boss} has fallen, and the ruins have lain down again.", "{boss} walked back into the ruins. Our city could be next."],
     8: ["The eye above the pyramid has closed.", "The Gate is opening beneath where it looked.", "The one who asks the riddle is here: {boss}.", "{boss} is down. We answered the riddle with an army.", "{boss} has gone back through the Gate. The riddle is still unanswered."],
     9: ["The stone star has cracked open.", "Light is pouring out of the cracks, and the stone field is warm.", "What was inside the star has woken: {boss}.", "{boss} has fallen. The stone is already cracking back into soil.", "{boss} has gone, and the stone field stays stone."] };
+  /* v175 the Aetherion seasons end with a WITNESSED finale: no titan, the camera pulls back to the sky event and the hero
+     says three lines (approved by the owner from "the story from the ground", Dec 2026). */
+  const WIT = { a1: ["The star has woken.", "Its light is moving, as if it's looking for something.", "The traders from the stars have a name for it: Vesper Station. And it is alive.", "We watched it wake. Nobody slept that night."],
+    a2: ["Its shadow crossed the whole land at noon, and the birds went silent.", "Then it passed us by, and came down on Nhalis.", "It didn't break. It sank into the planet like a stone into water.", "We were spared. Nhalis was not."],
+    a3: ["The needles all lit at once.", "A sound came down from the sky, deep enough to shake the walls.", "Nhalis has finished whatever it was doing to itself.", "Nhalis is quiet now, and it glows."],
+    a4: ["The dark in the centre of the ring turned to light.", "Through it, for a moment, we saw stars that aren't ours.", "The ring is open.", "It's a door. Someone built it to be opened from both sides."] };
+  /* the Season of the Black Stone's finale gains one line after it is held or lost (approved, Dec 2026) */
+  const STONE = "The stargazers say the black stone fell from a great wreck somewhere in the sky. Some of it is still up there, drifting.";
   const defs = () => { try { return ef.beastDefs(); } catch (e) { return {}; } };
   const nm = ty => { const d = defs()[ty]; return d && d.name || "the titan"; };
   const fill = (s, ty) => String(s || "").replace(/\{boss\}/g, nm(ty));
@@ -55,7 +63,7 @@
   function rec(k) { try { const g = G(); return g ? load(g).s[k] || null : null; } catch (e) { return null; } }
 
   /* the weekly boss asks this first: in a season's last week, the finale titan */
-  function weekType(t) { try { const s = sea(t + HOUR); if (!s || t + HOUR < finStart(s)) return null; const g = G(); if (!g) return null; const r = load(g).s[s.k]; if (r && r.r) return null; return pick(idOf(s), maxEra(g)); } catch (e) { return null; } }
+  function weekType(t) { try { const s = sea(t + HOUR); if (!s || t + HOUR < finStart(s) || WIT[idOf(s)]) return null; const g = G(); if (!g) return null; const r = load(g).s[s.k]; if (r && r.r) return null; return pick(idOf(s), maxEra(g)); } catch (e) { return null; } }
   /* ...and calls this on the boss it raises */
   function mark(ent, t) { try { const s = sea(t + HOUR), g = G(); if (!s || !g || t + HOUR < finStart(s) || ent.bossType !== weekType(t) && !(ent.fin === s.k)) return; if (ent.fin === s.k) return;
     ent.fin = s.k; ent.maxHp = Math.round((ent.maxHp || ent.hp) * 1.5); ent.hp = ent.maxHp; ent.expires = s.end; try { g.saveEntity(ent); } catch (e) {}
@@ -70,6 +78,7 @@
   } catch (e) { console.warn("fin held", e); } }
   /* lost: the season ends with the titan still standing */
   function sweep() { const g = G(); if (!g || !W()) return; const m = load(g), T = g.now ? g.now() : Date.now(); let ch = false;
+    try { const s = sea(T), id = s && idOf(s); if (s && WIT[id] && T >= finStart(s) && !m.s[s.k]) { m.s[s.k] = { k: s.k, id, r: "witnessed", at: finStart(s), t: finStart(s), end: s.end }; ch = true; } } catch (e) {}
     for (const k in m.s) { const r = m.s[k]; if (r.r) continue; const e = r.ent && g.world.entities.get(r.ent), alive = e && (e.hp ?? 0) > 0;
       if (T >= (r.end || 0) || (!e && T >= r.at + HOUR)) { r.r = "lost"; r.t = Math.min(T, r.end || T); ch = true; } else if (!alive && e) { /* fell without the hook: count it */ r.r = "held"; r.t = T; r.kb = r.kb || ""; ch = true; } }
     if (ch) { save(g, m); carve(true); } }
@@ -78,8 +87,8 @@
 
   /* the hero's word on the result, once */
   function sayResult() { try { const g = G(); if (!g || !window.EOADV) return; const m = load(g); let seen = {}; try { seen = JSON.parse(localStorage.getItem("eo.finSaid") || "{}"); } catch (e) {}
-    for (const k in m.s) { const r = m.s[k]; if (!r.r || seen[k] || Date.now() - (r.t || 0) > 3 * DAY) continue; const L = LINES[r.id] || LINES[idOf(sea(r.at))]; if (!L) continue; seen[k] = 1; try { localStorage.setItem("eo.finSaid", JSON.stringify(seen)); } catch (e) {}
-      EOADV.note(null, fill(L[r.r === "held" ? 3 : 4], r.ty), { once: "fin:" + k }); } } catch (e) {} }
+    for (const k in m.s) { const r = m.s[k]; if (!r.r || seen[k] || Date.now() - (r.t || 0) > 3 * DAY) continue; if (r.r === "witnessed") continue; const L = LINES[r.id] || LINES[idOf(sea(r.at))]; if (!L) continue; seen[k] = 1; try { localStorage.setItem("eo.finSaid", JSON.stringify(seen)); } catch (e) {}
+      EOADV.note(null, fill(L[r.r === "held" ? 3 : 4], r.ty), { once: "fin:" + k }); if (String(r.id) === "1") setTimeout(() => { try { EOADV.note(null, STONE, { once: "fin:" + k + ":stone" }); } catch (e) {} }, 9000); } } catch (e) {} }
   setInterval(sayResult, 9e3);
 
   /* ---------- the staged arrival on the map ---------- */
@@ -105,6 +114,7 @@ body.fin-film #eorail,body.fin-film .ed-live{opacity:0!important;pointer-events:
 #rlm .fr-s{display:flex;gap:10px;align-items:center}
 #rlm .fr-s .sg{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 18px Georgia,serif;border:2px solid #d9a441;color:#ffd56a;background:radial-gradient(circle at 35% 30%,#4a3a28,#1b140c)}
 #rlm .fr-s .sg.lost{border-color:#5a4c44;color:#8c7c70;background:radial-gradient(circle at 35% 30%,#2a2420,#0e0b09)}
+#rlm .fr-s .sg.wit{border-color:#5fd6c4;color:#8ff0e0;background:radial-gradient(circle at 35% 30%,#1f3a38,#0a1414)}
 #rlm .fr-s .sg.open{border-style:dashed;color:#e9b765}`;
   document.head.appendChild(css);
   let film = null;
@@ -113,7 +123,7 @@ body.fin-film #eorail,body.fin-film .ed-live{opacity:0!important;pointer-events:
   /* everything but the map's own canvas steps aside while a film plays */
   let hidden = [];
   function hideHUD() { showHUD(); try { const cv = (ef.map && (ef.map.renderer && ef.map.renderer.domElement || ef.map.engine && ef.map.engine.canvas)) || document.querySelector("canvas"); let node = document.body;
-    for (let d = 0; d < 12 && node && node !== cv; d++) { let next = null; for (const c of [...node.children]) { if (c.id === "finfilm" || c.tagName === "SCRIPT" || c.tagName === "STYLE") continue; if (cv && c.contains(cv)) { next = c; continue; } if (c === cv) continue; hidden.push([c, c.style.visibility]); c.style.visibility = "hidden"; } node = next; } } catch (e) {} }
+    for (let d = 0; d < 12 && node && node !== cv; d++) { let next = null; for (const c of [...node.children]) { if (c.id === "finfilm" || c.id === "eo-nhalis" || c.id === "eo-aeth" || c.tagName === "SCRIPT" || c.tagName === "STYLE") continue; if (cv && c.contains(cv)) { next = c; continue; } if (c === cv) continue; hidden.push([c, c.style.visibility]); c.style.visibility = "hidden"; } node = next; } } catch (e) {} }
   function showHUD() { for (const [c, v] of hidden) try { c.style.visibility = v; } catch (e) {} hidden = []; }
   function endFilm() { if (!film) return; const f = film; film = null; f.done = true; try { f.restore && f.restore(); } catch (e) {} document.body.classList.remove("fin-film"); showHUD(); const o = f.o; o.classList.remove("on"); o.querySelectorAll(".cap,.ttl,.art").forEach(x => x.classList.remove("on")); setTimeout(() => o.remove(), 2400); }
   /* a timed script of captions, then the title card */
@@ -130,18 +140,30 @@ body.fin-film #eorail,body.fin-film .ed-live{opacity:0!important;pointer-events:
       try { m.fly = null; m.camera.position.set(P.x + Math.sin(a) * d, P.y + h, P.z + Math.cos(a) * d); m.controls.target.set(P.x, P.y + 3, P.z); m.camera.lookAt(m.controls.target); } catch (x) {} requestAnimationFrame(step); })(t0);
     f.T = script(o, L.slice(0, 3).map(l => fill(l, ty)), nm(ty), `Bring it down before ${dd(ent.expires || Date.now() + WEEK)}, or the finale is lost.`, "SEASON FINALE", endFilm);
     o.querySelector(".skip").onclick = () => { (f.T || []).forEach(clearTimeout); endFilm(); }; }
+  /* the witnessed finale: the camera rises slowly over the pyramid until the sky past the edge of the land is in view */
+  function witness(k, id) { if (film) return; const m = ef.map, L = WIT[id]; if (!m || !m.camera || !m.controls || !L) return; const s = sea(EC().SRV0 + k * EC().VP_LEN + HOUR);
+    const o = overlay(false); document.body.classList.add("fin-film"); hideHUD(); const en0 = m.controls.enabled; let py = null; try { py = [...ef.store.entities.values()].find(e => e.kind === "pyramid"); } catch (e) {}
+    const P = py ? m.w(py.x + .5, py.y + .5) : m.controls.target.clone(), c0 = m.camera.position.clone(), a0 = Math.atan2(c0.x - P.x, c0.z - P.z), d0 = Math.max(40, Math.hypot(c0.x - P.x, c0.z - P.z)), h0 = Math.max(20, c0.y - P.y), t0 = performance.now(), DUR = 1200 + 3 * 6800 + 6000;
+    if (id === "a2") { const sh = document.createElement("div"); sh.style.cssText = "position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(4,6,8,.55) 18%,rgba(4,6,8,.62) 30%,transparent 48%);background-size:260% 100%;background-position:120% 0;transition:background-position 16s linear"; o.insertBefore(sh, o.firstChild); setTimeout(() => { sh.style.backgroundPosition = "-120% 0"; }, 800); }
+    const f = film = { o, done: false, restore: () => { m.controls.enabled = en0; try { m.controls.update(); } catch (e) {} } }; m.controls.enabled = false;
+    (function step(now) { if (f.done) return; const t = Math.min(1, (now - t0) / DUR), e = t * t * (3 - 2 * t), a = a0 + t * .35, d = d0 + (330 - d0) * e, h = h0 + (240 - h0) * e;
+      try { m.fly = null; m.camera.position.set(P.x + Math.sin(a) * d, P.y + h, P.z + Math.cos(a) * d); m.controls.target.set(P.x, P.y, P.z); m.camera.lookAt(m.controls.target); } catch (x) {} requestAnimationFrame(step); })(t0);
+    f.T = script(o, L.slice(0, 3), s ? (s.echo || s.name) : "Season finale", L[3], "SEASON FINALE · WITNESSED", endFilm); o.querySelector(".skip").onclick = () => { (f.T || []).forEach(clearTimeout); endFilm(); }; }
+  setInterval(() => { try { if (film || document.hidden) return; const B = document.body.classList; if (B.contains("eolay-base") || B.contains("in-battle") || B.contains("rl-open") || document.querySelector("#heropick,.ed-live")) return;
+    const T = Date.now(), s = sea(T), id = s && idOf(s); if (!s || !WIT[id] || T < finStart(s)) return; let seen = {}; try { seen = JSON.parse(localStorage.getItem("eo.finSeen") || "{}"); } catch (x) {} if (seen["w" + s.k]) return;
+    seen["w" + s.k] = Date.now(); try { localStorage.setItem("eo.finSeen", JSON.stringify(seen)); } catch (x) {} witness(s.k, id); } catch (x) {} }, 2500);
   function finEnt() { try { for (const e of ef.store.entities.values()) if (e.fin != null && (e.hp ?? 0) > 0) return e; } catch (x) {} return null; }
   setInterval(() => { try { if (film || document.hidden) return; const B = document.body.classList; if (B.contains("eolay-base") || B.contains("in-battle") || B.contains("rl-open") || document.querySelector("#heropick,.ed-live")) return;
     const e = finEnt(); if (!e) return; let seen = {}; try { seen = JSON.parse(localStorage.getItem("eo.finSeen") || "{}"); } catch (x) {} if (seen[e.fin]) return; seen[e.fin] = Date.now(); try { localStorage.setItem("eo.finSeen", JSON.stringify(seen)); } catch (x) {}
     const s = sea(EC().SRV0 + e.fin * EC().VP_LEN + HOUR); arrive(e, e.fin, idOf(s)); } catch (x) {} }, 2500);
 
   /* ---------- the film: watch any finale again ---------- */
-  function playFilm(k, id) { if (film) return; const r = rec(k), s = sea(EC().SRV0 + k * EC().VP_LEN + HOUR); id = id != null ? id : r && r.id != null ? r.id : idOf(s); const ty = r ? r.ty : pick(id, 9), L = LINES[id] || LINES.p0;
+  function playFilm(k, id) { if (film) return; const r = rec(k), s = sea(EC().SRV0 + k * EC().VP_LEN + HOUR); id = id != null ? id : r && r.id != null ? r.id : idOf(s); if (WIT[id]) return witness(k, id); const ty = r ? r.ty : pick(id, 9), L = LINES[id] || LINES.p0;
     const o = overlay(true), art = o.querySelector(".art"); let url = ""; try { if (window.EOART && EOART.has("monster", ty)) url = EOART.url("monster", ty); } catch (e) {}
     art.style.backgroundImage = url ? `url("${url}")` : "radial-gradient(circle at 50% 45%,#3b2a1a,#0b0806)"; art.style.transition = "opacity 3s, background-position 40s linear"; art.style.backgroundPosition = "38% 40%";
     setTimeout(() => { art.classList.add("on"); art.style.backgroundPosition = "62% 46%"; }, 400);
     const res = !r || !r.r ? ["SEASON FINALE", nm(ty), r ? "Still standing. The season isn't over." : "Not yet fought."] : r.r === "held" ? ["FINALE HELD", nm(ty), `${dd(r.t)}${r.kb ? ` · ${r.kb} struck the last blow` : ""}${r.top && r.top.length ? ` · ${r.top.map(x => x.n).join(", ")}` : ""}`] : ["FINALE LOST", nm(ty), `${dd(r.t)} · it walked away`];
-    const lines = L.slice(0, 3).map(l => fill(l, ty)); if (r && r.r) lines.push(fill(L[r.r === "held" ? 3 : 4], ty));
+    const lines = L.slice(0, 3).map(l => fill(l, ty)); if (r && r.r) lines.push(fill(L[r.r === "held" ? 3 : 4], ty)); if (r && r.r && String(id) === "1") lines.push(STONE);
     const f = film = { o, done: false }; document.body.classList.add("fin-film"); hideHUD(); f.T = script(o, lines, res[1], res[2], (s ? (s.echo || s.name) + " · " : "") + res[0], endFilm);
     o.querySelector(".skip").onclick = () => { (f.T || []).forEach(clearTimeout); endFilm(); }; }
 
@@ -163,7 +185,7 @@ body.fin-film #eorail,body.fin-film .ed-live{opacity:0!important;pointer-events:
     if (ok) { const G2 = g.createRadialGradient(c, c, 0, c, c, w * .4); G2.addColorStop(0, "rgba(255,220,140,.12)"); G2.addColorStop(1, "rgba(255,220,140,0)"); g.fillStyle = G2; g.fillRect(0, 0, w, w); }
     else { g.strokeStyle = "rgba(8,6,5,.85)"; g.lineWidth = 3; for (let j = 0; j < 3; j++) { g.beginPath(); let x = c + (r() - .5) * 40, y = c + (r() - .5) * 40; g.moveTo(x, y); for (let q = 0; q < 6; q++) { x += (r() - .5) * 70; y += (r() - .5) * 70; g.lineTo(x, y); } g.stroke(); } } }); }
   let grp = null, carvedKey = "";
-  function carve(force) { try { const m = ef.map; if (!m || !m.scene || !m.terrainView || !E3()) return; const g = G(); if (!g) return; const M = load(g), done = Object.values(M.s).filter(r => r.r);
+  function carve(force) { try { const m = ef.map; if (!m || !m.scene || !m.terrainView || !E3()) return; const g = G(); if (!g) return; const M = load(g), done = Object.values(M.s).filter(r => r.r === "held" || r.r === "lost");
     const key = done.map(r => r.k + r.r).join(","); if (!force && key === carvedKey && grp) return; carvedKey = key;
     if (grp) { grp.parent && grp.parent.remove(grp); grp.traverse(o => o.geometry && o.geometry.dispose()); grp = null; } if (!done.length) return;
     const E = E3(); grp = new E.Group(); grp.name = "eo-fin-sigils"; m.scene.add(grp); const n = (m.terrain && m.terrain.size) || 448;
@@ -185,19 +207,19 @@ body.fin-film #eorail,body.fin-film .ed-live{opacity:0!important;pointer-events:
   function recordHTML() { const T = Date.now(), g = G(), M = g ? load(g) : { s: {} }, L = seasonsSoFar(T), H = Object.values(M.s).filter(r => r.r === "held").length, Lo = Object.values(M.s).filter(r => r.r === "lost").length;
     return `<div class="rl-card"><b style="font:800 16px Georgia,serif">${H} held · ${Lo} lost</b><small style="display:block;opacity:.75;margin-top:4px">Every season ends with a finale in its last week. Each result is carved into the land in a ring round the pyramid: gold for a held finale, dark cracked stone for a lost one.</small></div>` +
       L.map(s => { const r = M.s[s.k], id = idOf(s), fs = finStart(s), live = T >= fs && T < s.end && !(r && r.r), soon = T < fs;
-        const sg = r && r.r ? (r.r === "held" ? `<div class="sg">✦</div>` : `<div class="sg lost">✕</div>`) : `<div class="sg open">${soon ? "…" : "!"}</div>`;
-        const sub = r && r.r === "held" ? `Held ${dd(r.t)} against ${R.esc(nm(r.ty))}${r.kb ? ` · ${R.esc(r.kb)} struck last` : ""}${r.top && r.top.length ? ` · top: ${r.top.map(x => R.esc(x.n)).join(", ")}` : ""}` : r && r.r === "lost" ? `Lost ${dd(r.t)} · ${R.esc(nm(r.ty))} walked away` : live ? `Now: ${R.esc(nm((r && r.ty) || pick(id, maxEra(g || { players: new Map() }))))} · ends in ${window.EOHERALD ? EOHERALD.left(s.end - T) : ""}` : soon ? `The finale begins ${dd(fs)}` : "No finale was fought this season";
+        const wit = WIT[id]; const sg = r && r.r === "witnessed" ? `<div class="sg wit">◎</div>` : r && r.r ? (r.r === "held" ? `<div class="sg">✦</div>` : `<div class="sg lost">✕</div>`) : `<div class="sg open">${soon ? "…" : "!"}</div>`;
+        const sub = r && r.r === "witnessed" ? `Witnessed ${dd(r.t)}: “${R.esc(wit ? wit[3] : "")}”` : wit && !r ? (soon ? `A witnessed finale, ${dd(fs)}` : `Witnessed in the sky, ${dd(fs)}`) : r && r.r === "held" ? `Held ${dd(r.t)} against ${R.esc(nm(r.ty))}${r.kb ? ` · ${R.esc(r.kb)} struck last` : ""}${r.top && r.top.length ? ` · top: ${r.top.map(x => R.esc(x.n)).join(", ")}` : ""}` : r && r.r === "lost" ? `Lost ${dd(r.t)} · ${R.esc(nm(r.ty))} walked away` : live ? `Now: ${R.esc(nm((r && r.ty) || pick(id, maxEra(g || { players: new Map() }))))} · ends in ${window.EOHERALD ? EOHERALD.left(s.end - T) : ""}` : soon ? `The finale begins ${dd(fs)}` : "No finale was fought this season";
         return `<div class="rl-card fr-s">${sg}<div class="rl-grow"><small style="display:block;font:600 11.5px system-ui;opacity:.75">${s.prologue ? "Prologue" : "Season " + (s.k - 1)} · ${dd(s.start)}</small><b style="display:block;font:800 15px Georgia,serif;color:#fff1d2">${R.esc(s.echo || s.name)}</b><small style="display:block;font:500 12px/1.35 system-ui;opacity:.8">${sub}</small></div>${r ? `<button class="rl-btn ghost" data-a="film" data-k="${s.k}">▶ Film</button>` : ""}</div>`; }).join(""); }
   function openRecord() { R.page({ key: "finrec", kick: "The Realm Herald", title: "The Finale Record", sub: "How every season ended", html: recordHTML, onClick: el => { if (el.dataset.a === "film") { R.close(); playFilm(+el.dataset.k); } } }); }
 
   /* ---------- the Herald's finale card ---------- */
   function heraldCard(T) { const s = sea(T); if (!s) return ""; const fs = finStart(s), g = G(), r = g ? load(g).s[s.k] : null, id = idOf(s), e = finEnt();
-    let body; if (r && r.r) body = `<b>${r.r === "held" ? "Finale held" : "Finale lost"}: ${R.esc(nm(r.ty))}</b><small>${r.r === "held" ? `${r.kb ? R.esc(r.kb) + " struck the last blow · " : ""}` : ""}The next season begins in ${EOHERALD.left(s.end - T)}.</small>`;
+    let body; if (WIT[id]) body = r && r.r ? `<b>Witnessed: ${R.esc(s.echo || s.name)}</b><small>“${R.esc(WIT[id][3])}” · The next season begins in ${EOHERALD.left(s.end - T)}.</small>` : `<b>The finale of ${R.esc(String(s.echo || s.name).replace(/^The /, "the "))} will be in the sky, in ${EOHERALD.left(Math.max(0, fs - T))}</b><small>There is nothing to fight. Look up past the edge of the land.</small>`; else if (r && r.r) body = `<b>${r.r === "held" ? "Finale held" : "Finale lost"}: ${R.esc(nm(r.ty))}</b><small>${r.r === "held" ? `${r.kb ? R.esc(r.kb) + " struck the last blow · " : ""}` : ""}The next season begins in ${EOHERALD.left(s.end - T)}.</small>`;
     else if (T >= fs) { const pct = e ? Math.max(0, Math.round(e.hp / (e.maxHp || 1) * 100)) : 100; body = `<b>Season Finale: ${R.esc(nm((r && r.ty) || (e && e.bossType) || pick(id, maxEra(g || { players: new Map() }))))}</b><small>${pct}% health left · ends in ${EOHERALD.left(s.end - T)}</small><div class="rl-bar" style="margin-top:6px"><i style="width:${pct}%"></i></div>`; }
     else body = `<b>The finale of ${R.esc(String(s.echo || s.name).replace(/^The /, "the "))} begins in ${EOHERALD.left(fs - T)}</b><small>The season ends ${dd(s.end - 1)}. Hold the finale to carve its sigil into the land.</small>`;
     return `<div class="rl-card"><div class="rl-row"><div class="rl-ic">🔺</div><div class="rl-grow">${body}</div></div><div class="rl-row" style="margin-top:8px;gap:6px;justify-content:flex-end">${e ? `<button class="rl-btn" data-a="finfind">Find it</button>` : ""}<button class="rl-btn ghost" data-a="record">The Finale Record</button></div></div>`; }
-  function recent(n) { const g = G(); if (!g) return []; return Object.values(load(g).s).filter(r => r.r).sort((a, b) => b.t - a.t).slice(0, n).map(r => ({ t: r.t, ic: r.r === "held" ? "🔺" : "🕳️", x: r.r === "held" ? `Finale held against ${nm(r.ty)}` : `Finale lost: ${nm(r.ty)} walked away`, sub: r.r === "held" && r.kb ? r.kb + " struck last" : "", go: null })); }
+  function recent(n) { const g = G(); if (!g) return []; return Object.values(load(g).s).filter(r => r.r).sort((a, b) => b.t - a.t).slice(0, n).map(r => r.r === "witnessed" ? { t: r.t, ic: "◎", x: `Witnessed in the sky: ${(WIT[r.id] || ["", "", "", ""])[3]}`, sub: "" } : ({ t: r.t, ic: r.r === "held" ? "🔺" : "🕳️", x: r.r === "held" ? `Finale held against ${nm(r.ty)}` : `Finale lost: ${nm(r.ty)} walked away`, sub: r.r === "held" && r.kb ? r.kb + " struck last" : "", go: null })); }
   document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("#rlm [data-a=finfind]"); if (!b) return; const e = finEnt(); if (!e) return; R.close(); try { ef.map.flyTo(e.x + .5, e.y + .5, 30); ef.map.selectTile(Math.floor(e.x), Math.floor(e.y)); } catch (x) {} }, true);
 
-  window.EOFIN = { FIN, LINES, weekType, mark, held, sweep, rec, resultOf: k => { const r = rec(k); return r && r.r ? { held: r.r === "held", r } : null; }, recent, heraldCard, openRecord, film: (k, id) => playFilm(+k, id), arrive, carve, pick, load, save };
+  window.EOFIN = { FIN, LINES, WIT, STONE, witness, weekType, mark, held, sweep, rec, resultOf: k => { const r = rec(k); return r && r.r ? { held: r.r === "held", r } : null; }, recent, heraldCard, openRecord, film: (k, id) => playFilm(+k, id), arrive, carve, pick, load, save };
 })();

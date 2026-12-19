@@ -48,6 +48,7 @@
   function hallsHTML(p) { const G = gears(), L = (p.gear || []).filter(g => g.q === 4), cx = Object.keys(p.codex || {}).length, tr = (p.titans || []).length;
     const row = (ic, t, s, a) => `<div class="rl-card rl-row"><div class="rl-ic" style="width:42px;height:42px;font-size:21px">${ic}</div><div class="rl-grow"><b>${t}</b><small>${s}</small></div>${a ? `<button class="rl-btn" data-a="go" data-k="${a}">Open</button>` : ""}</div>`;
     return `<div class="rl-card ar-legend"><b style="font:800 16px Georgia,serif">Hall of Legends</b>${L.length ? L.map(g => { const d = G.get(g.id); return `<div class="ar-l">${d ? d.icon : "⚔️"} <b>${R.esc(g.nm)}</b> <small>${R.esc(d ? d.name : "")}${g.at ? ` · forged ${day(g.at)}` : ""}</small></div>`; }).join("") : `<small style="display:block;opacity:.7;margin-top:4px">No legendary gear yet. Every finished craft at the Forge has a chance.</small>`}</div>
+      ${window.EOAETH ? row("🔭", "Sky Records", "What our stargazers have seen in the sky", "sky") : ""}
       ${row("📖", "The Echo Chronicle", "The story of the seals, chapter by chapter", window.EODEEP && EODEEP.openChron ? "chron" : "")}
       ${row("🏺", "The Codex", `${cx} of 12 Catacomb relics`, window.EOCATA ? "codex" : "")}
       ${row("⚔️", "Titan Record", `${tr} titan${tr === 1 ? "" : "s"} fought · ${p.tslay || 0} killing blow${p.tslay === 1 ? "" : "s"}`, window.EOTITAN ? "titan" : "")}
@@ -59,7 +60,7 @@
   function onClick(el) { const a = el.dataset.a, k = el.dataset.k;
     if (a === "tab") { tab = k; open1 = null; R.render(); top(); return; }
     if (a === "b") { open1 = k; R.render(); top(); return; } if (a === "bk") { open1 = null; R.render(); return; }
-    if (a === "go") { if (k === "chron") { R.close(); try { EODEEP.openChron(); } catch (e) {} return; }
+    if (a === "go") { if (k === "sky") { R.close(); try { EOAETH.openSky(); } catch (e) {} return; } if (k === "chron") { R.close(); try { EODEEP.openChron(); } catch (e) {} return; }
       if (k === "codex") { EOCATA.open(); setTimeout(() => { const b = document.querySelector('#rlm [data-a=tab][data-k=codex]'); b && b.click(); }, 50); return; }
       if (k === "titan") return EOTITAN.open(); if (k === "sanct") return EOSANCT.open(); } }
   function open() { open1 = null; R.page({ key: "arch", kick: "The Royal Archives", title: "Annals and Bestiary", sub: "Your empire's history, the creatures of the world, your legends", html: pageHTML, onClick }); }
