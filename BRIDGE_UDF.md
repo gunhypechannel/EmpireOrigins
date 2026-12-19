@@ -220,3 +220,10 @@ single-player; profile card buttons. Fixed: ops reach the game as eng.game (eng.
 - Fixed price (48 h) or auction (6 h / 24 h, +5% steps, a late bid adds 5 minutes). Up to 6 stalls per ruler; 5% fee.
 - Paid in food / wood / stone / metal only. No Starshards, no ◆.
 - AI tribes keep ~5 stalls, buy fairly priced stalls (≤115% of fair) and bid on auctions. In the Shared Realm only the host runs the market clock.
+
+## v173 The Arena and weekly Leagues (UDF's Arena)
+- `tools/src/arena.js`, op `arena` (view / squad / reroll / fight); player state `P.arena`.
+- Engine: p173 adds `Game.arenaFight(...)`, the War Room's tactical simulator with squads of up to 40 units (≤20 a kind) of each side's age. Reports carry `arena:1`: the end card reads VICTORY / DEFEAT and has no "Fight again".
+- Five fights a day; rivals near your rating and age; Elo K=32 (defence moves half). AI tribes test your defence up to 3×/day.
+- Leagues: Bronze, Silver 950, Gold 1100, Platinum 1250, Diamond 1400, Champion 1600. The week closes Monday 00:00 UTC: ✦30–300 (+1–4 one-hour hourglasses), rating eases 25% toward 1000.
+- Earn-only: win ✦6 (+✦20 first win of the day) and food. Profile chip shows your league.
