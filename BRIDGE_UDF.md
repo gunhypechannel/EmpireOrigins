@@ -240,3 +240,11 @@ single-player; profile card buttons. Fixed: ops reach the game as eng.game (eng.
 - finale.js: WIT table, witnessed finales (no titan; the camera rises until Nhalis is in view; result "witnessed"); Season Log, Herald and Record show them. The Season of the Black Stone's finale gains the approved STONE line after held/lost.
 - Archives → Halls → Sky Records (6 records, each opening with its season). Battle Lab → Seasons lists and previews a1–a4.
 - Still to do: UDF's other post-2028 seasons (Choir, Chains, Neverending Punishment, Pantheon, Nivalor, Vorakh) need approved EO lines before EO's calendar follows them (from Nov 2028 EO still runs its own cycle except a1–a4). The black stone glowing teal is not built (EO has no permanent black stone on the map).
+
+## v176 The later seasons from the ground (owner approved all, Dec 19 2026)
+- EOECHO.season follows UDF's whole calendar (`EOCAL.cal(k)`, d = k − PRO): 0–9 year 1 · 10 Choir `ch` · 11–20 year 2 · 21–24 Aetherion `a1`–`a4` · 25 Chains `gc` · 26 Neverending Punishment `bf` · 27–36 year 3 · 37–41 Pantheon `pw pa pv pq pi` · 42 Nivalor `fr` · 43 Vorakh `ir` · then the ten-season year again. Cyclic seasons carry `yr`; invasions follow the mapped cycle.
+- Ten new sky seasons with the approved teaser + eight weekly lines, witnessed finales (EOFIN.WIT), sky pictures beside Nhalis, frost on the fields (`fr`) and black iron shards (`ir`) on the map (pictures only).
+- EOARCS.SAYC3: the third round of weekly lines, used from year 3 on.
+- Sky Records: The Dead Stars, The Gold Lines and the Blue Fire, The Giants of Light (9 records).
+- Battle Lab → Seasons lists and previews every sky season.
+- Not built: the Choir's dimmer daylight (map lighting is left alone).
