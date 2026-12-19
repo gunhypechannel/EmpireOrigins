@@ -241,6 +241,26 @@
     8: ["Golden glyphs are rising again. The scholars have their old answers ready.", "The glyphs ask about the sky now: about Nhalis, and its ring.", "None of our answers fit, but the glyphs don't fade this time. They're waiting.", "The eyelid of light is forming over the pyramid, a third time.", "The questions are about the door in the sky.", "The eye is opening. The ring over Nhalis opens a little with it.", "Everyone dreams of two doors now: one in the ground, one in the sky.", "The eye is open. The Gate has its hardest riddle yet.", "The eye has turned to the pyramid. The Gate is ready."],
     9: ["A third star has fallen, beyond the other two.", "The grass round it is greying. We moved the herds already.", "All three stone fields are warming.", "The three fields are spreading toward each other.", "Stone shards falling from a clear sky, and light falling from Nhalis's ring.", "The stone has reached the farms. We built the new granaries on rock.", "The three fields have met. The river runs grey.", "All three stars are cracked and glowing.", "Something inside the stars is waking up, for the third time."] });
 
+  /* ---------- v177 star-shards to gather, the black stone beside the pyramid, the Choir's dimmer days ---------- */
+  /* Star-shards (UDF's Aetherion Fragments): from week 3 of the Season of the Waking Neighbour, half the map caches that appear
+     near you are warm, humming star-shards (1-3 each). They sell at the Market Square. */
+  const shardSeason = T => { try { const st = AR.state(T); return !!st && st.id === "a3" && st.w >= 3 && !st.prev; } catch (e) { return false; } };
+  /* the black stone beside the pyramid: there for good once the Season of the Black Stone has been (its own arc shows it during
+     those seasons); from the Season of the Falling Star on it glows faintly teal while the new star and Nhalis's change go on */
+  let BS = null;
+  function stoneTick() { try { const m = M(), Ex = E3(); if (!m || !m.scene || !m.terrainView || !Ex) return; const T = Date.now(), s = E.season(T), d = s.k - E.PRO;
+      const want = d >= 1 && s.cyc !== 1 && !document.body.classList.contains("in-battle");
+      if (!want) { if (BS) BS.visible = false; return; }
+      if (!BS) { const p = [...ef.store.entities.values()].find(e => e.kind === "pyramid"); if (!p) return; const n = SZ(); let x = p.x - n / 2 + 17, z = p.y - n / 2 + 11; for (let j = 0; j < 16 && !land(x, z); j++) { const a = j * .7; x = p.x - n / 2 + Math.cos(a) * 19; z = p.y - n / 2 + Math.sin(a) * 19; }
+        const tx = ctex("bstone", (g, w, r) => { g.fillStyle = "#162a20"; g.fillRect(0, 0, w, w); for (let i = 0; i < 2400; i++) { g.fillStyle = r() < .55 ? `rgba(0,0,0,${.2 + r() * .3})` : `rgba(120,200,160,${.05 + r() * .12})`; g.fillRect(r() * w, r() * w, 1 + r() * 3, 1 + r() * 3); } for (let i = 0; i < 8; i++) { g.strokeStyle = `rgba(0,0,0,${.3 + r() * .3})`; g.beginPath(); g.moveTo(r() * w, r() * w); g.lineTo(r() * w, r() * w); g.stroke(); } });
+        const mt = new Ex.MeshStandardMaterial({ map: tx, roughness: .3, metalness: .4, emissive: 0x2fd6c0, emissiveMap: tx, emissiveIntensity: 0 }); BS = new Ex.Mesh(new Ex.OctahedronGeometry(1.4, 0), mt); BS.scale.set(1.1, 3.6, 1.1); BS.position.set(x, gy(x, z) + 2.2, z); BS.rotation.set(.08, .6, -.05); BS.castShadow = true; BS.name = "eo-blackstone"; m.scene.add(BS); }
+      BS.visible = !document.body.classList.contains("eolay-base"); const glowOn = d >= 22 && d <= 24; const k = BS.material; k.emissiveIntensity += ((glowOn ? .55 : 0) - k.emissiveIntensity) * .08; } catch (e) {} }
+  setInterval(stoneTick, 500);
+  /* the Season of Dead Stars: from week 5 noon looks like late afternoon, so the map dims a little, slowly (never in a battle or the base) */
+  let dimNow = 1;
+  setInterval(() => { try { const m = M(), cv = m && (m.renderer && m.renderer.domElement || m.engine && m.engine.canvas); if (!cv) return; const B = document.body.classList, st = AR.state(Date.now()); if (B.contains("in-battle") || B.contains("eolay-base")) { dimNow = 1; if (cv.style.filter) cv.style.filter = ""; return; }
+      let want = 1; if (st && st.id === "ch" && !B.contains("in-battle") && !B.contains("eolay-base")) want = st.w >= 8 ? .78 : st.w >= 5 ? 1 - .06 * (st.w - 4 + st.u) : 1;
+      dimNow += (want - dimNow) * .05; if (Math.abs(dimNow - 1) < .004) { dimNow = 1; if (cv.style.filter) cv.style.filter = ""; return; } cv.style.filter = `brightness(${dimNow.toFixed(3)}) saturate(${(.85 + .15 * dimNow).toFixed(3)})`; } catch (e) {} }, 200);
   /* ---------- the Sky Records shelf in the Royal Archives ---------- */
   const REC = [
     { n: "Nhalis, Our Neighbour", k: 0, udf: "", x: "A quiet grey-green world, always low in the east. No fires, no lights. The oldest charts show it the same as it is now." },
@@ -263,5 +283,5 @@
 #rlm .sk-r{display:flex;gap:12px;align-items:flex-start} #rlm .sk-r.lock{opacity:.6}
 #rlm .sk-ic{font-size:24px;line-height:1;margin-top:2px} #rlm .sk-r b{display:block;font:800 15px Georgia,serif;color:#fff1d2}
 #rlm .sk-r p{margin:6px 0 4px;font:italic 500 14px/1.45 Georgia,serif;color:#f3e4c4} #rlm .sk-r small{display:block;opacity:.75}`; document.head.appendChild(css); }
-  window.EOAETH = { K0, EON, UDF, where, openSky, REC, SAY, SAY2, isSky, SKY, cal };
+  window.EOAETH = { K0, EON, UDF, where, openSky, REC, SAY, SAY2, isSky, SKY, cal, shardSeason };
 })();

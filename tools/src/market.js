@@ -11,7 +11,7 @@
   "use strict";
   const R = window.EOREALM; if (!R) return;
   const FEE = .05, MAXL = 6, LIFE = 48 * 36e5, H = 36e5;
-  const MV = { mat_ore: 1, mat_hide: 1, mat_timber: 1.5, mat_fang: 1.5, mat_glyph: 3, mat_marble: 3, mat_silk: 3, mat_gem: 4, mat_scale: 5, mat_essence: 8, mat_warden: 12, mat_core: 8, speed_5m: 1.5, speed_15m: 4, speed_1h: 10, speed_march: 4, tome_xp: 8 };
+  const MV = { mat_ore: 1, mat_hide: 1, mat_timber: 1.5, mat_fang: 1.5, mat_glyph: 3, mat_marble: 3, mat_silk: 3, mat_gem: 4, mat_scale: 5, mat_essence: 8, mat_warden: 12, mat_core: 8, speed_5m: 1.5, speed_15m: 4, speed_1h: 10, speed_march: 4, tome_xp: 8, star_shard: 6 };
   const RES = ["food", "wood", "stone", "metal"];
   const fair = (k, n, a) => Math.round((MV[k] || 2) * n * 250 * (a + 1) / 10) * 10;
   const G = eng => eng.game || eng.g;
@@ -63,7 +63,7 @@
   let tab = "buy", V = null, sel = null, form = { n: 1, amt: 0, res: "food", auc: false, h: 24 }, filt = "all";
   const left = ms => { ms = Math.max(0, ms); const h = Math.floor(ms / H), mm = Math.floor(ms % H / 6e4); return h ? `${h}h ${mm}m` : `${mm}m`; };
   const RI = { food: "🌾", wood: "🪵", stone: "🪨", metal: "⛓️" };
-  const icon = k => { const d = R.item(k); return (d && d.icon) || (/^mat_/.test(k) ? "🧱" : /^speed/.test(k) ? "⏩" : "📜"); };
+  const icon = k => { if (k === "star_shard") return "✨"; const d = R.item(k); return (d && d.icon) || (/^mat_/.test(k) ? "🧱" : /^speed/.test(k) ? "⏩" : "📜"); };
   async function load() { const r = await R.cmd("mkt", { act: "view" }); V = r.ok ? r.data : null; R.refresh(); }
   function stall(L) { const price = L.auc ? (L.bid ? L.bid.amt : L.pr.amt) : L.pr.amt, deal = price <= L.fair * .9 ? `<span class="mk-deal">good deal</span>` : "";
     return `<div class="rl-card"><div class="rl-row"><div class="rl-ic">${icon(L.it)}</div><div class="rl-grow"><b>${R.esc(R.itemName(L.it))} ×${L.n}</b><small>${L.mine ? "Your stall" : R.esc(L.sn)}${L.bot ? " · AI tribe" : ""} · ${L.auc ? `auction · ends in ${left(L.end - Date.now())}` : `closes in ${left(L.end - Date.now())}`}</small>

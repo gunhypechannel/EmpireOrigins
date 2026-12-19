@@ -248,3 +248,8 @@ single-player; profile card buttons. Fixed: ops reach the game as eng.game (eng.
 - Sky Records: The Dead Stars, The Gold Lines and the Blue Fire, The Giants of Light (9 records).
 - Battle Lab → Seasons lists and previews every sky season.
 - Not built: the Choir's dimmer daylight (map lighting is left alone).
+
+## v177 Loose ends of the story from the ground
+- Star-shards (UDF's Aetherion Fragments): from week 3 of the Season of the Waking Neighbour, half of the map caches near a ruler are `shard` caches (✨ Star-shard, 1–3 `star_shard`). The engine's `caches` op asks `EOAETH.shardSeason(now)` (owner previews don't count). They sell at the Market Square (value 6).
+- The black stone beside the pyramid (`eo-blackstone`): there for good once the Season of the Black Stone has been, hidden during those seasons (their own arc shows the stone). Faint teal glow through the Falling Star, Waking Neighbour and Ring seasons.
+- The Season of Dead Stars: from week 5 the map dims slowly, down to 78% by week 8, never in battles or the base.
