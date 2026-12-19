@@ -105,7 +105,7 @@
 #rlm .ar-st{min-width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,194,122,.35);background:rgba(0,0,0,.3);color:#f3e4c4;font:800 13px system-ui;cursor:pointer}
 #rlm .ar-n{min-width:26px;text-align:center;font:800 16px system-ui;color:#fff1d2}
 #rlm .ar-lb{display:flex;align-items:center;gap:10px;padding:8px 12px} #rlm .ar-lb.me{border-color:#f2b440;background:rgba(242,180,64,.12)}
-#rlm .ar-rk{min-width:24px;text-align:right;opacity:.8} #rlm .ar-sub button{font-size:12px;padding:5px 12px}`;
+#rlm .ar-lb .rl-grow{flex:1;min-width:0} #rlm .ar-rk{min-width:24px;text-align:right;opacity:.8} #rlm .ar-sub button{font-size:12px;padding:5px 12px}`;
   document.head.appendChild(css);
   R.add({ key: "arena", order: 6, icon: "🏟️", name: "The Arena", desc: () => { const a = (R.me() || {}).arena; return a ? `${league(a.r)[1]} League · ${a.r}` : "Squad against squad · weekly Leagues"; }, badge: () => { const a = (R.me() || {}).arena; return !a || a.day !== dayOf(Date.now()) ? TICKETS : Math.max(0, TICKETS - (a.used || 0)) || ""; }, open });
   if (window.EOPROF) EOPROF.add({ extra(P, o) { if (P.arena) { o.arl = league(P.arena.r)[1]; o.arr = P.arena.r; } }, chip: x => x.arl ? `${league(x.arr)[2]} ${x.arl} League` : "" });

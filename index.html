@@ -5396,7 +5396,7 @@ body.panel-open #eogoals,body.in-battle #eogoals,body.eo-cine #eogoals{display:n
 #eoinst .card{width:min(96vw,420px);margin-bottom:max(16px,env(safe-area-inset-bottom));padding:16px;border-radius:20px;background:var(--eo-card,#1b140e);border:1px solid rgba(255,194,122,.45);color:#ece2d4;font-family:var(--f-body,system-ui)}
 #eoinst h2{margin:0 0 8px;font:800 21px var(--f-display,system-ui);color:#fff3dc}#eoinst ol{margin:0 0 12px;padding-left:22px;font-size:16px;line-height:1.6}#eoinst b{color:#ffd36b}
 #eoinst button{width:100%;min-height:46px;border-radius:13px;border:1px solid #ffe6a6;background:var(--eo-btn,linear-gradient(180deg,#ffdc85,#c9821c));color:#2b1a04;font:800 14px var(--f-display,system-ui);letter-spacing:.08em;text-transform:uppercase}`,document.head.appendChild(e)}async function s(){if(n){n.prompt();try{await n.userChoice}catch{}n=null;return}a(),document.getElementById("eoinst")?.remove();const e=document.createElement("div");e.id="eoinst",e.innerHTML=c?'<div class="card"><h2>Put Empire Origins on your home screen</h2><ol><li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open the game from its new icon.</li></ol><button>Got it</button></div>':`<div class="card"><h2>Put Empire Origins on your home screen</h2><ol><li>Tap the <b>three dots</b> in the browser's corner.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Open the game from its new icon.</li></ol><button>Got it</button></div>`,document.body.appendChild(e),e.addEventListener("click",t=>{(t.target===e||t.target.tagName==="BUTTON")&&e.remove()})}function d(){const e=document.createElement("button");return e.type="button",e.className="eoinst-btn",e.dataset.eoinst="1",e.innerHTML=r+"Install the app",e.addEventListener("click",t=>{t.preventDefault(),t.stopPropagation();try{ef.ui.menuOpen(!1)}catch{}s()}),e}setInterval(()=>{try{a();const e=document.querySelector("#loginForm");if(e&&!e.querySelector("[data-eoinst]")&&e.offsetParent&&e.appendChild(d()),document.body.classList.contains("menu-open")){const t=document.querySelector("#gmenu .gm-list");if(t&&!t.querySelector("[data-eoinst]")){const o=d();o.className="gl",o.innerHTML=r+"<span>Install the app</span>",t.appendChild(o)}}}catch{}},700),window.EOINSTALL={install:s}})();</script>
-<script>(function(){"use strict";const l="v173",p=()=>window.ef&&ef.store&&ef.store.me,b=e=>String(e??"").replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]),f='<svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12.5h5"></path></svg>';function u(){const e=document.querySelector("#gmenu .gm-list");if(!e||e.querySelector("[data-eofb]"))return;const t=document.createElement("button");t.className="gl",t.dataset.eofb="1",t.innerHTML=f+"<span>Send feedback</span>",t.addEventListener("click",a=>{a.stopPropagation();try{ef.ui.menuOpen(!1)}catch{}c()}),e.appendChild(t)}function g(){const e=p(),t=document.body;let a=t.dataset.tab||"";if(t.classList.contains("panel-open"))try{a+=" / "+ef.ui.panelKind}catch{}const n=e&&e.buildings&&e.buildings.command&&e.buildings.command.level;return`${l} \xB7 ${e?e.era:"?"} age \xB7 hall ${n||"?"} \xB7 ${a} \xB7 ${innerWidth}\xD7${innerHeight} \xB7 ${(navigator.userAgent.match(/\(([^)]+)\)/)||[,""])[1].slice(0,60)}`}function m(){if(document.getElementById("eofb-css"))return;const e=document.createElement("style");e.id="eofb-css",e.textContent=`
+<script>(function(){"use strict";const l="v174",p=()=>window.ef&&ef.store&&ef.store.me,b=e=>String(e??"").replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]),f='<svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12.5h5"></path></svg>';function u(){const e=document.querySelector("#gmenu .gm-list");if(!e||e.querySelector("[data-eofb]"))return;const t=document.createElement("button");t.className="gl",t.dataset.eofb="1",t.innerHTML=f+"<span>Send feedback</span>",t.addEventListener("click",a=>{a.stopPropagation();try{ef.ui.menuOpen(!1)}catch{}c()}),e.appendChild(t)}function g(){const e=p(),t=document.body;let a=t.dataset.tab||"";if(t.classList.contains("panel-open"))try{a+=" / "+ef.ui.panelKind}catch{}const n=e&&e.buildings&&e.buildings.command&&e.buildings.command.level;return`${l} \xB7 ${e?e.era:"?"} age \xB7 hall ${n||"?"} \xB7 ${a} \xB7 ${innerWidth}\xD7${innerHeight} \xB7 ${(navigator.userAgent.match(/\(([^)]+)\)/)||[,""])[1].slice(0,60)}`}function m(){if(document.getElementById("eofb-css"))return;const e=document.createElement("style");e.id="eofb-css",e.textContent=`
 #eofb{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(5,4,3,.82)}
 #eofb .card{width:min(94vw,400px);padding:16px;border-radius:20px;background:var(--eo-card,#1b140e);border:1px solid var(--eo-edge,rgba(255,194,122,.42));box-shadow:var(--eo-glow);color:var(--text);font-family:var(--f-body)}
 #eofb h2{margin:0 0 4px;font:800 22px var(--f-display);color:#fff3dc}#eofb p{margin:0 0 10px;color:#d9c6a6;font-size:14px}
@@ -9451,11 +9451,141 @@ window.EOSAFEW="W1siYmVhbmVyIiwgMSwgMl0sIFsiY2hpbmsiLCAxLCAyXSwgWyJjb29uIiwgMSwg
 #rlm .ar-st{min-width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,194,122,.35);background:rgba(0,0,0,.3);color:#f3e4c4;font:800 13px system-ui;cursor:pointer}
 #rlm .ar-n{min-width:26px;text-align:center;font:800 16px system-ui;color:#fff1d2}
 #rlm .ar-lb{display:flex;align-items:center;gap:10px;padding:8px 12px} #rlm .ar-lb.me{border-color:#f2b440;background:rgba(242,180,64,.12)}
-#rlm .ar-rk{min-width:24px;text-align:right;opacity:.8} #rlm .ar-sub button{font-size:12px;padding:5px 12px}`;
+#rlm .ar-lb .rl-grow{flex:1;min-width:0} #rlm .ar-rk{min-width:24px;text-align:right;opacity:.8} #rlm .ar-sub button{font-size:12px;padding:5px 12px}`;
   document.head.appendChild(css);
   R.add({ key: "arena", order: 6, icon: "🏟️", name: "The Arena", desc: () => { const a = (R.me() || {}).arena; return a ? `${league(a.r)[1]} League · ${a.r}` : "Squad against squad · weekly Leagues"; }, badge: () => { const a = (R.me() || {}).arena; return !a || a.day !== dayOf(Date.now()) ? TICKETS : Math.max(0, TICKETS - (a.used || 0)) || ""; }, open });
   if (window.EOPROF) EOPROF.add({ extra(P, o) { if (P.arena) { o.arl = league(P.arena.r)[1]; o.arr = P.arena.r; } }, chip: x => x.arl ? `${league(x.arr)[2]} ${x.arl} League` : "" });
   window.EOARENA = { open, league, LEAGUES, weekOf };
+})();
+
+</script>
+<script>/* v174 throne of the pyramid */
+/* Empire Origins — the Throne of the Pyramid (v174), EO's take on UDF's Throne.
+   The Ancient Pyramid already changes hands all week. Now the realm keeps time: every minute an alliance (or a lone
+   ruler) holds the pyramid counts toward the week's Throne. When the week closes (Monday 00:00 UTC) the alliance that
+   held it longest is crowned: every member gets ✦ Starshards and hourglasses, a 👑 crown on their profile for the week,
+   and the realm is told. Second and third get smaller shares. Past crowns are kept in the Hall of Crowns.
+   Only the world's host keeps the clock (in single-player, your own game). World meta "eothr". Earn-only. */
+(function () {
+  "use strict";
+  const R = window.EOREALM; if (!R) return;
+  const DAY = 864e5, weekOf = t => Math.floor((t / DAY + 3) / 7), weekEnd = wk => (wk + 1) * 7 * DAY - 3 * DAY;
+  const PRIZE = [[300, 3], [150, 2], [75, 1]];
+  const G = () => window.EOALIEN && EOALIEN.g;
+  function M(g) { let m = null; try { m = JSON.parse(g.store.getMeta("eothr") || "null"); } catch (e) {} return m && m.v === 1 ? m : { v: 1, wk: weekOf(Date.now()), T: {}, hall: [], at: 0 }; }
+  function S(g, m) { m.hall = m.hall.slice(0, 30); try { g.store.setMeta("eothr", JSON.stringify(m)); } catch (e) {} }
+  const keyOf = (g, P) => { const al = P.allianceId && g.alliances && g.alliances.get(P.allianceId); return al ? { k: "a:" + al.id, n: al.name, tag: al.tag || "", ids: (al.members || [P.id]).slice() } : { k: "p:" + P.id, n: P.name, tag: "", ids: [P.id] }; };
+  function crown(g, m) { const rows = Object.entries(m.T).sort((a, b) => b[1].s - a[1].s).slice(0, 3); if (!rows.length) return;
+    const wk = m.wk, rec = { wk, top: rows.map(([k, x]) => ({ k, n: x.n, tag: x.tag, s: Math.round(x.s) })) }; m.hall.unshift(rec);
+    rows.forEach(([k, x], i) => { const [gems, h] = PRIZE[i], rw = { gems, items: { speed_1h: h } };
+      for (const id of x.ids || []) { const P = g.players.get(id); if (!P) continue; try { g.giveReward(P, rw); } catch (e) {} if (i === 0) P.crownWk = wk + 1; try { if (!P.bot) g.notice(P.id, "good", i === 0 ? `👑 Your ${k[0] === "a" ? "alliance" : "rule"} held the Pyramid longest this week and takes the Throne! ${R.rwText(rw)}.` : `🔺 Your ${k[0] === "a" ? "alliance" : "rule"} came ${i === 1 ? "second" : "third"} for the Throne of the Pyramid. ${R.rwText(rw)}.`); g.touch(P); } catch (e) {} } });
+    try { g.sink.all({ t: "notice", kind: "good", text: `👑 The Throne of the Pyramid: ${rows[0][1].n} held it longest this week and is crowned!` }); } catch (e) {} }
+  /* the clock */
+  function tick() { try { if (window.EOSW && EOSW.client && EOSW.client()) return; const g = G(); if (!g || !g.store || !g.world) return; const t = Date.now(), m = M(g), wk = weekOf(t); let ch = false;
+    if (m.wk !== wk) { crown(g, m); m.wk = wk; m.T = {}; ch = true; }
+    const py = [...g.world.entities.values()].find(e => e.kind === "pyramid"), P = py && py.owner && ["controlled", "conquered"].includes(py.pstate) && g.players.get(py.owner);
+    if (P && m.at) { const dt = Math.min(t - m.at, 5 * 6e4) / 6e4, o = keyOf(g, P), x = m.T[o.k] = m.T[o.k] || { s: 0 }; x.s += dt; x.n = o.n; x.tag = o.tag; x.ids = o.ids; x.last = t; ch = true; }
+    m.at = t; m.cur = P ? keyOf(g, P).k : null; m.curN = P ? (keyOf(g, P).n) : null; m.ps = py ? py.pstate : null; if (ch || Math.random() < .1) S(g, m); } catch (e) { console.warn("throne", e); } }
+  setInterval(tick, 3e4); setTimeout(tick, 5e3);
+  R.defOp("throne", (eng, p, c) => { const g = eng.game || eng.g, m = M(g), me = keyOf(g, p).k;
+    const rows = Object.entries(m.T).sort((a, b) => b[1].s - a[1].s).map(([k, x]) => ({ n: x.n, tag: x.tag, s: Math.round(x.s), me: k === me, now: k === m.cur }));
+    return { ok: true, data: { rows: rows.slice(0, 15), mine: rows.find(r => r.me) || null, rank: rows.findIndex(r => r.me) + 1, curN: m.curN, ps: m.ps, hall: m.hall.slice(0, 10), end: weekEnd(m.wk), crowned: (p.crownWk || 0) === weekOf(R.engNow(eng)) } }; });
+  /* ---------- the page ---------- */
+  let V = null;
+  const hm = mins => { mins = Math.round(mins); return mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`; };
+  const PS = { awakening: "Its pylons are awake: break them to open it", unlocked: "Open: whoever seizes it starts the clock", controlled: "Held: the clock is running", conquered: "Conquered: the clock is running until it resets", discovered: "Discovered: its defences will awaken soon", dormant: "Asleep: no one has found it yet" };
+  function html() { if (!V) return `<div class="rl-card"><small>Loading…</small></div>`; const dl = Math.max(0, V.end - Date.now());
+    const head = `<div class="rl-card th-head"><div class="th-crown">👑</div><div class="rl-grow"><b style="font:800 17px Georgia,serif">${V.curN ? `${R.esc(V.curN)} holds the Pyramid` : "No one holds the Pyramid"}</b><small>${R.esc(PS[V.ps] || "")}</small><small>The Throne is decided in ${Math.floor(dl / DAY)}d ${Math.floor(dl % DAY / 36e5)}h. Most time held wins.</small></div></div>`;
+    const prize = `<p class="rl-note">Crowned: ✦300 + 3 one-hour hourglasses for every member · second ✦150 + 2 · third ✦75 + 1.${V.crowned ? " Your alliance wears the crown this week 👑" : ""}</p>`;
+    const tbl = V.rows.length ? V.rows.map((x, i) => `<div class="rl-card th-row${x.me ? " me" : ""}"><b class="th-rk">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</b><div class="rl-grow"><b>${x.tag ? `[${R.esc(x.tag)}] ` : ""}${R.esc(x.n)}</b>${x.now ? `<small style="color:#9fe07a">holding it now</small>` : ""}</div><b>${hm(x.s)}</b></div>`).join("") : `<p class="rl-note">No one has held the Pyramid this week yet. Find it on the map, break its pylons and seize it.</p>`;
+    const hall = V.hall.length ? `<h4 class="th-h">Hall of Crowns</h4>` + V.hall.map(h => `<div class="rl-card th-row"><b class="th-rk">👑</b><div class="rl-grow"><b>${h.top[0].tag ? `[${R.esc(h.top[0].tag)}] ` : ""}${R.esc(h.top[0].n)}</b><small>week of ${new Date(weekEnd(h.wk) - 7 * DAY).toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" })} · held ${hm(h.top[0].s)}</small></div></div>`).join("") : "";
+    return head + prize + `<h4 class="th-h">This week</h4>` + tbl + hall + `<div style="text-align:center;margin-top:10px"><button class="rl-btn ghost" data-a="go">🔺 Show me the Pyramid</button></div>`; }
+  async function onClick(el) { if (el.dataset.a === "go") { R.close(); try { const p = [...ef.store.entities.values()].find(e => e.kind === "pyramid"); ef.setTab("map"); if (p) setTimeout(() => ef.map.flyTo(p.x + .5, p.y + .5, 60, true), 400); } catch (e) {} } }
+  async function load() { const r = await R.cmd("throne", {}); V = r.ok ? r.data : null; R.refresh(); }
+  function open() { V = null; R.page({ key: "throne", kick: "Weekly crown", title: "Throne of the Pyramid", sub: "Hold the Pyramid longest this week to be crowned", html, onClick }); load(); }
+  const css = document.createElement("style"); css.textContent = `
+#rlm .th-head{display:flex;gap:12px;align-items:center} #rlm .th-head small{display:block;margin-top:3px}
+#rlm .th-crown{font-size:40px;filter:drop-shadow(0 2px 8px rgba(242,180,64,.45))}
+#rlm .th-row{display:flex;align-items:center;gap:10px;padding:9px 12px} #rlm .th-row.me{border-color:#f2b440;background:rgba(242,180,64,.12)}
+#rlm .th-row .rl-grow{flex:1;min-width:0} #rlm .th-rk{min-width:26px;text-align:center} #rlm .th-row small{display:block;opacity:.75}
+#rlm .th-h{font:800 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#e9b765;margin:14px 2px 6px}`;
+  document.head.appendChild(css);
+  R.add({ key: "throne", order: 7, icon: "👑", name: "Throne of the Pyramid", desc: () => "Hold the Pyramid longest to be crowned", open });
+  if (window.EOPROF) EOPROF.add({ extra(P, o) { if ((P.crownWk || 0) === weekOf(Date.now())) o.crown = 1; }, chip: x => x.crown ? "👑 Throne of the Pyramid" : "" });
+  window.EOTHRONE = { open, tick, weekOf };
+})();
+
+</script>
+<script>/* v174 showcase, likes and friend codes */
+/* Empire Origins — the Showcase, likes and friend codes (v174), from UDF's Showcase and referral codes.
+   • Likes: a 👍 on any ruler's profile card, once a day for each ruler. Each like you get is worth ✦2 (up to ✦20 a day).
+     The Showcase lists the most liked rulers this week and all time, with a button to fly to their city and look.
+     The AI tribes like cities too, now and then, so single-player has visitors.
+   • Friend codes: every ruler has a code like EO-7KQ2MD. A new ruler (Stone or Bronze Age) can enter a friend's code once:
+     both get ✦50 and a crate of food, wood and stone. A ruler can be thanked for up to 10 friends. Codes only match rulers
+     in the same realm (the Shared Realm), so they're for bringing friends and family in.
+   Earn-only; nothing is bought. Player state: P.lk (likes), P.ref (codes). */
+(function () {
+  "use strict";
+  const R = window.EOREALM; if (!R) return;
+  const DAY = 864e5, dayOf = t => Math.floor(t / DAY), weekOf = t => Math.floor((t / DAY + 3) / 7);
+  const ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const codeOf = id => { let h = hash("eo-ref:" + id), h2 = hash(id + ":ref"), s = ""; for (let i = 0; i < 6; i++) { s += ABC[(i < 3 ? h : h2) % 32]; i < 3 ? h = Math.floor(h / 32) : h2 = Math.floor(h2 / 32); } return "EO-" + s; };
+  const LK = P => { const l = P.lk = P.lk || {}; l.n = l.n || 0; l.by = l.by || {}; return l; };
+  function got(g, P, from, t) { const l = LK(P), wk = weekOf(t), d = dayOf(t); l.n++; if (l.wk !== wk) { l.wk = wk; l.w = 0; } l.w++; if (l.d !== d) { l.d = d; l.dg = 0; }
+    if (!P.bot && l.dg < 10) { l.dg++; try { g.giveReward(P, { gems: 2 }); } catch (e) { P.gems = (P.gems || 0) + 2; } try { g.notice(P.id, "good", `👍 ${from} liked your city (+✦2).`); } catch (e) {} } try { g.touch(P); } catch (e) {} }
+  R.defOp("like", (eng, p, c) => { const g = eng.game || eng.g, t = R.engNow(eng), d = dayOf(t);
+    if (c.act === "like") { const Q = g.players.get(c.id); if (!Q) return { ok: false, err: "No such ruler" }; if (Q === p) return { ok: false, err: "You can't like your own city" };
+      const l = LK(p); if (l.gd !== d) { l.gd = d; l.gv = {}; } if (l.gv[Q.id]) return { ok: false, err: "You've liked them today. Again tomorrow!" }; l.gv[Q.id] = 1; got(g, Q, p.name, t); try { g.touch(p); } catch (e) {} return { ok: true, data: { n: LK(Q).n } }; }
+    if (c.act === "show") { const wk = weekOf(t), all = [...g.players.values()].filter(P => P.name && P.lk && P.lk.n);
+      const row = P => ({ id: P.id, n: P.name, era: P.era || "stone", bot: !!P.bot, x: P.x, y: P.y, w: P.lk.wk === wk ? P.lk.w : 0, all: P.lk.n, me: P === p, today: !!(LK(p).gd === d && LK(p).gv[P.id]) });
+      const r = p.ref || {};
+      return { ok: true, data: { week: all.filter(P => P.lk.wk === wk && P.lk.w).sort((a, b) => b.lk.w - a.lk.w).slice(0, 15).map(row), ever: all.sort((a, b) => b.lk.n - a.lk.n).slice(0, 10).map(row), mine: { n: LK(p).n, w: LK(p).wk === wk ? LK(p).w : 0 },
+        code: codeOf(p.id), used: r.used || null, canUse: !r.used && R.eraIx(p) <= 1, thanked: r.n || 0 } }; }
+    if (c.act === "refer") { const code = String(c.code || "").toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/^EO/, ""); const r = p.ref = p.ref || {};
+      if (r.used) return { ok: false, err: "You've already used a friend code" }; if (R.eraIx(p) > 1) return { ok: false, err: "Friend codes are for new rulers (Stone and Bronze Age)" };
+      if (code.length !== 6) return { ok: false, err: "Codes look like EO-7KQ2MD" }; if (codeOf(p.id) === "EO-" + code) return { ok: false, err: "That's your own code" };
+      const Q = [...g.players.values()].find(P => !P.bot && codeOf(P.id) === "EO-" + code); if (!Q) return { ok: false, err: "No ruler with that code in this realm" };
+      const q = Q.ref = Q.ref || {}; const rw = { gems: 50, res: { food: 1000, wood: 1000, stone: 800 } }; r.used = { id: Q.id, n: Q.name, t }; R.give(eng, p, rw);
+      if ((q.n || 0) < 10) { q.n = (q.n || 0) + 1; try { g.giveReward(Q, rw); g.notice(Q.id, "good", `🤝 ${p.name} joined with your friend code! ${R.rwText(rw)}.`); } catch (e) {} } try { g.touch(Q); g.touch(p); } catch (e) {}
+      return { ok: true, data: { n: Q.name, rw } }; }
+    return { ok: false, err: "Unknown action" }; });
+  /* AI tribes visit and like real cities now and then (where the world runs) */
+  setInterval(() => { try { if (window.EOSW && EOSW.client && EOSW.client()) return; const g = window.EOALIEN && EOALIEN.g; if (!g || !g.players) return; if (Math.random() > .15) return;
+    const real = [...g.players.values()].filter(P => !P.bot && P.name), bots = [...g.players.values()].filter(P => P.bot); if (!real.length || !bots.length) return; const P = real[Math.floor(Math.random() * real.length)], t = Date.now(), l = LK(P), d = dayOf(t);
+    if (l.bd !== d) { l.bd = d; l.bn = 0; } if (l.bn >= 4) return; l.bn++; got(g, P, bots[Math.floor(Math.random() * bots.length)].name, t); } catch (e) {} }, 6e4);
+
+  /* ---------- the page ---------- */
+  let V = null, tab = "week";
+  async function load() { const r = await R.cmd("like", { act: "show" }); V = r.ok ? r.data : null; R.refresh(); }
+  const row = (x, i, k) => `<div class="rl-card sc-row${x.me ? " me" : ""}"><b class="sc-rk">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</b><div class="rl-grow"><b>${R.esc(x.n)}</b><small>${x.bot ? "AI tribe · " : ""}${R.esc(x.era[0].toUpperCase() + x.era.slice(1))} Age · 👍 ${k === "w" ? x.w + " this week" : x.all + " in all"}</small></div>
+    <button class="rl-btn ghost sc-b" data-a="visit" data-x="${x.x}" data-y="${x.y}">Visit</button>${x.me ? "" : `<button class="rl-btn sc-b" data-a="like" data-k="${x.id}"${x.today ? " disabled" : ""}>${x.today ? "✓" : "👍"}</button>`}</div>`;
+  function html() { if (!V) return `<div class="rl-card"><small>Loading…</small></div>`;
+    const tabs = `<div class="rl-tabs">${[["week", "This week"], ["ever", "All time"], ["code", "Friend codes"]].map(([k, l]) => `<button data-a="tab" data-k="${k}" class="${tab === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
+    const mine = `<p class="rl-note">Your city has 👍 ${V.mine.n} like${V.mine.n === 1 ? "" : "s"} (${V.mine.w} this week). Each like is worth ✦2, up to ✦20 a day. Like other rulers from here or from their profile card.</p>`;
+    if (tab === "code") return tabs + `<div class="rl-card" style="text-align:center"><small style="opacity:.8">Your friend code</small><div class="sc-code">${V.code}</div><button class="rl-btn ghost" data-a="copy">Copy</button>
+      <p class="rl-note" style="text-align:left">Give it to a friend or family member when they start. When they enter it, you both get ✦50 and a crate of food, wood and stone.${V.thanked ? ` ${V.thanked} friend${V.thanked > 1 ? "s have" : " has"} joined with it.` : ""} Codes work between rulers in the same realm, so play in the Shared Realm together.</p></div>` +
+      (V.used ? `<p class="rl-note">You joined with ${R.esc(V.used.n)}'s code.</p>` : V.canUse ? `<div class="rl-card"><b>Got a friend's code?</b><div class="sc-in"><input id="sc-code" placeholder="EO-XXXXXX" maxlength="10" autocapitalize="characters" spellcheck="false"><button class="rl-btn" data-a="refer">Use it</button></div></div>` : `<p class="rl-note">Friend codes can be entered by new rulers in the Stone and Bronze Ages.</p>`);
+    const L = tab === "week" ? V.week : V.ever; return tabs + mine + (L.length ? L.map((x, i) => row(x, i, tab === "week" ? "w" : "a")).join("") : `<p class="rl-note">No likes yet this week.</p>`); }
+  async function onClick(el) { const a = el.dataset.a;
+    if (a === "tab") { tab = el.dataset.k; return R.refresh(); }
+    if (a === "visit") { R.close(); try { ef.setTab("map"); setTimeout(() => ef.map.flyTo(+el.dataset.x + .5, +el.dataset.y + .5, 40, true), 400); } catch (e) {} return; }
+    if (a === "like") { el.disabled = true; const r = await R.cmd("like", { act: "like", id: el.dataset.k }); R.toast(r.ok ? "👍 Liked" : r.err, r.ok ? "" : "warn"); return load(); }
+    if (a === "copy") { try { await navigator.clipboard.writeText(V.code); R.toast("Copied " + V.code); } catch (e) { R.toast(V.code); } return; }
+    if (a === "refer") { const v = (document.getElementById("sc-code") || {}).value; const r = await R.cmd("like", { act: "refer", code: v }); if (!r.ok) return R.toast(r.err, "warn"); R.toast(`🤝 Welcome! You and ${r.data.n} each got ${R.rwText(r.data.rw)}`); return load(); } }
+  function open() { V = null; tab = "week"; R.page({ key: "showcase", kick: "Visit & like", title: "The Showcase", sub: "The realm's most liked cities, and friend codes", html, onClick }); load(); }
+  const css = document.createElement("style"); css.textContent = `
+#rlm .sc-row{display:flex;align-items:center;gap:8px;padding:8px 10px} #rlm .sc-row.me{border-color:#f2b440;background:rgba(242,180,64,.12)}
+#rlm .sc-row .rl-grow{flex:1;min-width:0} #rlm .sc-rk{min-width:26px;text-align:center} #rlm .sc-row small{display:block;opacity:.75} #rlm .sc-b{padding:7px 11px;min-width:0}
+#rlm .sc-code{font:800 28px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#ffd98a;margin:6px 0 10px}
+#rlm .sc-in{display:flex;gap:8px;margin-top:8px} #rlm .sc-in input{flex:1;min-width:0;background:#120d08;border:1px solid rgba(255,194,122,.4);border-radius:8px;color:#fff1d2;padding:9px;font:700 15px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}`;
+  document.head.appendChild(css);
+  R.add({ key: "showcase", order: 4, icon: "👍", name: "The Showcase", desc: () => { const l = (R.me() || {}).lk; return l && l.n ? `👍 ${l.n} likes · friend codes` : "Most liked cities · friend codes"; }, open });
+  if (window.EOPROF) EOPROF.add({ extra(P, o) { o.lk = (P.lk && P.lk.n) || 0; }, chip: x => x.lk ? `👍 ${x.lk}` : "",
+    acts(x, s) { return s.me ? "" : `<button data-eolk="${R.esc(s.id)}">👍 Like</button>`; } });
+  document.addEventListener("click", async ev => { const b = ev.target.closest && ev.target.closest("[data-eolk]"); if (!b) return; ev.stopPropagation(); b.disabled = true; const r = await R.cmd("like", { act: "like", id: b.dataset.eolk }); R.toast(r.ok ? "👍 Liked" : r.err, r.ok ? "" : "warn"); }, true);
+  window.EOSHOW = { open, codeOf };
 })();
 
 </script>

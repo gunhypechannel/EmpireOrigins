@@ -227,3 +227,8 @@ single-player; profile card buttons. Fixed: ops reach the game as eng.game (eng.
 - Five fights a day; rivals near your rating and age; Elo K=32 (defence moves half). AI tribes test your defence up to 3×/day.
 - Leagues: Bronze, Silver 950, Gold 1100, Platinum 1250, Diamond 1400, Champion 1600. The week closes Monday 00:00 UTC: ✦30–300 (+1–4 one-hour hourglasses), rating eases 25% toward 1000.
 - Earn-only: win ✦6 (+✦20 first win of the day) and food. Profile chip shows your league.
+
+## v174 Throne of the Pyramid + Showcase, likes and friend codes (UDF's Throne, Showcase, referrals)
+- `tools/src/throne.js`, op `throne`, world meta `eothr`: the host counts minutes each alliance (or lone ruler) holds the Ancient Pyramid (controlled or conquered). Monday 00:00 UTC: top three paid (✦300/150/75 + 3/2/1 hourglasses to every member), crown chip on profiles for the week, Hall of Crowns.
+- `tools/src/showcase.js`, op `like` (like / show / refer). Likes once a day per ruler, ✦2 each (≤✦20/day); AI tribes like real cities up to 4×/day. Showcase: most liked this week / all time, Visit flies to the city.
+- Friend codes `EO-XXXXXX` (from the player id). A Stone/Bronze Age ruler enters one once: both get ✦50 + 1000 food, 1000 wood, 800 stone; a ruler is thanked for up to 10 friends. Codes match rulers in the same realm.
